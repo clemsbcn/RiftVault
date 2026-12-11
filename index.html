@@ -4,1253 +4,876 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RiftVault — Ta collection Riftbound</title>
+<link rel="icon" href="data:,">
 <style>
 :root{
-  --bg:#070b14; --bg2:#0e1626; --panel:#111b2e; --line:#24324d;
-  --gold:#c8aa6e; --gold2:#f0d79a; --teal:#2bd2c8; --teal2:#0f8f89;
-  --text:#ece9e0; --muted:#8c96aa; --red:#e2483d;
+  --bg:#070f1f;--bg2:#0b1830;--panel:#10213d;--panel2:#14294a;--line:#22406a;
+  --gold:#c8aa6e;--gold2:#f0e6d2;--teal:#0ac8b9;--text:#e9e3d3;--muted:#8fa2bf;--red:#e0453a;--ok:#3ccf7a;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{
-  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
-  color:var(--text);min-height:100vh;
-  background:
-    radial-gradient(1100px 600px at 15% -10%,#17324d 0,transparent 60%),
-    radial-gradient(900px 500px at 110% 0%,#2b1d42 0,transparent 55%),
-    var(--bg);
-}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);min-height:100vh;
+  background:radial-gradient(ellipse at top,#16305c 0%,var(--bg) 55%) fixed,var(--bg)}
 a{color:var(--teal)}
-h1,h2,h3{margin:0 0 10px;font-weight:700;letter-spacing:.3px}
-h3{color:var(--gold2);font-size:1.05rem;margin-top:22px}
-.muted{color:var(--muted)}
-.hidden{display:none!important}
-
-/* ---------- En-tête ---------- */
-header{
-  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;
-  padding:10px 20px;background:rgba(7,11,20,.85);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.logo{
-  font-weight:900;font-size:1.35rem;letter-spacing:3px;white-space:nowrap;
-  background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d35);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.logo span{color:var(--teal);-webkit-text-fill-color:var(--teal)}
-nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:10px 18px;background:rgba(7,15,31,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:21px;letter-spacing:2px;cursor:pointer;
+  background:linear-gradient(90deg,var(--gold),var(--gold2) 50%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-.tab{
-  position:relative;background:none;border:1px solid transparent;color:var(--muted);
-  padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.95rem;white-space:nowrap;
-}
-.tab:hover{color:var(--text);border-color:var(--line)}
-.tab.on{color:#0b1220;background:linear-gradient(180deg,var(--gold2),var(--gold));font-weight:700}
-.badge{
-  position:absolute;top:-2px;right:-2px;background:var(--red);color:#fff;font-size:.7rem;
-  min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;
-}
-.userbox{display:flex;align-items:center;gap:10px;white-space:nowrap}
-.userbox b{color:var(--gold2)}
-
-main{max-width:1250px;margin:0 auto;padding:20px}
-
-/* ---------- Éléments ---------- */
-.panel{
-  background:linear-gradient(180deg,#132138,#0e172a);border:1px solid var(--line);
-  border-radius:16px;padding:18px;margin-bottom:18px;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);
-}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
-  border:none;border-radius:10px;padding:10px 16px;font-weight:700;font-size:.95rem;
-  color:#0b1220;background:linear-gradient(180deg,var(--gold2),var(--gold));
-  transition:filter .15s,transform .1s;
-}
-.btn:hover{filter:brightness(1.08)}
-.btn:active{transform:scale(.97)}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--muted);cursor:pointer;white-space:nowrap;font-weight:600}
+nav button:hover{color:var(--gold2)}
+nav button.on{color:var(--gold);border-bottom-color:var(--gold)}
+#acct{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;cursor:pointer;border-radius:6px;padding:8px 14px;font-weight:700;
+  border:1px solid var(--gold);background:linear-gradient(180deg,#d8bc7e,#a8884c);color:#1a1207}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.teal{border-color:var(--teal);background:linear-gradient(180deg,#19e0cf,#079689);color:#03201d}
+.btn.small{padding:5px 10px;font-size:13px}
+.btn.danger{border-color:var(--red);background:transparent;color:#ff8a80}
 .btn:disabled{opacity:.5;cursor:default}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn.ghost:hover{border-color:var(--gold)}
-.btn.teal{background:linear-gradient(180deg,#5fe6de,var(--teal2));color:#04201f}
-.btn.danger{background:transparent;color:#ff8c84;border:1px solid #5a2a2a}
-.btn.small{padding:6px 10px;font-size:.85rem;border-radius:8px}
-input,select,textarea{
-  background:#0a1220;color:var(--text);border:1px solid var(--line);border-radius:10px;
-  padding:10px 12px;font-size:.95rem;font-family:inherit;outline:none;
-}
-input:focus,select:focus,textarea:focus{border-color:var(--teal)}
-textarea{width:100%;min-height:80px;resize:vertical}
-label.field{display:block;margin-bottom:12px}
-label.field span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
-label.field input{width:100%}
-
-/* ---------- Connexion ---------- */
-#auth{max-width:420px;margin:50px auto}
-#auth .intro{text-align:center;margin-bottom:20px}
-#auth .intro p{color:var(--muted)}
-.switch{display:flex;background:#0a1220;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
-.switch button{flex:1;background:none;border:none;color:var(--muted);padding:9px;border-radius:9px;cursor:pointer;font-weight:600}
-.switch button.on{background:var(--panel);color:var(--gold2);box-shadow:0 0 0 1px var(--line)}
-.msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.4}
-.msg.err{background:#3a1416;border:1px solid #6b2a2a;color:#ffb3ad}
-.msg.ok{background:#0f2e2c;border:1px solid #1d5e59;color:#9ff2ea}
-.msg.info{background:#16233a;border:1px solid var(--line);color:var(--text)}
-
-/* ---------- Filtres ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.filters input[type=search]{flex:1;min-width:180px}
-.filters select{max-width:200px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip{
-  --c:#888;display:inline-flex;align-items:center;gap:6px;cursor:pointer;
-  background:#0a1220;color:var(--muted);border:1px solid var(--line);
-  border-radius:999px;padding:6px 12px;font-size:.85rem;
-}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
-.chip.on{color:#fff;border-color:var(--c);background:color-mix(in srgb,var(--c) 25%,#0a1220)}
-.count{color:var(--muted);font-size:.9rem;margin-bottom:10px}
-
-/* ---------- Cartes ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
-.card{
-  position:relative;background:#0b1323;border:1px solid var(--line);border-radius:12px;
-  overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;
-}
-.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 18px rgba(200,170,110,.15)}
-.card .img{aspect-ratio:744/1039;background:#050910;display:flex;align-items:center;justify-content:center}
-.card img{width:100%;height:100%;object-fit:contain;display:block}
-.card .meta{padding:8px 10px 10px}
-.card .meta b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .meta small{color:var(--muted);font-size:.75rem}
-.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
-.dots{display:flex;gap:4px}
-.dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 5px currentColor}
-.qty{
-  position:absolute;top:8px;right:8px;background:linear-gradient(180deg,#5fe6de,var(--teal2));
-  color:#04201f;font-weight:800;font-size:.8rem;padding:3px 8px;border-radius:999px;
-}
-.star{position:absolute;top:6px;left:8px;color:var(--gold2);font-size:1.2rem;text-shadow:0 0 8px #000}
-.card.dim .img img{opacity:.55}
-.more{display:flex;justify-content:center;margin-top:18px}
-.empty{text-align:center;padding:40px 10px;color:var(--muted)}
-
-/* ---------- Collection ---------- */
-.stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:6px}
-.stat{background:#0a1220;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:120px}
-.stat b{display:block;font-size:1.4rem;color:var(--gold2)}
-.stat span{font-size:.8rem;color:var(--muted)}
-.prog{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
-.prog .p{font-size:.85rem}
-.bar{height:8px;background:#0a1220;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin-top:4px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal2),var(--teal))}
-
-/* ---------- Scanner ---------- */
-.scan-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.scan-body{display:grid;grid-template-columns:220px 1fr;gap:18px;margin-top:16px}
-#scan-preview{width:100%;border-radius:12px;border:1px solid var(--line)}
-.cand{display:flex;flex-direction:column;gap:6px}
-.check{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
-.tips{font-size:.85rem;color:var(--muted);margin:10px 0 0;padding-left:18px}
-.spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:6px}
+.link{background:none;border:0;color:var(--teal);cursor:pointer;text-decoration:underline;padding:4px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--muted)}
+.dot.ok{background:var(--ok)}.dot.err{background:var(--red)}.dot.loading{background:var(--gold);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.mini-av{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--gold);background:var(--panel2);display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold)}
+main{max-width:1280px;margin:0 auto;padding:18px}
+.view{display:none}.view.on{display:block}
+h1,h2,h3{color:var(--gold2);margin:0 0 10px}
+h2{font-size:22px}
+.muted{color:var(--muted)}
+.panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;
+  border:1px solid rgba(10,200,185,.4);background:rgba(10,200,185,.08);border-radius:10px;padding:12px 16px;margin-bottom:16px}
+.banner.warn{border-color:rgba(224,69,58,.5);background:rgba(224,69,58,.08)}
+.filters{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.filters input[type=search],.input{width:100%;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);outline:none}
+.filters input:focus,.input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+select{padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);min-width:140px;flex:1}
+.runes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rune{cursor:pointer;border-radius:20px;padding:5px 12px;border:1px solid var(--rc);background:transparent;color:var(--rc);font-weight:700;font-size:13px}
+.rune.on{background:var(--rc);color:#0b0b0b}
+.count{margin-left:auto;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tile{cursor:pointer;border-radius:10px;background:var(--panel);border:1px solid var(--line);padding:6px;transition:transform .12s,border-color .12s}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tile.own{border-color:rgba(10,200,185,.6)}
+.tile .img{position:relative;aspect-ratio:744/1039;border-radius:7px;overflow:hidden;background:#050b17}
+.tile img{width:100%;height:100%;object-fit:contain;display:block}
+.qty{position:absolute;left:6px;top:6px;background:var(--teal);color:#03201d;font-weight:800;border-radius:12px;padding:1px 8px;font-size:13px}
+.star{position:absolute;right:6px;top:6px;border:0;border-radius:50%;width:28px;height:28px;cursor:pointer;background:rgba(0,0,0,.6);color:#777;font-size:16px}
+.star.on{color:var(--gold);background:rgba(0,0,0,.8)}
+.plus{position:absolute;right:6px;bottom:6px;border:1px solid var(--teal);border-radius:50%;width:30px;height:30px;cursor:pointer;background:rgba(3,32,29,.85);color:var(--teal);font-size:18px;font-weight:800}
+.tile .nm{font-weight:700;font-size:14px;margin:6px 2px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;margin:0 2px}
+.rd{width:10px;height:10px;border-radius:50%;display:inline-block}
+.more{text-align:center;margin:18px 0}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 10px}
+.spinner{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 10px}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* ---------- Galerie ---------- */
-.phead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.avatar{
-  width:84px;height:84px;border-radius:50%;object-fit:cover;flex-shrink:0;
-  border:2px solid var(--gold);box-shadow:0 0 18px rgba(200,170,110,.35);
-  display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;
-  background:linear-gradient(135deg,#1c3350,#2b1d42);color:var(--gold2);
-}
-.avatar.sm{width:42px;height:42px;font-size:1.1rem;border-width:1px}
-.bio{color:var(--muted);white-space:pre-wrap;margin-top:4px}
-.podium{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:18px 0 6px;flex-wrap:wrap}
-.slot{width:170px;text-align:center}
-.slot .card{cursor:pointer}
-.slot.r1{width:200px}
-.slot .step{
-  margin-top:8px;border-radius:10px 10px 0 0;font-weight:900;color:#0b1220;
-  background:linear-gradient(180deg,var(--gold2),var(--gold));padding:6px;
-}
-.slot.r1 .step{height:56px;font-size:1.4rem}
-.slot.r2 .step{height:40px;background:linear-gradient(180deg,#e4e8ef,#9aa3b2)}
-.slot.r3 .step{height:28px;background:linear-gradient(180deg,#e0a978,#9b6a3e)}
-.slot .ph{aspect-ratio:744/1039;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;padding:10px}
-
-/* ---------- Amis ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--gold)}
+.prog{margin:6px 0}
+.prog .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+/* Modal */
+#modal{position:fixed;inset:0;z-index:50;background:rgba(2,6,14,.8);display:none;align-items:center;justify-content:center;padding:16px}
+#modal.on{display:flex}
+.mbox{background:linear-gradient(180deg,var(--panel2),var(--bg2));border:1px solid var(--gold);border-radius:12px;max-width:820px;width:100%;max-height:92vh;overflow:auto;padding:20px;position:relative}
+.mbox.sm{max-width:420px}
+.x{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer}
+.detail{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:20px}
+.detail img{width:100%;border-radius:10px}
+@media(max-width:640px){.detail{grid-template-columns:1fr}.detail img{max-width:280px;margin:0 auto;display:block}}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{border:1px solid var(--line);border-radius:12px;padding:2px 10px;font-size:12px;background:var(--bg)}
+.ctext{background:var(--bg);border-left:3px solid var(--gold);padding:10px 12px;border-radius:4px;line-height:1.5;margin:10px 0}
+.qctl{display:flex;align-items:center;gap:10px;margin-top:12px}
+.qctl b{font-size:22px;min-width:30px;text-align:center}
+.form{display:flex;flex-direction:column;gap:10px}
+.tabs2{display:flex;gap:6px;margin-bottom:14px}
+.tabs2 button{flex:1;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;font-weight:700}
+.tabs2 button.on{border-color:var(--gold);color:var(--gold)}
+.msg{font-size:14px;padding:8px 10px;border-radius:6px;display:none}
+.msg.err{display:block;background:rgba(224,69,58,.12);color:#ff9d94;border:1px solid rgba(224,69,58,.4)}
+.msg.ok{display:block;background:rgba(60,207,122,.1);color:#8ff0b8;border:1px solid rgba(60,207,122,.4)}
+/* Galerie */
+.prof{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.avatar{width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:36px;color:var(--gold);font-weight:800;flex-shrink:0}
+.avatar.edit{cursor:pointer}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:10px 0}
+.pod{text-align:center;width:180px}
+.pod .img{aspect-ratio:744/1039;border-radius:10px;overflow:hidden;border:2px solid var(--line);background:#050b17;cursor:pointer}
+.pod img{width:100%;height:100%;object-fit:contain}
+.pod.p1{width:220px}.pod.p1 .img{border-color:var(--gold);box-shadow:0 0 25px rgba(200,170,110,.45)}
+.pod.p2 .img{border-color:#c0c8d4}.pod.p3 .img{border-color:#b8794c}
+.pod .rank{font-weight:800;color:var(--gold);margin-top:6px}
+.pod .ph{aspect-ratio:744/1039;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:10px;font-size:13px}
+textarea{width:100%;min-height:70px;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);resize:vertical}
+/* Scanner */
+.scanbtns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.preview{max-width:260px;border-radius:10px;border:1px solid var(--line)}
+.status{display:flex;align-items:center;gap:10px;margin:10px 0;color:var(--gold2)}
+.status .spinner{width:20px;height:20px;margin:0;border-width:2px}
+/* Amis */
 .flist{display:flex;flex-direction:column;gap:8px}
-.fitem{display:flex;align-items:center;gap:12px;background:#0a1220;border:1px solid var(--line);border-radius:12px;padding:10px}
-.fitem .name{flex:1;font-weight:600}
-.fitem .acts{display:flex;gap:6px;flex-wrap:wrap}
-.searchrow{display:flex;gap:8px}
-.searchrow input{flex:1}
-
-/* ---------- Fenêtre carte ---------- */
-.overlay{position:fixed;inset:0;background:rgba(3,6,12,.8);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
-.modal{
-  position:relative;background:linear-gradient(180deg,#14223a,#0d1628);border:1px solid var(--gold);
-  border-radius:18px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:20px;
-  box-shadow:0 0 40px rgba(200,170,110,.2);
-}
-.close{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--muted);font-size:1.6rem;cursor:pointer}
-.mcard{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:20px}
-.mcard img{width:100%;border-radius:14px}
-.info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.9rem;margin:12px 0}
-.info dt{color:var(--muted)}
-.info dd{margin:0}
-.ctext{background:#0a1220;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem;line-height:1.5}
-.qtyctl{display:flex;align-items:center;gap:10px;margin:14px 0}
-.qtyctl b{font-size:1.4rem;min-width:30px;text-align:center}
-.rar{font-weight:700}
-
-/* ---------- Notifications ---------- */
-#toasts{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center}
-.toast{background:#13213a;border:1px solid var(--line);border-left:4px solid var(--teal);padding:10px 16px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.5);font-size:.9rem;max-width:90vw}
-.toast.err{border-left-color:var(--red)}
-
-@media (max-width:720px){
-  header{flex-wrap:wrap;padding:10px 12px}
-  nav{order:3;flex-basis:100%}
-  main{padding:12px}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
-  .scan-body{grid-template-columns:1fr}
-  .mcard{grid-template-columns:1fr}
-  .slot{width:30%}.slot.r1{width:34%}
-  .filters select{max-width:none;flex:1 1 45%}
-}
+.fitem{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.fitem .n{flex:1;font-weight:700}
+.lock{text-align:center;padding:30px 16px}
+.lock .ic{font-size:44px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.t{background:var(--panel2);border:1px solid var(--teal);padding:10px 16px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:90vw}
+.t.err{border-color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 10px 40px}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">RIFT<span>VAULT</span></div>
-  <nav id="nav" class="hidden">
-    <button class="tab" data-act="tab" data-tab="catalogue">Catalogue</button>
-    <button class="tab" data-act="tab" data-tab="collection">Ma collection</button>
-    <button class="tab" data-act="tab" data-tab="scan">📷 Scanner</button>
-    <button class="tab" data-act="tab" data-tab="gallery">Ma galerie</button>
-    <button class="tab" data-act="tab" data-tab="friends">Amis <span id="friend-badge" class="badge hidden">0</span></button>
+  <div class="logo" data-tab="catalogue">RIFTVAULT</div>
+  <nav>
+    <button data-tab="catalogue">📚 Catalogue</button>
+    <button data-tab="collection">🗂️Ma collection</button>
+    <button data-tab="scanner">📷 Scanner</button>
+    <button data-tab="galerie">🏆 Galerie</button>
+    <button data-tab="amis">👥 Amis</button>
   </nav>
-  <div id="userbox" class="userbox hidden">
-    <b id="user-name"></b>
-    <button class="btn ghost small" data-act="logout">Déconnexion</button>
-  </div>
+  <div id="acct"></div>
 </header>
 
 <main>
-  <!-- ========== CONNEXION ========== -->
-  <section id="auth" class="hidden">
-    <div class="intro">
-      <h1>Bienvenue sur RiftVault</h1>
-      <p>Scanne tes cartes Riftbound, construis ta collection et montre tes plus belles cartes à tes amis.</p>
+  <section id="v-catalogue" class="view">
+    <div class="intro"></div>
+    <div class="fbar"></div>
+    <div class="grid"></div>
+    <div class="more"></div>
+  </section>
+
+  <section id="v-collection" class="view">
+    <div class="summary"></div>
+    <div class="fbar"></div>
+    <div class="grid"></div>
+    <div class="more"></div>
+  </section>
+
+  <section id="v-scanner" class="view">
+    <div class="panel">
+      <h2>📷 Scanner une carte</h2>
+      <p class="muted">Prends une photo nette, bien éclairée, avec la carte qui remplit l'image. Le site lit d'abord le code imprimé en bas de la carte (gratuit), puis demande à l'IA si besoin.</p>
+      <div class="scanbtns">
+        <label class="btn teal">📷 Prendre une photo<input type="file" accept="image/*" capture="environment" hidden data-scan></label>
+        <label class="btn ghost">🖼️ Importer une image<input type="file" accept="image/*" hidden data-scan></label>
+      </div>
+      <label class="muted"><input type="checkbox" id="use-ocr" checked> Essayer d'abord la lecture gratuite du code (plus lent la 1ʳᵉ fois)</label>
+      <div id="scan-out"></div>
     </div>
     <div class="panel">
-      <div class="switch">
-        <button type="button" class="on" data-act="auth-mode" data-mode="login">Connexion</button>
-        <button type="button" data-act="auth-mode" data-mode="signup">Créer un compte</button>
-      </div>
-      <form id="auth-form" autocomplete="on">
-        <label class="field hidden" id="f-username"><span>Pseudo (3 à 20 caractères)</span>
-          <input id="a-username" maxlength="20" autocomplete="nickname"></label>
-        <label class="field"><span>E-mail</span>
-          <input id="a-email" type="email" required autocomplete="email"></label>
-        <label class="field"><span>Mot de passe (6 caractères minimum)</span>
-          <input id="a-pass" type="password" required minlength="6" autocomplete="current-password"></label>
-        <button class="btn" style="width:100%" id="auth-submit" type="submit">Se connecter</button>
-      </form>
-      <div id="auth-msg"></div>
+      <h3>🔎Ou cherche la carte à la main</h3>
+      <input class="input" type="search" placeholder="Nom ou code (ex. Jinx, OGN-030)…" data-manual>
+      <div id="manual-res" class="grid" style="margin-top:12px"></div>
     </div>
   </section>
 
-  <!-- ========== CATALOGUE ========== -->
-  <section id="tab-catalogue" class="hidden">
-    <div class="panel">
-      <h2>Catalogue des cartes</h2>
-      <p class="muted" id="cat-status">Chargement du catalogue…</p>
-      <div id="filters-cat"></div>
-      <div class="count" id="count-cat"></div>
-      <div class="grid" id="grid-cat"></div>
-      <div class="more" id="more-cat"></div>
-    </div>
-  </section>
-
-  <!-- ========== COLLECTION ========== -->
-  <section id="tab-collection" class="hidden">
-    <div class="panel">
-      <h2>Ma collection</h2>
-      <div id="col-stats"></div>
-    </div>
-    <div class="panel">
-      <div id="filters-col"></div>
-      <div class="count" id="count-col"></div>
-      <div class="grid" id="grid-col"></div>
-      <div class="more" id="more-col"></div>
-    </div>
-  </section>
-
-  <!-- ========== SCANNER ========== -->
-  <section id="tab-scan" class="hidden">
-    <div class="panel">
-      <h2>Scanner une carte</h2>
-      <div class="scan-actions">
-        <label class="btn">📷 Prendre une photo
-          <input type="file" accept="image/*" capture="environment" id="scan-cam" hidden></label>
-        <label class="btn ghost">🖼️ Importer une image
-          <input type="file" accept="image/*" id="scan-file" hidden></label>
-      </div>
-      <label class="check"><input type="checkbox" id="scan-ocr" checked>
-        Lecture gratuite du code imprimé d’abord (plus lente la 1re fois), puis l’IA si besoin</label>
-      <ul class="tips">
-        <li>Carte bien à plat, nette et éclairée, sans reflet.</li>
-        <li>La carte doit remplir presque toute la photo.</li>
-        <li>Le code en bas de la carte (ex. OGN-030/298) doit être lisible.</li>
-      </ul>
-      <div class="scan-body">
-        <div><img id="scan-preview" class="hidden" alt="Photo scannée"></div>
-        <div>
-          <div id="scan-status" class="muted">Prends une photo pour commencer.</div>
-          <div class="grid" id="scan-results" style="margin-top:12px"></div>
-          <h3>Ce n’est pas la bonne carte ?</h3>
-          <input id="scan-search" type="search" placeholder="Cherche par nom ou par code…" style="width:100%">
-          <div class="grid" id="scan-search-results" style="margin-top:12px"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== GALERIE ========== -->
-  <section id="tab-gallery" class="hidden">
-    <div class="panel" id="gallery-view"></div>
-    <div class="panel">
-      <h2>Modifier mon profil</h2>
-      <div class="phead" style="align-items:flex-start">
-        <div id="avatar-preview"></div>
-        <div style="flex:1;min-width:220px">
-          <label class="field"><span>Photo de profil</span>
-            <input type="file" accept="image/*" id="avatar-file"></label>
-          <label class="field"><span>Bio (300 caractères max)</span>
-            <textarea id="bio-input" maxlength="300" placeholder="Ton deck préféré, ton champion favori…"></textarea></label>
-          <button class="btn" data-act="save-profile">Enregistrer</button>
-          <button class="btn ghost" data-act="remove-avatar">Retirer la photo</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== AMIS ========== -->
-  <section id="tab-friends" class="hidden">
-    <div id="friends-main">
-      <div class="panel">
-        <h2>Ajouter un ami</h2>
-        <div class="searchrow">
-          <input id="friend-q" type="search" placeholder="Pseudo de ton ami…">
-          <button class="btn" data-act="friend-search">Chercher</button>
-        </div>
-        <div class="flist" id="friend-results" style="margin-top:12px"></div>
-      </div>
-      <div class="panel">
-        <h2>Demandes reçues</h2>
-        <div class="flist" id="friend-incoming"></div>
-        <h3>Mes amis</h3>
-        <div class="flist" id="friend-list"></div>
-        <h3>Demandes envoyées</h3>
-        <div class="flist" id="friend-outgoing"></div>
-      </div>
-    </div>
-    <div id="friend-view" class="hidden">
-      <button class="btn ghost" data-act="friend-back" style="margin-bottom:12px">← Retour</button>
-      <div class="panel" id="friend-head"></div>
-      <div class="panel">
-        <h2>Sa collection</h2>
-        <div id="filters-fcol"></div>
-        <div class="count" id="count-fcol"></div>
-        <div class="grid" id="grid-fcol"></div>
-        <div class="more" id="more-fcol"></div>
-      </div>
-    </div>
-  </section>
+  <section id="v-galerie" class="view"></section>
+  <section id="v-amis" class="view"></section>
 </main>
 
-<div id="modal" class="overlay hidden" data-act="close-modal">
-  <div class="modal" id="modal-box"></div>
-</div>
-<div id="toasts"></div>
+<footer>RiftVault — site de fan non officiel. Cartes, images et données © Riot Games.</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" type="60afd77fa4c4fc9129b6ce6e-text/javascript"></script>
-<script type="60afd77fa4c4fc9129b6ce6e-text/javascript">
-/* ================================================================
-   CONFIGURATION SUPABASE
-   Ce sont les 2 seules lignes à adapter. Elles sont déjà remplies.
-   La clé "sb_publishable_" est publique : elle peut être ici.
-   Ne mets JAMAIS la clé "sb_secret_" dans ce fichier.
-   ================================================================ */
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+
+<script type="module">
+/* ================= CONFIGURATION ================= */
 const SUPABASE_URL = "https://blbisghiymlnijwyuzxi.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_8Y9n0VWJUlZkLX2tBYwYgg_pCnhG8Yx";
+const SUPABASE_KEY = "sb_publishable_8Y9n0VWJUlZkLX2tBYwYgg_pCnhG8Yx";
 
-/* ================================================================
-   Constantes
-   ================================================================ */
+/* ================= CONSTANTES ================= */
 const RUNES = {
-  fury:  { fr: "Fureur", c: "#e2483d" },
-  calm:  { fr: "Calme",  c: "#4cb26b" },
-  mind:  { fr: "Esprit", c: "#3a8ee6" },
+  fury:  { fr: "Fureur", c: "#e0453a" },
+  calm:  { fr: "Calme",  c: "#4caf50" },
+  mind:  { fr: "Esprit", c: "#3a8fe0" },
   body:  { fr: "Corps",  c: "#f08a24" },
-  chaos: { fr: "Chaos",  c: "#9b59d0" },
-  order: { fr: "Ordre",  c: "#e8c547" }
+  chaos: { fr: "Chaos",  c: "#a066d8" },
+  order: { fr: "Ordre",  c: "#e8c33a" }
 };
-const TYPES_FR = { Unit: "Unité", Spell: "Sort", Gear: "Équipement", Legend: "Légende", Battlefield: "Champ de bataille", Rune: "Rune", Token: "Jeton" };
+const RAR = ["Common", "Uncommon", "Rare", "Epic", "Showcase"];
+const RAR_FR = { Common: "Commune", Uncommon: "Peu commune", Rare: "Rare", Epic: "Épique", Showcase: "Showcase" };
+const RAR_C = { Common: "#9aa5b1", Uncommon: "#41b4b8", Rare: "#b881a9", Epic: "#b8794c", Showcase: "#d4b24c" };
+const TYPE_FR = { Unit: "Unité", Spell: "Sort", Gear: "Équipement", Battlefield: "Champ de bataille", Legend: "Légende", Rune: "Rune" };
 const SUP_FR = { Champion: "Champion", Signature: "Signature", Token: "Jeton", Basic: "Basique" };
-const RAR = {
-  Common:{ fr: "Commune",     o: 1, c: "#aab3c2" },
-  Uncommon: { fr: "Peu commune", o: 2, c: "#41b4b8" },
-  Rare:     { fr: "Rare",        o: 3, c: "#c58cb8" },
-  Epic:     { fr: "Épique",      o: 4, c: "#d08a55" },
-  Showcase: { fr: "Showcase",    o: 5, c: "#e3c35a" }
-};
-const PAGE = 60;
+const PAGE = 120;
 
-/* ================================================================
-   État
-   ================================================================ */
-let sb = null;
-let me = null;
-let profile = null;
-let starting = false;
-let CARDS = [];
-let BYID = new Map();
-let cardsLoaded = false;
-const myCol = new Map();          // card_id -> { qty, card }
-const PENDING = new Set();
-let currentTab = "";
-let MODAL = null;                 // { c, view }
-let FRIEND = null;                // { profile, list }
-let FR = { rows: [], profiles: new Map() };
-let authMode = "login";
-let pendingAvatar = null;
-let SCAN_CANDS = [];
-
-const newFilter = () => ({ q: "", set: "", runes: [], region: "", type: "", rarity: "", sup: "", sort: "set", limit: PAGE });
-const FS = { cat: newFilter(), col: newFilter(), fcol: newFilter() };
-
-/* ================================================================
-   Outils
-   ================================================================ */
+/* ================= OUTILS ================= */
 const $ = s => document.querySelector(s);
-const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-const show = (el, on) => { if (typeof el === "string") el = $(el); if (el) el.classList.toggle("hidden", !on); };
-
-function toast(text, type) {
-  const t = document.createElement("div");
-  t.className = "toast" + (type === "err" ? " err" : "");
-  t.textContent = text;
-  $("#toasts").appendChild(t);
-  setTimeout(() => t.remove(), type === "err" ? 6000 : 3000);
+function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } }
+function toast(msg, type = "") {
+  const el = document.createElement("div");
+  el.className = "t " + type; el.textContent = msg;
+  $("#toast").appendChild(el);
+  setTimeout(() => el.remove(), type === "err" ? 6000 : 2800);
+}
+function frErr(m) {
+  m = String(m?.message || m || "");
+  const map = [
+    [/Invalid login credentials/i, "E-mail ou mot de passe incorrect."],
+    [/Email not confirmed/i, "Ton e-mail n'est pas encore confirmé : clique sur le lien reçu par e-mail (regarde aussi les spams)."],
+    [/already registered/i, "Un compte existe déjà avec cet e-mail. Connecte-toi."],
+    [/Password should be at least/i, "Le mot de passe doit faire au moins 6 caractères."],
+    [/rate limit|too many/i, "Trop de tentatives. Réessaie dans quelques minutes."],
+    [/Database error saving new user/i, "Impossible de créer le profil : ce pseudo est peut-être déjà pris."],
+    [/Failed to fetch|NetworkError|Load failed/i, "Impossible de joindre le serveur. Vérifie ta connexion ou désactive ton bloqueur de pub pour ce site."],
+    [/Unable to validate email|invalid.*email/i, "Adresse e-mail invalide."]
+  ];
+  for (const [r, t] of map) if (r.test(m)) return t;
+  return m || "Erreur inconnue.";
 }
 
-window.addEventListener("error", e => { if (e.message) toast("Erreur : " + e.message, "err"); });
-window.addEventListener("unhandledrejection", e => {
-  const m = e.reason && e.reason.message ? e.reason.message : String(e.reason || "");
-  if (m) toast("Erreur : " + m, "err");
-});
+/* ================= ÉTAT ================= */
+const mkF = (sort = "name") => ({ q: "", set: "", region: "", type: "", sup: "", rarity: "", sort, runes: new Set() });
+const S = {
+  cards: [], byId: new Map(), catStatus: "loading", catError: "",
+  col: load("rv_col", {}),            // { cardId: { qty, card } }
+  top3: load("rv_top3", []),
+  prof: load("rv_prof", { bio: "", avatar: "" }),
+  sb: null, sbError: "", user: null, username: "", sync: "",
+  tab: "catalogue",
+  f: { catalogue: mkF("number"), collection: mkF("qty") },
+  limit: { catalogue: PAGE, collection: PAGE },
+  fr: { friends: [], incoming: [], outgoing: [], loaded: false },
+  friendView: null
+};
+function saveLocal() {
+  try {
+    localStorage.setItem("rv_col", JSON.stringify(S.col));
+    localStorage.setItem("rv_top3", JSON.stringify(S.top3));
+    localStorage.setItem("rv_prof", JSON.stringify(S.prof));
+  } catch { toast("Stockage du navigateur plein : connecte-toi pour sauvegarder en ligne.", "err"); }
+}
+const qtyOf = id => S.col[id]?.qty || 0;
+const getCard = id => S.byId.get(id) || S.col[id]?.card || null;
+const regionsOf = c => (c.regions && c.regions.length) ? c.regions : (c.region ? [c.region] : []);
+const mini = c => c ? ({ id: c.id, name: c.name, subtitle: c.subtitle || "", code: c.code || "", set: c.set || "", setName: c.setName || "",
+  number: c.number || "", type: c.type || "", superType: c.superType || "", rarity: c.rarity || "", runes: c.runes || [],
+  region: c.region || "", regions: c.regions || [], image: c.image || "", orientation: c.orientation || "" }) : null;
+const runeDots = r => (r || []).map(k => RUNES[k] ? `<span class="rd" title="${RUNES[k].fr}" style="background:${RUNES[k].c}"></span>` : "").join("");
 
-function compress(file, max, quality) {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
+/* ================= NAVIGATION ================= */
+function showTab(t) {
+  if (!document.getElementById("v-" + t)) t = "catalogue";
+  S.tab = t;
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
+  renderView(t);
+  window.scrollTo(0, 0);
+}
+function renderView(v) {
+  try {
+    if (v === "catalogue") { renderIntro(); renderFilters("catalogue"); renderGrid("catalogue"); }
+    else if (v === "collection") { renderSummary(); renderFilters("collection"); renderGrid("collection"); }
+    else if (v === "galerie") renderGalerie();
+    else if (v === "amis") renderAmis();
+  } catch (e) { console.error(e); toast("Erreur d'affichage : " + e.message, "err"); }
+}
+const refresh = () => { renderView(S.tab); renderAccount(); };
+
+/* ================= COMPTE (en-tête) ================= */
+function renderAccount() {
+  const el = $("#acct");
+  if (S.user) {
+    const av = S.prof.avatar ? `<img class="mini-av" src="${esc(S.prof.avatar)}" alt="">` : `<span class="mini-av">${esc((S.username || "?")[0].toUpperCase())}</span>`;
+    el.innerHTML = `<span class="dot ${S.sync}" title="Synchronisation"></span>${av}<b>${esc(S.username)}</b>
+      <button class="btn ghost small" data-act="logout">Déconnexion</button>`;
+  } else {
+    el.innerHTML = `<button class="btn small" data-act="login">Se connecter</button>`;
+  }
+}
+function setSync(s) { S.sync = s; renderAccount(); }
+
+/* ================= CATALOGUE ================= */
+async function loadCatalog() {
+  S.catStatus = "loading"; renderView(S.tab);
+  try {
+    const r = await fetch("/api/cards");
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !Array.isArray(j.cards)) throw new Error(j.error || "HTTP " + r.status);
+    S.cards = j.cards;
+    S.byId = new Map(j.cards.map(c => [c.id, c]));
+    S.catStatus = "ok";
+  } catch (e) {
+    console.error("Catalogue :", e);
+    S.catStatus = "error"; S.catError = e.message;
+  }
+  renderView(S.tab);
+}
+function catStatusHTML() {
+  if (S.catStatus === "loading") return `<div class="empty"><div class="spinner"></div>Chargement des cartes Riftbound…</div>`;
+  return `<div class="empty">⚠️ Impossible de charger le catalogue : ${esc(S.catError)}<br><br><button class="btn" data-act="retry-cat">Réessayer</button></div>`;
+}
+function renderIntro() {
+  const el = $("#v-catalogue .intro");
+  el.innerHTML = S.user ? "" : `<div class="banner"><span>👋 <b>Mode invité</b> : ta collection est enregistrée sur cet appareil. Connecte-toi pour la sauvegarder en ligne et la <b>partager avec tes amis</b>.</span>
+    <button class="btn small" data-act="login">Se connecter / Créer un compte</button></div>`;
+}
+
+/* ================= FILTRES ================= */
+function renderFilters(v) {
+  const box = $(`#v-${v} .fbar`), f = S.f[v];
+  const uniq = k => [...new Set(S.cards.map(c => c[k]).filter(Boolean))].sort();
+  const sets = [...new Map(S.cards.filter(c => c.set).map(c => [c.set, c.setName || c.set])).entries()];
+  const regions = [...new Set(S.cards.flatMap(regionsOf))].sort();
+  const sel = (k, label, opts) => `<select data-view="${v}" data-f="${k}"><option value="">${label}</option>${
+    opts.map(([val, txt]) => `<option value="${esc(val)}" ${f[k] === val ? "selected" : ""}>${esc(txt)}</option>`).join("")}</select>`;
+  const sorts = [["number", "Tri : édition / numéro"], ["name", "Tri : nom"], ["energy", "Tri : coût en énergie"], ["rarity", "Tri : rareté"]];
+  if (v === "collection") sorts.unshift(["qty", "Tri : quantité"]);
+  box.innerHTML = `<div class="filters">
+    <input type="search" placeholder="🔍 Rechercher un nom, un code, un texte…" data-view="${v}" data-f="q" value="${esc(f.q)}">
+    <div class="row">
+      ${sel("set", "Toutes les éditions", sets.map(([s, n]) => [s, `${n} (${s})`]))}
+      ${sel("region", "Toutes les régions", regions.map(r => [r, r]))}
+      ${sel("type", "Tous les types", uniq("type").map(t => [t, TYPE_FR[t] || t]))}
+      ${sel("sup", "Champion, Signature…", uniq("superType").map(t => [t, SUP_FR[t] || t]))}
+      ${sel("rarity", "Toutes les raretés", RAR.map(r => [r, RAR_FR[r]]))}
+      <select data-view="${v}" data-f="sort">${sorts.map(([k, t]) => `<option value="${k}" ${f.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select>
+    </div>
+    <div class="runes">
+      ${Object.entries(RUNES).map(([k, r]) => `<button class="rune ${f.runes.has(k) ? "on" : ""}" style="--rc:${r.c}" data-view="${v}" data-rune="${k}">${r.fr}</button>`).join("")}
+      <button class="link" data-view="${v}" data-reset="1">Réinitialiser</button>
+      <span class="count"></span>
+    </div></div>`;
+}
+function applyFilters(list, f) {
+  const q = norm(f.q);
+  const out = list.filter(c => {
+    if (q && !norm(`${c.name} ${c.subtitle || ""} ${c.code || ""} ${c.text || ""}`).includes(q)) return false;
+    if (f.set && c.set !== f.set) return false;
+    if (f.runes.size && !(c.runes || []).some(r => f.runes.has(r))) return false;
+    if (f.region && !regionsOf(c).includes(f.region)) return false;
+    if (f.type && c.type !== f.type) return false;
+    if (f.sup && c.superType !== f.sup) return false;
+    if (f.rarity && c.rarity !== f.rarity) return false;
+    return true;
+  });
+  const byName = (a, b) => a.name.localeCompare(b.name);
+  const byNum = (a, b) => (a.set || "").localeCompare(b.set || "") || (parseInt(a.number) || 0) - (parseInt(b.number) || 0) || (a.code || "").localeCompare(b.code || "");
+  const sorters = {
+    name: (a, b) => byName(a, b) || byNum(a, b),
+    number: byNum,
+    energy: (a, b) => (parseInt(a.energy) || 0) - (parseInt(b.energy) || 0) || byName(a, b),
+    rarity: (a, b) => RAR.indexOf(b.rarity) - RAR.indexOf(a.rarity) || byName(a, b),
+    qty: (a, b) => qtyOf(b.id) - qtyOf(a.id) || byName(a, b)
+  };
+  return out.sort(sorters[f.sort] || sorters.name);
+}
+
+/* ================= GRILLES ================= */
+function tile(c, o = {}) {
+  const q = o.qty ?? qtyOf(c.id), star = S.top3.includes(c.id);
+  return `<div class="tile ${q ? "own" : ""}" data-open="${esc(c.id)}" ${o.ro ? 'data-ro="1"' : ""}>
+    <div class="img"><img loading="lazy" src="${esc(c.image)}" alt="${esc(c.name)}" onerror="this.style.opacity=.2">
+      ${q ? `<span class="qty">×${q}</span>` : ""}
+      ${o.ro ? "" : `<button class="star ${star ? "on" : ""}" data-star="${esc(c.id)}" title="Top 3 de ma galerie">★</button>
+      <button class="plus" data-add="${esc(c.id)}" title="Ajouter à ma collection">+</button>`}
+    </div>
+    <div class="nm" title="${esc(c.name)}">${esc(c.name)}${c.subtitle ? ` <span class="muted">· ${esc(c.subtitle)}</span>` : ""}</div>
+    <div class="meta">${esc(c.code || "")} ${runeDots(c.runes)}</div></div>`;
+}
+function renderGrid(v) {
+  const sec = $("#v-" + v), grid = sec.querySelector(".grid"), more = sec.querySelector(".more");
+  if (v === "catalogue" && S.catStatus !== "ok") { grid.innerHTML = catStatusHTML(); more.innerHTML = ""; return; }
+  const base = v === "catalogue" ? S.cards : Object.keys(S.col).map(getCard).filter(Boolean);
+  const list = applyFilters(base, S.f[v]), lim = S.limit[v];
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty">${v === "collection" && !Object.keys(S.col).length
+      ? `Ta collection est vide.<br><br><button class="btn" data-tab="catalogue">📚 Parcourir le catalogue</button> <button class="btn teal" data-tab="scanner">📷 Scanner une carte</button>`
+      : "Aucune carte ne correspond à ces filtres."}</div>`;
+  } else grid.innerHTML = list.slice(0, lim).map(c => tile(c)).join("");
+  more.innerHTML = list.length > lim ? `<button class="btn ghost" data-more="${v}">Afficher plus (${list.length - lim} restantes)</button>` : "";
+  const cnt = sec.querySelector(".count");
+  if (cnt) cnt.textContent = `${list.length} carte${list.length > 1 ? "s" : ""}`;
+}
+
+/* ================= COLLECTION : RÉSUMÉ ================= */
+function progressHTML(col) {
+  if (S.catStatus !== "ok") return "";
+  const sets = [...new Map(S.cards.filter(c => c.set).map(c => [c.set, c.setName || c.set])).entries()];
+  return sets.map(([s, n]) => {
+    const total = S.cards.filter(c => c.set === s).length;
+    const own = Object.keys(col).filter(id => (getCard(id) || {}).set === s).length;
+    const p = total ? Math.round(own / total * 100) : 0;
+    return `<div class="prog"><div class="lbl"><span>${esc(n)} (${esc(s)})</span><span>${own} / ${total} · ${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`;
+  }).join("");
+}
+function statsHTML(col) {
+  const ids = Object.keys(col), total = ids.reduce((a, id) => a + (col[id].qty || 0), 0);
+  const champs = ids.filter(id => (getCard(id) || col[id].card || {}).superType === "Champion").length;
+  const pct = S.cards.length ? Math.round(ids.length / S.cards.length * 100) :0;
+  return `<div class="stats"><div class="stat"><b>${ids.length}</b>cartes différentes</div><div class="stat"><b>${total}</b>exemplaires</div>
+    <div class="stat"><b>${champs}</b>champions</div><div class="stat"><b>${pct}%</b>du catalogue</div></div>`;
+}
+function renderSummary() {
+  $("#v-collection .summary").innerHTML = `<div class="panel"><h2>🗂️ Ma collection</h2>
+    ${S.user ? `<p class="muted">☁️ Sauvegardée en ligne et visible par tes amis.</p>` : `<p class="muted">💾 Enregistrée sur cet appareil. <button class="link" data-act="login">Connecte-toi</button> pour la sauvegarder en ligne et la partager.</p>`}
+    ${statsHTML(S.col)}${progressHTML(S.col)}</div>`;
+}
+
+/* ================= MODIFIER LA COLLECTION ================= */
+async function setQty(id, q) {
+  const c = getCard(id); if (!c) return;
+  q = Math.max(0, Math.min(99, q | 0));
+  if (q === 0) { delete S.col[id]; if (S.top3.includes(id)) { S.top3 = S.top3.filter(x => x !== id); pushProfile({ top3: S.top3 }); } }
+  else S.col[id] = { qty: q, card: mini(c) };
+  saveLocal(); refresh();
+  if ($("#modal").classList.contains("on") && $("#mbox").dataset.card === id) openCard(id);
+  if (S.user && S.sb) {
+    setSync("loading");
+    try {
+      const r = q === 0
+        ? await S.sb.from("collection").delete().eq("user_id", S.user.id).eq("card_id", id)
+        : await S.sb.from("collection").upsert({ user_id: S.user.id, card_id: id, qty: q, card: mini(c) });
+      if (r.error) throw r.error;
+      setSync("ok");
+    } catch (e) { setSync("err"); toast("Synchronisation impossible : " + frErr(e), "err"); }
+  }
+}
+function toggleStar(id) {
+  let t = [...S.top3];
+  if (t.includes(id)) t = t.filter(x => x !== id);
+  else {
+    if (t.length >= 3) { toast("Ton top 3 est complet : retire d'abord une carte (★)."); return; }
+    if (!qtyOf(id)) setQty(id, 1);
+    t.push(id); toast("Ajoutée à ton top 3 ★");
+  }
+  S.top3 = t; saveLocal(); refresh();
+  if ($("#modal").classList.contains("on") && $("#mbox").dataset.card === id) openCard(id);
+  pushProfile({ top3: t });
+}
+async function pushProfile(patch) {
+  if (!S.user || !S.sb) return;
+  const { error } = await S.sb.from("profiles").update(patch).eq("id", S.user.id);
+  if (error) toast("Profil non sauvegardé : " + frErr(error), "err");
+}
+
+/* ================= FICHE CARTE ================= */
+function openCard(id, ro = false, qtyOverride) {
+  const c = getCard(id); if (!c) return;
+  const q = qtyOverride ?? qtyOf(id), star = S.top3.includes(id);
+  const tag = (t, col) => t ? `<span class="tag" ${col ? `style="border-color:${col};color:${col}"` : ""}>${esc(t)}</span>` : "";
+  const st = [c.energy && `⚡ Énergie ${c.energy}`, c.might && `⚔ Puissance ${c.might}`, c.power && `◆ Coût rune ${c.power}`].filter(Boolean);
+  modal(`<div class="detail">
+    <div><img src="${esc(c.image)}" alt="${esc(c.name)}"></div>
+    <div>
+      <h2>${esc(c.name)}</h2>${c.subtitle ? `<div class="muted">${esc(c.subtitle)}</div>` : ""}
+      <div class="tags">${tag(c.code)}${tag(c.setName || c.set)}${tag(RAR_FR[c.rarity] || c.rarity, RAR_C[c.rarity])}${tag(TYPE_FR[c.type] || c.type)}${tag(SUP_FR[c.superType] || c.superType, "#c8aa6e")}
+        ${regionsOf(c).map(r => tag("📍 " + r, "#0ac8b9")).join("")}
+        ${(c.runes || []).map(k => RUNES[k] ? tag(RUNES[k].fr, RUNES[k].c) : "").join("")}</div>
+      ${st.length ? `<div class="muted">${st.join(" · ")}</div>` : ""}
+      ${c.text ? `<div class="ctext">${esc(c.text)}</div>` : ""}
+      ${c.artist ? `<div class="muted" style="font-size:13px">🎨 ${esc(c.artist)}</div>` : ""}
+      ${ro ? `<p><b>${q}</b> exemplaire${q > 1 ? "s" : ""} dans sa collection.</p>` : `
+      <div class="qctl"><span>Dans ma collection :</span>
+        <button class="btn ghost small" data-act="qty" data-id="${esc(id)}" data-d="-1">−</button><b>${q}</b>
+        <button class="btn small" data-act="qty" data-id="${esc(id)}" data-d="1">+</button></div>
+      <div style="margin-top:12px"><button class="btn ${star ? "" : "ghost"} small" data-star="${esc(id)}">${star ? "★ Dans mon top 3 (retirer)" : "☆ Ajouter à mon top 3"}</button></div>`}
+    </div></div>`);
+  $("#mbox").dataset.card = id;
+}
+function modal(html, small = false) {
+  const b = $("#mbox");
+  b.className = "mbox" + (small ? " sm" : ""); b.dataset.card = "";
+  b.innerHTML = `<button class="x" data-close="1">✕</button>` + html;
+  $("#modal").classList.add("on");
+}
+const closeModal = () => $("#modal").classList.remove("on");
+
+/* ================= CONNEXION ================= */
+function openAuth(mode = "login") {
+  if (!S.sb) {
+    modal(`<h2>Connexion indisponible</h2><p>${esc(S.sbError || "Le service de connexion est en cours de chargement, réessaie dans quelques secondes.")}</p>
+      <p class="muted">Tu peux continuer à utiliser le site sans compte.</p>`, true);
+    return;
+  }
+  const su = mode === "signup";
+  modal(`<div class="tabs2"><button class="${su ? "" : "on"}" data-act="auth-mode" data-m="login">Se connecter</button><button class="${su ? "on" : ""}" data-act="auth-mode" data-m="signup">Créer un compte</button></div>
+    <div class="form">
+      ${su ? `<input class="input" id="a-user" placeholder="Pseudo (3 à 20 caractères)" maxlength="20" autocomplete="username">` : ""}
+      <input class="input" id="a-email" type="email" placeholder="E-mail" autocomplete="email">
+      <input class="input" id="a-pw" type="password" placeholder="Mot de passe${su ? " (6 caractères min.)" : ""}" autocomplete="${su ? "new-password" : "current-password"}">
+      <div class="msg" id="a-msg"></div>
+      <button class="btn" data-act="auth-go" data-m="${mode}">${su ? "Créer mon compte" : "Se connecter"}</button>
+      <p class="muted" style="font-size:13px">Ta collection actuelle (sur cet appareil) sera ajoutée à ton compte.</p>
+    </div>`, true);
+  setTimeout(() => (su ? $("#a-user") : $("#a-email"))?.focus(), 50);
+}
+async function doAuth(mode) {
+  const msg = $("#a-msg"), btn = document.querySelector('[data-act="auth-go"]');
+  const show = (t, ok) => { msg.className = "msg " + (ok ? "ok" : "err"); msg.textContent = t; };
+  const email = $("#a-email").value.trim(), pw = $("#a-pw").value;
+  if (!email || !pw) return show("Remplis l'e-mail et le mot de passe.");
+  btn.disabled = true;
+  try {
+    if (mode === "signup") {
+      const user = $("#a-user").value.trim();
+      if (!/^[A-Za-z0-9_\-.]{3,20}$/.test(user)) throw new Error("Pseudo invalide : 3 à 20 caractères (lettres, chiffres, _ - .).");
+      const { data: taken } = await S.sb.from("profiles").select("id").ilike("username", user).limit(1);
+      if (taken && taken.length) throw new Error("Ce pseudo est déjà pris.");
+      const { data, error } = await S.sb.auth.signUp({ email, password: pw, options: { data: { username: user }, emailRedirectTo: location.origin } });
+      if (error) throw error;
+      if (!data.session) show("Compte créé ! Clique sur le lien reçu par e-mail pour le confirmer, puis connecte-toi.", true);
+      else closeModal();
+    } else {
+      const { error } = await S.sb.auth.signInWithPassword({ email, password: pw });
+      if (error) throw error;
+      closeModal();
+    }
+  } catch (e) { show(frErr(e)); }
+  btn.disabled = false;
+}
+async function initSupabase() {
+  let mod = null;
+  for (const u of ["https://esm.sh/@supabase/supabase-js@2", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"]) {
+    try { mod = await import(u); break; } catch (e) { console.warn("Chargement Supabase impossible depuis", u, e); }
+  }
+  if (!mod) { S.sbError = "Le service de connexion n'a pas pu être chargé (bloqueur de pub ou connexion). Le site reste utilisable sans compte."; renderAccount(); return; }
+  S.sb = mod.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+  S.sb.auth.onAuthStateChange((ev, session) => {
+    setTimeout(() => {
+      if (ev === "SIGNED_OUT") onLogout();
+      else if (session?.user) onLogin(session.user);
+    }, 0);
+  });
+  renderAccount();
+}
+let loggingIn = null;
+async function onLogin(user) {
+  if (S.user?.id === user.id || loggingIn === user.id) return;
+  loggingIn = user.id; S.user = user; setSync("loading");
+  try {
+    const { data: p } = await S.sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+    S.username = p?.username || user.user_metadata?.username || user.email;
+    const { data: rows, error } = await S.sb.from("collection").select("card_id,qty,card").eq("user_id", user.id);
+    if (error) throw error;
+    const merged = {}, ups = [];
+    for (const r of rows || []) merged[r.card_id] = { qty: r.qty, card: r.card };
+    for (const [id, v] of Object.entries(S.col)) {
+      if (!merged[id] || merged[id].qty < v.qty) { merged[id] = v; ups.push({ user_id: user.id, card_id: id, qty: v.qty, card: v.card }); }
+    }
+    if (ups.length) { const { error: e2 } = await S.sb.from("collection").upsert(ups); if (e2) throw e2; }
+    S.col = merged;
+    if (p) {
+      const patch = {};
+      if (p.top3?.length) S.top3 = p.top3.slice(0, 3); else if (S.top3.length) patch.top3 = S.top3;
+      if (p.bio) S.prof.bio = p.bio; else if (S.prof.bio) patch.bio = S.prof.bio;
+      if (p.avatar) S.prof.avatar = p.avatar; else if (S.prof.avatar) patch.avatar = S.prof.avatar;
+      if (Object.keys(patch).length) await S.sb.from("profiles").update(patch).eq("id", user.id);
+    } else toast("Ton profil n'existe pas encore dans la base (vérifie le script SQL).", "err");
+    saveLocal(); setSync("ok");
+    toast(`Connecté : ${S.username} ✓`);
+    loadFriends();
+  } catch (e) { console.error(e); setSync("err"); toast("Synchronisation impossible : " + frErr(e), "err"); }
+  loggingIn = null; refresh();
+}
+function onLogout() {
+  S.user = null; S.username = ""; S.sync = "";
+  S.fr = { friends: [], incoming: [], outgoing: [], loaded: false }; S.friendView = null;
+  refresh(); toast("Déconnecté. Ta collection reste disponible sur cet appareil.");
+}
+
+/* ================= GALERIE ================= */
+function galleryHTML({ name, avatar, bio, top3, col, editable }) {
+  const cards = top3.map(id => getCard(id) || col[id]?.card).filter(Boolean);
+  const pod = (c, p) => `<div class="pod p${p}">${c
+    ? `<div class="img" data-open="${esc(c.id)}" ${editable ? "" : 'data-ro="1"'}><img src="${esc(c.image)}" alt="${esc(c.name)}"></div><div class="rank">${["🥇", "🥈", "🥉"][p - 1]} ${esc(c.name)}</div>`
+    : `<div class="ph">${editable ? "Clique sur ★ sur une carte pour la mettre ici" : "Vide"}</div><div class="rank">${["🥇", "🥈", "🥉"][p - 1]}</div>`}</div>`;
+  return `<div class="panel"><div class="prof">
+      <label class="avatar ${editable ? "edit" : ""}" title="${editable ? "Changer ma photo" : ""}">${avatar ? `<img src="${esc(avatar)}" alt="">` : esc((name || "?")[0].toUpperCase())}
+        ${editable ? `<input type="file" accept="image/*" hidden data-avatar>` : ""}</label>
+      <div style="flex:1;min-width:220px"><h2 style="margin:0">${esc(name)}</h2>
+        ${editable ? `<textarea id="bio" maxlength="300" placeholder="Écris ta bio (deck préféré, champion favori…)">${esc(bio)}</textarea>
+          <button class="btn small" data-act="save-bio" style="margin-top:6px">Enregistrer la bio</button>`
+          : `<p>${bio ? esc(bio) : '<span class="muted">Pas de bio.</span>'}</p>`}
+      </div></div></div>
+    <div class="panel"><h2>🏆 Top 3</h2><div class="podium">${pod(cards[1], 2)}${pod(cards[0], 1)}${pod(cards[2], 3)}</div></div>
+    <div class="panel"><h2>📊 Statistiques</h2>${statsHTML(col)}${progressHTML(col)}</div>`;
+}
+function renderGalerie() {
+  const share = S.user
+    ? `<div class="banner"><span>✅ <b>Galerie partagée</b> : ton top 3 et ta collection sont visibles par tes ${S.fr.friends.length} ami${S.fr.friends.length > 1 ? "s" : ""}.</span><button class="btn small teal" data-tab="amis">👥 Gérer mes amis</button></div>`
+    : `<div class="banner warn"><span>🔒 <b>Partage verrouillé</b> : connecte-toi pour partager ta galerie et ta collection avec tes amis.</span><button class="btn small" data-act="login">Se connecter</button></div>`;
+  $("#v-galerie").innerHTML = share + galleryHTML({ name: S.user ? S.username : "Invité", avatar: S.prof.avatar, bio: S.prof.bio, top3: S.top3, col: S.col, editable: true });
+}
+async function setAvatar(file) {
+  try {
+    const url = await resizeImage(file, 160, 0.8, true);
+    S.prof.avatar = url; saveLocal(); refresh(); pushProfile({ avatar: url }); toast("Photo de profil mise à jour ✓");
+  } catch (e) { toast("Image illisible : " + e.message, "err"); }
+}
+
+/* ================= AMIS ================= */
+async function loadFriends() {
+  if (!S.user || !S.sb) return;
+  const { data, error } = await S.sb.from("friendships").select("*");
+  if (error) { toast("Amis : " + frErr(error), "err"); return; }
+  const me = S.user.id, ids = [...new Set((data || []).map(f => f.requester === me ? f.addressee : f.requester))];
+  let names = {};
+  if (ids.length) {
+    const { data: ps } = await S.sb.from("profiles").select("id,username,avatar").in("id", ids);
+    (ps || []).forEach(p => names[p.id] = p);
+  }
+  const wrap = f => { const other = f.requester === me ? f.addressee : f.requester; return { fid: f.id, uid: other, ...(names[other] || { username: "?" }) }; };
+  S.fr = {
+    friends: (data || []).filter(f => f.status === "accepted").map(wrap),
+    incoming: (data || []).filter(f => f.status === "pending" && f.addressee === me).map(wrap),
+    outgoing: (data || []).filter(f => f.status === "pending" && f.requester === me).map(wrap),
+    loaded: true
+  };
+  if (S.tab === "amis" || S.tab === "galerie") renderView(S.tab);
+}
+const avHTML = p => p.avatar ? `<img class="mini-av" src="${esc(p.avatar)}" alt="">` : `<span class="mini-av">${esc((p.username || "?")[0].toUpperCase())}</span>`;
+function renderAmis() {
+  const el = $("#v-amis");
+  if (!S.user) {
+    el.innerHTML = `<div class="panel lock"><div class="ic">🔒</div><h2>Les amis sont réservés aux membres</h2>
+      <p class="muted">Crée un compte gratuit pour ajouter des amis, partager ta galerie et voir leurs collections.<br>Ta collection actuelle sera conservée.</p>
+      <button class="btn" data-act="signup">Créer un compte</button> <button class="btn ghost" data-act="login">J'ai déjà un compte</button></div>`;
+    return;
+  }
+  if (S.friendView) {
+    const fv = S.friendView;
+    const list = Object.keys(fv.col).map(id => getCard(id) || fv.col[id].card).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
+    el.innerHTML = `<button class="btn ghost small" data-act="fr-back" style="margin-bottom:12px">← Retour à mes amis</button>
+      ${galleryHTML({ name: fv.profile.username, avatar: fv.profile.avatar, bio: fv.profile.bio, top3: fv.profile.top3 || [], col: fv.col, editable: false })}
+      <div class="panel"><h2>🗂️ Sa collection (${list.length})</h2><div class="grid">${list.length ? list.map(c => tile(c, { ro: true, qty: fv.col[c.id]?.qty || 0 })).join("") : '<div class="empty">Collection vide.</div>'}</div></div>`;
+    return;
+  }
+  const item = (p, btns) => `<div class="fitem">${avHTML(p)}<span class="n">${esc(p.username)}</span>${btns}</div>`;
+  const { friends, incoming, outgoing } = S.fr;
+  el.innerHTML = `
+    <div class="panel"><h2>➕ Ajouter un ami</h2>
+      <div class="row"><input class="input" id="fr-q" placeholder="Pseudo de ton ami…" style="flex:1"><button class="btn" data-act="fr-search">Rechercher</button></div>
+      <div id="fr-res" class="flist" style="margin-top:10px"></div></div>
+    ${incoming.length ? `<div class="panel"><h2>📩 Demandes reçues (${incoming.length})</h2><div class="flist">${incoming.map(p => item(p,
+      `<button class="btn small teal" data-act="fr-accept" data-fid="${p.fid}">Accepter</button><button class="btn small danger" data-act="fr-remove" data-fid="${p.fid}">Refuser</button>`)).join("")}</div></div>` : ""}
+    <div class="panel"><h2>👥 Mes amis (${friends.length})</h2><div class="flist">${friends.length ? friends.map(p => item(p,
+      `<button class="btn small" data-act="fr-view" data-uid="${p.uid}">Voir sa galerie</button><button class="btn small danger" data-act="fr-remove" data-fid="${p.fid}" data-confirm="1">Retirer</button>`)).join("")
+      : '<p class="muted">Tu n\'as pas encore d\'amis. Cherche leur pseudo ci-dessus !</p>'}</div></div>
+    ${outgoing.length ? `<div class="panel"><h2>⏳ Demandes envoyées</h2><div class="flist">${outgoing.map(p => item(p,
+      `<span class="muted">En attente</span><button class="btn small ghost" data-act="fr-remove" data-fid="${p.fid}">Annuler</button>`)).join("")}</div></div>` : ""}`;
+}
+async function searchFriends() {
+  const q = $("#fr-q").value.trim(), box = $("#fr-res");
+  if (q.length < 2) { box.innerHTML = '<p class="muted">Tape au moins 2 caractères.</p>'; return; }
+  box.innerHTML = '<p class="muted">Recherche…</p>';
+  const { data, error } = await S.sb.from("profiles").select("id,username,avatar").ilike("username", `%${q.replace(/[%_]/g, "")}%`).neq("id", S.user.id).limit(10);
+  if (error) { box.innerHTML = `<p class="muted">${esc(frErr(error))}</p>`; return; }
+  const known = new Map([...S.fr.friends, ...S.fr.incoming, ...S.fr.outgoing].map(p => [p.uid, p]));
+  box.innerHTML = (data || []).length ? data.map(p => {
+    const k = known.get(p.id);
+    const st = S.fr.friends.some(f => f.uid === p.id) ? '<span class="muted">Déjà ami ✓</span>'
+      : S.fr.incoming.some(f => f.uid === p.id) ? `<button class="btn small teal" data-act="fr-accept" data-fid="${k.fid}">Accepter sa demande</button>`
+      : S.fr.outgoing.some(f => f.uid === p.id) ? '<span class="muted">Demande envoyée</span>'
+      : `<button class="btn small" data-act="fr-add" data-uid="${p.id}">Envoyer une demande</button>`;
+    return `<div class="fitem">${avHTML(p)}<span class="n">${esc(p.username)}</span>${st}</div>`;
+  }).join("") : '<p class="muted">Aucun joueur trouvé.</p>';
+}
+async function frAction(act, d) {
+  try {
+    let r;
+    if (act === "fr-add") r = await S.sb.from("friendships").insert({ requester: S.user.id, addressee: d.uid });
+    if (act === "fr-accept") r = await S.sb.from("friendships").update({ status: "accepted" }).eq("id", d.fid);
+    if (act === "fr-remove") {
+      if (d.confirm && !confirm("Retirer cet ami ?")) return;
+      r = await S.sb.from("friendships").delete().eq("id", d.fid);
+    }
+    if (r?.error) throw r.error;
+    toast({ "fr-add": "Demande envoyée ✓", "fr-accept": "Vous êtes maintenant amis 🎉", "fr-remove": "C'est fait." }[act]);
+    await loadFriends();
+  } catch (e) { toast(e.code === "23505" ? "Une demande existe déjà." : frErr(e), "err"); }
+}
+async function viewFriend(uid) {
+  try {
+    const { data: p, error } = await S.sb.from("profiles").select("*").eq("id", uid).maybeSingle();
+    if (error || !p) throw error || new Error("Profil introuvable.");
+    const { data: rows, error: e2 } = await S.sb.from("collection").select("card_id,qty,card").eq("user_id", uid);
+    if (e2) throw e2;
+    const col = {}; (rows || []).forEach(r => col[r.card_id] = { qty: r.qty, card: r.card });
+    S.friendView = { profile: p, col }; renderAmis(); window.scrollTo(0, 0);
+  } catch (e) { toast(frErr(e), "err"); }
+}
+
+/* ================= SCANNER ================= */
+function resizeImage(file, max, quality, square = false) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
-      const r = Math.min(1, max / Math.max(img.width, img.height));
-      const cv = document.createElement("canvas");
-      cv.width = Math.round(img.width * r);
-      cv.height = Math.round(img.height * r);
-      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
-      URL.revokeObjectURL(url);
-      resolve(cv.toDataURL("image/jpeg", quality || 0.85));
+      let w = img.width, h = img.height, sx = 0, sy = 0, sw = w, sh = h;
+      if (square) { const m = Math.min(w, h); sx = (w - m) / 2; sy = (h - m) / 2; sw = sh = m; w = h = Math.min(max, m); }
+      else { const r = Math.min(1, max / Math.max(w, h)); w = Math.round(w * r); h = Math.round(h * r); }
+      const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+      cv.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      URL.revokeObjectURL(url); res(cv.toDataURL("image/jpeg", quality));
     };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Image illisible")); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("format non supporté")); };
     img.src = url;
   });
 }
-
-function loadScript(src) {
-  return new Promise((resolve, reject) => {
-    if (document.querySelector("script[src=\"" + src + "\"]")) return resolve();
+let tessP = null;
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  tessP ||= new Promise((res, rej) => {
     const s = document.createElement("script");
-    s.src = src; s.onload = resolve; s.onerror = () => reject(new Error("Impossible de charger " + src));
+    s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    s.onload = () => res(window.Tesseract); s.onerror = () => rej(new Error("Tesseract non chargé"));
     document.head.appendChild(s);
   });
+  return tessP;
 }
-
-/* ================================================================
-   Affichage des cartes
-   ================================================================ */
-function qtyOf(id) { const r = myCol.get(id); return r ? r.qty : 0; }
-function top3() { return (profile && Array.isArray(profile.top3)) ? profile.top3 : []; }
-function regionsOf(c) { return (c.regions && c.regions.length) ? c.regions : (c.region ? [c.region] : []); }
-
-function dotsHTML(c) {
-  return (c.runes || []).map(r => RUNES[r] ? `<span class="dot" title="${RUNES[r].fr}" style="background:${RUNES[r].c};color:${RUNES[r].c}"></span>` : "").join("");
+const setsKnown = () => new Set(S.cards.map(c => c.set));
+function byCode(set, num, variant) {
+  const n = parseInt(num);
+  return S.cards.filter(c => c.set === set && parseInt(c.number) === n)
+    .sort((a, b) => (variant && a.code.toLowerCase().includes(num + variant) ? -1 : 0) - (variant && b.code.toLowerCase().includes(num + variant) ? -1 : 0));
 }
-
-function cardHTML(c, view) {
-  const q = view === "fcol" ? (c.qty || 0) : qtyOf(c.id);
-  const isTop = view !== "fcol" && top3().includes(c.id);
-  const dim = view === "cat" && q === 0 && myCol.size > 0 && FS.cat.dimUnowned;
-  return `<div class="card${dim ? " dim" : ""}" data-act="open-card" data-id="${esc(c.id)}" data-view="${view}">
-    <div class="img"><img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy"></div>
-    ${q ? `<span class="qty">×${q}</span>` : ""}
-    ${isTop ? `<span class="star">★</span>` : ""}
-    <div class="meta">
-      <b title="${esc(c.name)}">${esc(c.name)}</b>
-      <div class="row"><small>${esc(c.code || c.set || "")}</small><span class="dots">${dotsHTML(c)}</span></div>
-    </div>
-  </div>`;
+function parseCode(str) {
+  const m = String(str || "").match(/([A-Z0-9]{3})\s*[-–—]?\s*(\d{1,3})([a-z])?(?:\s*\/\s*\d{2,3})?/i);
+  if (!m) return null;
+  const set = m[1].toUpperCase().replace(/0/g, "O").replace(/1/g, "I").replace(/5/g, "S").replace(/8/g, "B");
+  return { set, num: m[2], variant: (m[3] || "").toLowerCase() };
 }
-
-function myList() {
-  return [...myCol.entries()].map(([id, r]) => {
-    const base = BYID.get(id) || r.card || {};
-    return Object.assign({}, base, { id: id, qty: r.qty });
-  });
-}
-
-function srcOf(view) {
-  if (view === "cat") return CARDS;
-  if (view === "col") return myList();
-  return FRIEND ? FRIEND.list : [];
-}
-
-function applyFilters(list, f) {
-  const q = norm(f.q);
-  const r = list.filter(c => {
-    if (q && !norm([c.name, c.subtitle, c.code, c.text, (c.tags || []).join(" ")].join(" ")).includes(q)) return false;
-    if (f.set && c.set !== f.set) return false;
-    if (f.runes.length && !f.runes.some(x => (c.runes || []).includes(x))) return false;
-    if (f.region && !regionsOf(c).includes(f.region)) return false;
-    if (f.type && c.type !== f.type) return false;
-    if (f.rarity && c.rarity !== f.rarity) return false;
-    if (f.sup && c.superType !== f.sup) return false;
-    return true;
-  });
-  const byCode = (a, b) => (a.set || "").localeCompare(b.set || "") || (parseInt(a.number) || 0) - (parseInt(b.number) || 0) || (a.code || "").localeCompare(b.code || "");
-  const sorts = {
-    set: byCode,
-    name: (a, b) => (a.name || "").localeCompare(b.name || "") || byCode(a, b),
-    cost: (a, b) => (parseInt(a.energy) || 0) - (parseInt(b.energy) || 0) || byCode(a, b),
-    rarity: (a, b) => ((RAR[b.rarity] || {}).o || 0) - ((RAR[a.rarity] || {}).o || 0) || byCode(a, b),
-    qty: (a, b) => (b.qty || qtyOf(b.id)) - (a.qty || qtyOf(a.id)) || byCode(a, b)
-  };
-  return r.sort(sorts[f.sort] || byCode);
-}
-
-function opt(v, label, sel) { return `<option value="${esc(v)}"${v === sel ? " selected" : ""}>${esc(label)}</option>`; }
-
-function buildFilterBar(view) {
-  const box = $("#filters-" + view);
-  if (!box) return;
-  const list = srcOf(view);
-  const f = FS[view];
-  const sets = new Map(), regions = new Set(), types = new Set(), rars = new Set(), sups = new Set();
-  list.forEach(c => {
-    if (c.set) sets.set(c.set, c.setName || c.set);
-    regionsOf(c).forEach(r => regions.add(r));
-    if (c.type) types.add(c.type);
-    if (c.rarity) rars.add(c.rarity);
-    if (c.superType) sups.add(c.superType);
-  });
-  const sortArr = a => [...a].sort((x, y) => String(x).localeCompare(String(y)));
-  box.innerHTML = `
-    <div class="filters">
-      <input type="search" data-filter="q" data-view="${view}" placeholder="Rechercher un nom, un code, un texte…" value="${esc(f.q)}">
-      <select data-filter="set" data-view="${view}">${opt("", "Toutes les éditions", f.set)}${[...sets.entries()].sort().map(([k, n]) => opt(k, k + " – " + n, f.set)).join("")}</select>
-      <select data-filter="region" data-view="${view}">${opt("", "Toutes les régions", f.region)}${sortArr(regions).map(r => opt(r, r, f.region)).join("")}</select>
-      <select data-filter="type" data-view="${view}">${opt("", "Tous les types", f.type)}${sortArr(types).map(t => opt(t, TYPES_FR[t] || t, f.type)).join("")}</select>
-      <select data-filter="sup" data-view="${view}">${opt("", "Champion, Signature…", f.sup)}${sortArr(sups).map(t => opt(t, SUP_FR[t] || t, f.sup)).join("")}</select>
-      <select data-filter="rarity" data-view="${view}">${opt("", "Toutes les raretés", f.rarity)}${[...rars].sort((a, b) => ((RAR[a] || {}).o || 0) - ((RAR[b] || {}).o || 0)).map(t => opt(t, (RAR[t] || {}).fr || t, f.rarity)).join("")}</select>
-      <select data-filter="sort" data-view="${view}">
-        ${opt("set", "Trier : édition et numéro", f.sort)}${opt("name", "Trier : nom", f.sort)}${opt("cost", "Trier : coût", f.sort)}${opt("rarity", "Trier : rareté", f.sort)}${view !== "cat" ? opt("qty", "Trier : quantité", f.sort) : ""}
-      </select>
-      <button class="btn ghost small" data-act="reset-filters" data-view="${view}">Réinitialiser</button>
-    </div>
-    <div class="chips">
-      ${Object.entries(RUNES).map(([k, r]) => `<button class="chip${f.runes.includes(k) ? " on" : ""}" style="--c:${r.c}" data-act="rune" data-view="${view}" data-rune="${k}"><i></i>${r.fr}</button>`).join("")}
-    </div>`;
-}
-
-function renderGrid(view) {
-  const grid = $("#grid-" + view);
-  if (!grid) return;
-  const f = FS[view];
-  const src = srcOf(view);
-  const list = applyFilters(src, f);
-  $("#count-" + view).textContent = list.length + " carte" + (list.length > 1 ? "s" : "") + (src.length !== list.length ? " sur " + src.length : "");
-  if (!list.length) {
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">${src.length ? "Aucune carte ne correspond à ces filtres." : (view === "col" ? "Ta collection est vide. Scanne une carte ou ajoute-en depuis le Catalogue." : "Aucune carte.")}</div>`;
-    $("#more-" + view).innerHTML = "";
-    return;
-  }
-  grid.innerHTML = list.slice(0, f.limit).map(c => cardHTML(c, view)).join("");
-  $("#more-" + view).innerHTML = list.length > f.limit
-    ? `<button class="btn ghost" data-act="more" data-view="${view}">Voir plus (${list.length - f.limit} restantes)</button>` : "";
-}
-
-function refreshView(view) { buildFilterBar(view); renderGrid(view); }
-
-/* ================================================================
-   Fenêtre de détail d'une carte
-   ================================================================ */
-function findCard(id, view) {
-  if (view === "fcol" && FRIEND) { const c = FRIEND.list.find(x => x.id === id); if (c) return c; }
-  if (BYID.has(id)) return BYID.get(id);
-  const r = myCol.get(id); if (r && r.card) return Object.assign({}, r.card, { id: id });
-  return SCAN_CANDS.find(x => x.id === id) || null;
-}
-
-function openCard(c, view) { MODAL = { c: c, view: view }; renderModal(); show("#modal", true); }
-function closeModal() { MODAL = null; show("#modal", false); }
-
-function renderModal() {
-  if (!MODAL) return;
-  const c = MODAL.c, view = MODAL.view;
-  const readOnly = view === "fcol";
-  const q = readOnly ? (c.qty || 0) : qtyOf(c.id);
-  const isTop = top3().includes(c.id);
-  const rar = RAR[c.rarity];
-  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
-  const runes = (c.runes || []).map(r => RUNES[r] ? `<span style="color:${RUNES[r].c};font-weight:700">● ${RUNES[r].fr}</span>` : "").join(" &nbsp;");
-  $("#modal-box").innerHTML = `
-    <button class="close" data-act="close-modal">×</button>
-    <div class="mcard">
-      <div><img src="${esc(c.image)}" alt="${esc(c.name)}"></div>
-      <div>
-        <h2>${esc(c.name)}</h2>
-        ${c.subtitle ? `<div class="muted">${esc(c.subtitle)}</div>` : ""}
-        <dl class="info">
-          ${row("Édition", esc((c.setName || c.set || "") + (c.set && c.setName && c.setName !== c.set ? " (" + c.set + ")" : "")))}
-          ${row("Code", esc(c.code))}
-          ${row("Type", esc([TYPES_FR[c.type] || c.type, SUP_FR[c.superType] || c.superType].filter(Boolean).join(" · ")))}
-          ${row("Rareté", rar ? `<span class="rar" style="color:${rar.c}">${rar.fr}</span>` : esc(c.rarity))}
-          ${row("Runes", runes)}
-          ${row("Région", esc(regionsOf(c).join(", ")))}
-          ${row("Coût", esc(c.energy))}
-          ${row("Puissance", c.might ? esc(c.might) + " ⚔" : "")}
-          ${row("Illustration", esc(c.artist))}
-        </dl>
-        ${c.text ? `<div class="ctext">${esc(c.text)}</div>` : ""}
-        ${readOnly
-          ? `<p class="muted" style="margin-top:14px">Exemplaires dans sa collection : <b>${q}</b></p>`
-          : `<div class="qtyctl">
-               <button class="btn ghost" data-act="minus" ${q ? "" : "disabled"}>−</button>
-               <b>${q}</b>
-               <button class="btn" data-act="plus">+ Ajouter</button>
-             </div>
-             ${q ? `<button class="btn ${isTop ? "ghost" : "teal"}" data-act="star">${isTop ? "★ Retirer de mon top 3" : "☆ Mettre dans mon top 3"}</button>` : `<p class="muted">Ajoute la carte à ta collection pour pouvoir la mettre dans ton top 3.</p>`}`}
-      </div>
-    </div>`;
-}
-
-/* ================================================================
-   Base de données : collection et profil
-   ================================================================ */
-function slim(c) {
-  const keys = ["id", "name", "subtitle", "code", "set", "number", "setName", "type", "superType", "rarity", "runes", "region", "regions", "energy", "might", "artist", "text", "image", "orientation"];
-  const o = {}; keys.forEach(k => { if (c[k] != null && c[k] !== "") o[k] = c[k]; }); return o;
-}
-
-async function setQty(card, qty) {
-  if (!me || !card || !card.id) return;
-  if (PENDING.has(card.id)) return;
-  PENDING.add(card.id);
-  const before = myCol.get(card.id);
-  try {
-    if (qty <= 0) {
-      myCol.delete(card.id);
-      afterChange();
-      const { error } = await sb.from("collection").delete().eq("user_id", me.id).eq("card_id", card.id);
-      if (error) throw error;
-      if (top3().includes(card.id)) await saveTop3(top3().filter(x => x !== card.id));
-    } else {
-      myCol.set(card.id, { qty: qty, card: slim(card) });
-      afterChange();
-      const { error } = await sb.from("collection").upsert(
-        { user_id: me.id, card_id: card.id, qty: qty, card: slim(card) },
-        { onConflict: "user_id,card_id" });
-      if (error) throw error;
-    }
-  } catch (e) {
-    if (before) myCol.set(card.id, before); else myCol.delete(card.id);
-    afterChange();
-    toast("Enregistrement impossible : " + (e.message || e), "err");
-  } finally {
-    PENDING.delete(card.id);
-  }
-}
-
-function afterChange() {
-  renderModal();
-  if (currentTab === "catalogue") renderGrid("cat");
-  if (currentTab === "collection") { renderColStats(); refreshView("col"); }
-  if (currentTab === "gallery") renderGallery();
-}
-
-async function saveTop3(arr) {
-  if (!profile || profile.missing) { toast("Ton profil n’existe pas dans la base (voir le message en haut de la Galerie).", "err"); return; }
-  const old = profile.top3;
-  profile.top3 = arr;
-  afterChange();
-  const { error } = await sb.from("profiles").update({ top3: arr }).eq("id", me.id);
-  if (error) { profile.top3 = old; afterChange(); toast("Top 3 non enregistré : " + error.message, "err"); }
-}
-
-async function toggleStar(id) {
-  const t = top3();
-  if (t.includes(id)) return saveTop3(t.filter(x => x !== id));
-  if (t.length >= 3) return toast("Ton top 3 est complet. Retire d’abord une carte (★ dans ta Galerie).", "err");
-  await saveTop3(t.concat(id));
-  toast("Carte ajoutée à ton top 3 ★");
-}
-
-async function loadProfile() {
-  const { data, error } = await sb.from("profiles").select("*").eq("id", me.id).maybeSingle();
-  if (error) toast("Profil : " + error.message, "err");
-  if (data) { profile = data; if (!Array.isArray(profile.top3)) profile.top3 = []; }
-  else {
-    const fallback = (me.user_metadata && me.user_metadata.username) || (me.email || "joueur").split("@")[0];
-    profile = { id: me.id, username: fallback, bio: "", avatar: "", top3: [], missing: true };
-  }
-  $("#user-name").textContent = profile.username;
-}
-
-async function loadCollection() {
-  myCol.clear();
-  const { data, error } = await sb.from("collection").select("card_id,qty,card").eq("user_id", me.id);
-  if (error) { toast("Collection : " + error.message, "err"); return; }
-  (data || []).forEach(r => myCol.set(r.card_id, { qty: r.qty, card: r.card }));
-}
-
-/* ================================================================
-   Onglets
-   ================================================================ */
-function showTab(name) {
-  currentTab = name;
-  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
-  ["catalogue", "collection", "scan", "gallery", "friends"].forEach(t => show("#tab-" + t, t === name));
-  if (name === "catalogue") { if (cardsLoaded) refreshView("cat"); }
-  if (name === "collection") { renderColStats(); refreshView("col"); }
-  if (name === "gallery") renderGallery();
-  if (name === "friends") { show("#friends-main", true); show("#friend-view", false); loadFriends(); }
-  window.scrollTo({ top: 0 });
-}
-
-function renderColStats() {
-  const list = myList();
-  const total = list.reduce((s, c) => s + (c.qty || 0), 0);
-  const bySet = new Map();
-  CARDS.forEach(c => { if (!bySet.has(c.set)) bySet.set(c.set, { name: c.setName || c.set, total: 0, own: 0 }); bySet.get(c.set).total++; });
-  list.forEach(c => { const s = bySet.get(c.set); if (s) s.own++; });
-  const pct = CARDS.length ? Math.round(list.length / CARDS.length * 1000) / 10 : 0;
-  $("#col-stats").innerHTML = `
-    <div class="stats">
-      <div class="stat"><b>${total}</b><span>cartes au total</span></div>
-      <div class="stat"><b>${list.length}</b><span>cartes différentes</span></div>
-      <div class="stat"><b>${pct}%</b><span>du catalogue</span></div>
-    </div>
-    ${bySet.size ? `<div class="prog">${[...bySet.entries()].sort().map(([k, s]) => `
-      <div class="p"><div style="display:flex;justify-content:space-between"><span>${esc(k)} – ${esc(s.name)}</span><span class="muted">${s.own} / ${s.total}</span></div>
-      <div class="bar"><i style="width:${s.total ? (s.own / s.total * 100) : 0}%"></i></div></div>`).join("")}</div>` : ""}`;
-}
-
-/* ================================================================
-   Galerie
-   ================================================================ */
-function avatarHTML(p, small) {
-  const cls = "avatar" + (small ? " sm" : "");
-  if (p && p.avatar) return `<img class="${cls}" src="${esc(p.avatar)}" alt="">`;
-  return `<div class="${cls}">${esc(((p && p.username) || "?").charAt(0).toUpperCase())}</div>`;
-}
-
-function podiumHTML(ids, lookup, view) {
-  const ranks = [1, 0, 2];
-  return `<div class="podium">${ranks.map(i => {
-    const id = ids[i];
-    const c = id ? lookup(id) : null;
-    const cls = "slot r" + (i + 1);
-    if (!c) return `<div class="${cls}"><div class="ph">${i === 0 ? "1re place" : (i + 1) + "e place"}<br>vide</div><div class="step">${i + 1}</div></div>`;
-    return `<div class="${cls}">${cardHTML(c, view)}<div class="step">${i + 1}</div></div>`;
-  }).join("")}</div>`;
-}
-
-function renderGallery() {
-  if (!profile) return;
-  const list = myList();
-  const total = list.reduce((s, c) => s + (c.qty || 0), 0);
-  $("#gallery-view").innerHTML = `
-    ${profile.missing ? `<div class="msg err" style="margin-bottom:14px">Ton profil n’existe pas dans la base de données, donc ton top 3 et ta bio ne peuvent pas être enregistrés.
-      Dans Supabase, va dans <b>SQL Editor</b> et lance le petit script de réparation que je t’ai donné, puis recharge la page.</div>` : ""}
-    <div class="phead">
-      ${avatarHTML(profile)}
-      <div>
-        <h2>${esc(profile.username)}</h2>
-        <div class="bio">${esc(profile.bio || "Pas encore de bio.")}</div>
-        <div class="muted" style="margin-top:6px">${total} cartes · ${list.length} différentes</div>
-      </div>
-    </div>
-    <h3>Mes 3 meilleures cartes</h3>
-    ${podiumHTML(top3(), id => { const c = findCard(id, "col"); return c ? Object.assign({}, c, { qty: qtyOf(id) }) : null; }, "col")}
-    <p class="muted" style="text-align:center">Clique sur une carte de ta collection puis sur « ☆ Mettre dans mon top 3 ».</p>`;
-  $("#bio-input").value = profile.bio || "";
-  $("#avatar-preview").innerHTML = avatarHTML({ avatar: pendingAvatar != null ? pendingAvatar : profile.avatar, username: profile.username });
-}
-
-async function saveProfile() {
-  if (profile.missing) return toast("Ton profil n’existe pas encore dans la base (voir le message en haut).", "err");
-  const upd = { bio: $("#bio-input").value.slice(0, 300) };
-  if (pendingAvatar != null) upd.avatar = pendingAvatar;
-  const { error } = await sb.from("profiles").update(upd).eq("id", me.id);
-  if (error) return toast("Profil non enregistré : " + error.message, "err");
-  Object.assign(profile, upd);
-  pendingAvatar = null;
-  renderGallery();
-  toast("Profil enregistré ✔");
-}
-
-/* ================================================================
-   Amis
-   ================================================================ */
-async function loadFriends() {
-  if (!me) return;
-  const { data, error } = await sb.from("friendships").select("*");
-  if (error) { toast("Amis : " + error.message, "err"); return; }
-  FR.rows = data || [];
-  const ids = [...new Set(FR.rows.map(r => r.requester === me.id ? r.addressee : r.requester))];
-  FR.profiles = new Map();
-  if (ids.length) {
-    const { data: ps } = await sb.from("profiles").select("id,username,avatar,bio,top3").in("id", ids);
-    (ps || []).forEach(p => FR.profiles.set(p.id, p));
-  }
-  renderFriends();
-}
-
-function renderFriends() {
-  const incoming = FR.rows.filter(r => r.status === "pending" && r.addressee === me.id);
-  const outgoing = FR.rows.filter(r => r.status === "pending" && r.requester === me.id);
-  const friends = FR.rows.filter(r => r.status === "accepted");
-  const other = r => FR.profiles.get(r.requester === me.id ? r.addressee : r.requester) || { username: "Joueur inconnu" };
-  const item = (p, acts) => `<div class="fitem">${avatarHTML(p, true)}<span class="name">${esc(p.username)}</span><span class="acts">${acts}</span></div>`;
-  $("#friend-incoming").innerHTML = incoming.length ? incoming.map(r => item(other(r),
-    `<button class="btn teal small" data-act="friend-accept" data-fid="${r.id}">Accepter</button>
-     <button class="btn danger small" data-act="friend-remove" data-fid="${r.id}">Refuser</button>`)).join("")
-    : `<p class="muted">Aucune demande en attente.</p>`;
-  $("#friend-list").innerHTML = friends.length ? friends.map(r => { const p = other(r); return item(p,
-    `<button class="btn small" data-act="friend-view" data-uid="${esc(p.id)}">Voir sa galerie</button>
-     <button class="btn danger small" data-act="friend-remove" data-fid="${r.id}">Retirer</button>`); }).join("")
-    : `<p class="muted">Tu n’as pas encore d’amis. Cherche un pseudo ci-dessus.</p>`;
-  $("#friend-outgoing").innerHTML = outgoing.length ? outgoing.map(r => item(other(r),
-    `<span class="muted">En attente</span>
-     <button class="btn ghost small" data-act="friend-remove" data-fid="${r.id}">Annuler</button>`)).join("")
-    : `<p class="muted">Aucune.</p>`;
-  const b = $("#friend-badge");
-  b.textContent = incoming.length; show(b, incoming.length > 0);
-}
-
-async function searchFriends() {
-  const q = $("#friend-q").value.trim().replace(/[%_]/g, "");
-  const box = $("#friend-results");
-  if (q.length < 2) { box.innerHTML = `<p class="muted">Tape au moins 2 lettres.</p>`; return; }
-  const { data, error } = await sb.from("profiles").select("id,username,avatar").ilike("username", "%" + q + "%").neq("id", me.id).limit(10);
-  if (error) { box.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
-  if (!data || !data.length) { box.innerHTML = `<p class="muted">Aucun joueur trouvé.</p>`; return; }
-  box.innerHTML = data.map(p => {
-    const rel = FR.rows.find(r => (r.requester === p.id || r.addressee === p.id));
-    let act = `<button class="btn small" data-act="friend-add" data-uid="${esc(p.id)}">+ Ajouter</button>`;
-    if (rel && rel.status === "accepted") act = `<span class="muted">Déjà ami</span>`;
-    else if (rel && rel.requester === me.id) act = `<span class="muted">Demande envoyée</span>`;
-    else if (rel) act = `<button class="btn teal small" data-act="friend-accept" data-fid="${rel.id}">Accepter sa demande</button>`;
-    return `<div class="fitem">${avatarHTML(p, true)}<span class="name">${esc(p.username)}</span><span class="acts">${act}</span></div>`;
-  }).join("");
-}
-
-async function sendRequest(uid) {
-  const { error } = await sb.from("friendships").insert({ requester: me.id, addressee: uid });
-  if (error) return toast(error.code === "23505" ? "Une demande existe déjà avec ce joueur." : "Demande impossible : " + error.message, "err");
-  toast("Demande d’ami envoyée ✔");
-  await loadFriends(); searchFriends();
-}
-
-async function acceptRequest(fid) {
-  const { error } = await sb.from("friendships").update({ status: "accepted" }).eq("id", fid);
-  if (error) return toast("Impossible d’accepter : " + error.message, "err");
-  toast("Vous êtes maintenant amis ✔");
-  await loadFriends(); if ($("#friend-q").value.trim()) searchFriends();
-}
-
-async function removeFriendship(fid) {
-  if (!confirm("Confirmer ?")) return;
-  const { error } = await sb.from("friendships").delete().eq("id", fid);
-  if (error) return toast("Action impossible : " + error.message, "err");
-  await loadFriends();
-}
-
-async function viewFriend(uid) {
-  const p = FR.profiles.get(uid);
-  if (!p) return;
-  const { data, error } = await sb.from("collection").select("card_id,qty,card").eq("user_id", uid);
-  if (error) return toast("Collection de ton ami : " + error.message, "err");
-  const list = (data || []).map(r => Object.assign({}, BYID.get(r.card_id) || r.card || {}, { id: r.card_id, qty: r.qty }));
-  FRIEND = { profile: p, list: list };
-  FS.fcol = newFilter();
-  const total = list.reduce((s, c) => s + c.qty, 0);
-  $("#friend-head").innerHTML = `
-    <div class="phead">${avatarHTML(p)}<div><h2>${esc(p.username)}</h2>
-      <div class="bio">${esc(p.bio || "Pas encore de bio.")}</div>
-      <div class="muted" style="margin-top:6px">${total} cartes · ${list.length} différentes</div></div></div>
-    <h3>Son top 3</h3>
-    ${podiumHTML(p.top3 || [], id => list.find(c => c.id === id) || BYID.get(id) || null, "fcol")}`;
-  show("#friends-main", false); show("#friend-view", true);
-  refreshView("fcol");
-  window.scrollTo({ top: 0 });
-}
-
-/* ================================================================
-   Scanner
-   ================================================================ */
-function parseCode(s) {
-  const m = String(s || "").toUpperCase().match(/([A-Z]{3})\s*[-–•·.]?\s*0*(\d{1,3})([A-Z])?\s*(?:\/\s*(\d{2,3}))?/);
-  return m ? { set: m[1], num: parseInt(m[2]), total: m[4] || "" } : null;
-}
-
-function matchCode(p) {
-  if (!p || (!p.set && !p.total)) return [];
-  return CARDS.filter(c =>
-    (!p.set || c.set === p.set) &&
-    parseInt(c.number) === p.num &&
-    (!p.total || (c.code || "").endsWith("/" + p.total)));
-}
-
-function matchInfo(info) {
-  if (!info) return [];
-  let r = [];
-  const code = info.code || info.publicCode || info.cardCode;
-  if (code) r = matchCode(parseCode(code));
-  if (!r.length && info.set && info.number) r = matchCode({ set: String(info.set).toUpperCase(), num: parseInt(info.number), total: "" });
-  if (info.name) {
-    const n = norm(info.name);
-    const same = CARDS.filter(c => norm(c.name) === n);
-    if (r.length && same.length) { const inter = r.filter(c => norm(c.name) === n); if (inter.length) r = inter; }
-    if (!r.length) r = same.length ? same : (n.length >= 3 ? CARDS.filter(c => norm(c.name).includes(n)) : []);
-  }
+function byName(name) {
+  const n = norm(name); if (n.length < 2) return [];
+  let r = S.cards.filter(c => norm(c.name) === n);
+  if (!r.length) r = S.cards.filter(c => norm(c.name).includes(n) || (n.length > 4 && n.includes(norm(c.name))));
   return r.slice(0, 12);
 }
-
 function matchFromText(text) {
-  const up = String(text || "").toUpperCase().replace(/O(?=\d)/g, "0");
-  const sets = [...new Set(CARDS.map(c => c.set))].filter(Boolean);
-  if (sets.length) {
-    const re = new RegExp("(" + sets.join("|") + ")\\s*[-–•·.]?\\s*0*(\\d{1,3})[A-Z]?\\s*\\/\\s*(\\d{2,3})", "g");
-    let m, out = [];
-    while ((m = re.exec(up))) out = out.concat(matchCode({ set: m[1], num: parseInt(m[2]), total: m[3] }));
-    if (out.length) return out;
+  const known = setsKnown(), out = [];
+  const re = /\b([A-Z0-9]{3})\s*[-–—]\s*(\d{1,3})([a-z])?\s*\/\s*(\d{2,3})/gi;
+  let m;
+  while ((m = re.exec(text))) {
+    const p = parseCode(m[0]);
+    if (p && known.has(p.set)) out.push(...byCode(p.set, p.num, p.variant));
   }
-  const totals = new Set(CARDS.map(c => ((c.code || "").split("/")[1] || "")));
-  const re2 = /(\d{1,3})\s*\/\s*(\d{2,3})/g;
-  let m2, out2 = [];
-  while ((m2 = re2.exec(up))) if (totals.has(m2[2])) out2 = out2.concat(matchCode({ set: "", num: parseInt(m2[1]), total: m2[2] }));
-  return out2;
-}
-
-function matchNames(text) {
-  const t = norm(text);
-  const names = [...new Set(CARDS.map(c => c.name))].filter(n => n && n.length >= 4).sort((a, b) => b.length - a.length);
-  const found = names.filter(n => t.includes(norm(n))).slice(0, 3);
-  return CARDS.filter(c => found.includes(c.name)).slice(0, 12);
-}
-
-async function ocr(dataUrl) {
-  await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
-  const res = await Tesseract.recognize(dataUrl, "eng");
-  return (res && res.data && res.data.text) || "";
-}
-
-function candidatesFromApi(d) {
-  const out = [];
-  const add = c => {
-    if (!c) return;
-    const card = c.id && BYID.has(c.id) ? BYID.get(c.id) : (c.id && c.image ? c : null);
-    if (card && !out.some(x => x.id === card.id)) out.push(card);
-  };
-  ["matches", "cards", "candidates", "results"].forEach(k => {
-    if (Array.isArray(d[k])) d[k].forEach(x => add(x && x.card ? x.card : x));
-  });
-  if (d.card && d.card.id) add(d.card);
-  [d.card, d.result, d.detected, d.identified, d.data, d].forEach(info => {
-    if (info && typeof info === "object" && !Array.isArray(info)) matchInfo(info).forEach(add);
-  });
-  return out.slice(0, 12);
-}
-
-async function scanApi(dataUrl) {
-  const base64 = dataUrl.split(",")[1];
-  const res = await fetch("/api/scan", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ image: dataUrl, imageBase64: base64, mimeType: "image/jpeg" })
-  });
-  let d = {};
-  try { d = await res.json(); } catch (e) { d = {}; }
-  if (!res.ok) {
-    if (res.status === 429) throw new Error("Limite gratuite de l’IA atteinte pour aujourd’hui. Réessaie demain ou cherche la carte par son nom.");
-    throw new Error(d.error || ("Erreur du serveur (" + res.status + ")"));
+  if (!out.length) {
+    const t = norm(text);
+    const names = [...new Set(S.cards.map(c => c.name))].filter(n => n.length >= 5 && t.includes(norm(n)));
+    names.sort((a, b) => b.length - a.length).slice(0, 2).forEach(n => out.push(...byName(n)));
   }
-  return candidatesFromApi(d);
+  return [...new Map(out.map(c => [c.id, c])).values()];
 }
-
-function scanStatus(html) { $("#scan-status").innerHTML = html; }
-
-function renderCandidates(list, el) {
-  SCAN_CANDS = SCAN_CANDS.concat(list.filter(c => !SCAN_CANDS.some(x => x.id === c.id)));
-  $(el).innerHTML = list.map(c => `<div class="cand">${cardHTML(c, "cat")}
-    <button class="btn small" data-act="quick-add" data-id="${esc(c.id)}">+ Ajouter${qtyOf(c.id) ? " (j’en ai " + qtyOf(c.id) + ")" : ""}</button></div>`).join("");
+function matchFromAI(j) {
+  const out = [], pool = [j, j?.card, j?.result, j?.data, ...(j?.cards || []), ...(j?.matches || []), ...(j?.candidates || [])].filter(Boolean);
+  for (const o of pool) {
+    if (typeof o === "string") { if (S.byId.has(o)) out.push(S.byId.get(o)); else out.push(...byName(o)); continue; }
+    if (o.id && S.byId.has(o.id)) { out.push(S.byId.get(o.id)); continue; }
+    const p = parseCode(o.code || o.publicCode || (o.set && o.number ? `${o.set}-${o.number}` : ""));
+    if (p && setsKnown().has(p.set)) { const r = byCode(p.set, p.num, p.variant); if (r.length) { out.push(...r); continue; } }
+    if (o.name) out.push(...byName(o.name));
+  }
+  return [...new Map(out.map(c => [c.id, c])).values()].slice(0, 12);
 }
-
-async function handleScanFile(file) {
-  if (!file) return;
-  if (!cardsLoaded) return toast("Le catalogue n’est pas encore chargé, patiente quelques secondes.", "err");
-  $("#scan-results").innerHTML = "";
+async function processScan(file) {
+  const out = $("#scan-out");
+  if (S.catStatus !== "ok") { out.innerHTML = `<p class="muted">⏳ Le catalogue n'est pas encore chargé. Réessaie dans quelques secondes.</p>`; return; }
   let dataUrl;
-  try { dataUrl = await compress(file, 1400, 0.88); }
-  catch (e) { return scanStatus(`<div class="msg err">${esc(e.message)}</div>`); }
-  const prev = $("#scan-preview"); prev.src = dataUrl; show(prev, true);
-
-  let cands = [], text = "", apiError = "";
-  if ($("#scan-ocr").checked) {
-    scanStatus(`<span class="spinner"></span>Lecture du code imprimé sur la carte…`);
-    try { text = await ocr(dataUrl); cands = matchFromText(text); } catch (e) { console.warn("OCR :", e); }
+  try { dataUrl = await resizeImage(file, 1280, 0.85); } catch (e) { toast("Image illisible : " + e.message, "err"); return; }
+  const status = t => { const s = $("#scan-status"); if (s) s.innerHTML = t ? `<div class="spinner"></div>${t}` : ""; };
+  out.innerHTML = `<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px"><img class="preview" src="${dataUrl}" alt="photo"><div style="flex:1;min-width:220px"><div class="status" id="scan-status"></div><div id="scan-info"></div></div></div><div id="scan-res" class="grid" style="margin-top:14px"></div>`;
+  let cands = [], how = "";
+  if ($("#use-ocr").checked) {
+    status("Lecture gratuite du code imprimé…");
+    try {
+      const T = await loadTesseract();
+      const { data } = await T.recognize(dataUrl, "eng");
+      cands = matchFromText(data.text || "");
+      if (cands.length) how = "Code lu gratuitement sur la carte ✓";
+    } catch (e) { console.warn("OCR :", e); }
   }
   if (!cands.length) {
-    scanStatus(`<span class="spinner"></span>Analyse de la photo par l’IA…`);
-    try { cands = await scanApi(dataUrl); } catch (e) { apiError = e.message || String(e); console.warn("API scan :", e); }
+    status("Analyse par l'IA (Gemini)…");
+    try {
+      const r = await fetch("/api/scan", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: dataUrl, imageBase64: dataUrl.split(",")[1], mimeType: "image/jpeg" }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || (r.status === 429 ? "limite gratuite de l'IA atteinte, réessaie demain" : "HTTP " + r.status));
+      cands = matchFromAI(j);
+      how = cands.length ? "Reconnue par l'IA ✓" : "";
+    } catch (e) { how = "⚠️ L'IA n'a pas pu analyser la photo : " + esc(e.message); }
   }
-  if (!cands.length && text) cands = matchNames(text);
-
-  if (cands.length) {
-    scanStatus(`<div class="msg ok">${cands.length === 1 ? "Carte trouvée !" : cands.length + " cartes possibles. Choisis la bonne (version normale ou alternative)."}</div>`);
-    renderCandidates(cands, "#scan-results");
-  } else {
-    scanStatus(`<div class="msg err">Carte non reconnue.${apiError ? "<br>" + esc(apiError) : ""}<br>Reprends une photo plus nette, ou cherche-la ci-dessous par son nom.</div>`);
-  }
+  status("");
+  $("#scan-info").innerHTML = cands.length
+    ? `<p><b>${how}</b><br><span class="muted">Clique sur <b>+</b> pour ajouter la bonne version (normale, showcase…).</span></p>`
+    : `<p>${how || "Carte non reconnue."}</p><p class="muted">Essaie une photo plus nette, ou cherche la carte à la main ci-dessous.</p>`;
+  $("#scan-res").innerHTML = cands.map(c => tile(c)).join("");
+}
+function manualSearch(q) {
+  const box = $("#manual-res"), n = norm(q);
+  if (n.length < 2) { box.innerHTML = ""; return; }
+  const p = parseCode(q);
+  let r = p && setsKnown().has(p.set) ? byCode(p.set, p.num, p.variant) : [];
+  if (!r.length) r = S.cards.filter(c => norm(`${c.name} ${c.subtitle || ""} ${c.code}`).includes(n));
+  box.innerHTML = r.length ? r.slice(0, 24).map(c => tile(c)).join("") : '<div class="empty">Aucune carte trouvée.</div>';
 }
 
-/* ================================================================
-   Connexion / inscription
-   ================================================================ */
-function authMsg(text, type) { $("#auth-msg").innerHTML = text ? `<div class="msg ${type || "err"}">${text}</div>` : ""; }
-
-function translateAuthError(m) {
-  m = String(m || "");
-  if (/invalid login credentials/i.test(m)) return "E-mail ou mot de passe incorrect.";
-  if (/email not confirmed/i.test(m)) return "Ton e-mail n’est pas encore confirmé. Clique sur le lien reçu par e-mail, ou désactive « Confirm email » dans Supabase (Authentication → Sign In / Providers → Email).";
-  if (/already registered|already exists/i.test(m)) return "Un compte existe déjà avec cet e-mail. Utilise « Connexion ».";
-  if (/password/i.test(m) && /6/.test(m)) return "Le mot de passe doit faire au moins 6 caractères.";
-  if (/rate limit/i.test(m)) return "Trop d’essais. Patiente une minute puis réessaie.";
-  if (/database error saving new user/i.test(m)) return "Erreur de la base lors de la création du profil (pseudo déjà pris ou script SQL incomplet).";
-  if (/failed to fetch|network/i.test(m)) return "Impossible de joindre Supabase. Vérifie SUPABASE_URL en haut du fichier et ta connexion.";
-  return esc(m);
-}
-
-function setAuthMode(mode) {
-  authMode = mode;
-  document.querySelectorAll("[data-act=auth-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
-  show("#f-username", mode === "signup");
-  $("#auth-submit").textContent = mode === "signup" ? "Créer mon compte" : "Se connecter";
-  $("#a-pass").setAttribute("autocomplete", mode === "signup" ? "new-password" : "current-password");
-  authMsg("");
-}
-
-async function submitAuth(e) {
-  e.preventDefault();
-  const email = $("#a-email").value.trim();
-  const password = $("#a-pass").value;
-  const btn = $("#auth-submit");
-  btn.disabled = true;
-  authMsg(`<span class="spinner"></span>Un instant…`, "info");
-  try {
-    if (authMode === "signup") {
-      const username = $("#a-username").value.trim();
-      if (!/^[A-Za-z0-9_\-.]{3,20}$/.test(username)) { authMsg("Pseudo invalide : 3 à 20 caractères (lettres, chiffres, _ - .)."); return; }
-      const { data: taken } = await sb.from("profiles").select("id").eq("username", username).maybeSingle();
-      if (taken) { authMsg("Ce pseudo est déjà pris, choisis-en un autre."); return; }
-      const { data, error } = await sb.auth.signUp({ email: email, password: password, options: { data: { username: username } } });
-      if (error) { authMsg(translateAuthError(error.message)); return; }
-      if (!data.session) {
-        authMsg("Compte créé ✔ Ouvre l’e-mail de confirmation reçu, puis reviens te connecter. (Pour éviter cette étape : Supabase → Authentication → Sign In / Providers → Email → désactive « Confirm email ».)", "ok");
-        setAuthMode("login");
-        return;
-      }
-      authMsg("Compte créé ✔", "ok");
-    } else {
-      const { error } = await sb.auth.signInWithPassword({ email: email, password: password });
-      if (error) { authMsg(translateAuthError(error.message)); return; }
-      authMsg("Connexion réussie ✔", "ok");
-    }
-  } catch (err) {
-    authMsg(translateAuthError(err.message || err));
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-async function startSession(session) {
-  if (!session || !session.user) return endSession();
-  if (starting || (me && me.id === session.user.id)) return;
-  starting = true;
-  try {
-    me = session.user;
-    show("#auth", false); show("#nav", true); show("#userbox", true);
-    $("#user-name").textContent = "…";
-    await loadProfile();
-    await loadCollection();
-    showTab(myCol.size ? "collection" : "catalogue");
-    loadFriends();
-  } catch (e) {
-    toast("Erreur au démarrage : " + (e.message || e), "err");
-  } finally {
-    starting = false;
-  }
-}
-
-function endSession() {
-  me = null; profile = null; myCol.clear(); FRIEND = null; currentTab = "";
-  closeModal();
-  show("#nav", false); show("#userbox", false);
-  ["catalogue", "collection", "scan", "gallery", "friends"].forEach(t => show("#tab-" + t, false));
-  show("#auth", true);
-}
-
-/* ================================================================
-   Catalogue (depuis /api/cards)
-   ================================================================ */
-async function loadCards() {
-  $("#cat-status").textContent = "Chargement du catalogue…";
-  try {
-    const res = await fetch("/api/cards");
-    const d = await res.json();
-    if (!res.ok || !Array.isArray(d.cards)) throw new Error(d.error || ("HTTP " + res.status));
-    CARDS = d.cards;
-    BYID = new Map(CARDS.map(c => [c.id, c]));
-    cardsLoaded = true;
-    $("#cat-status").textContent = CARDS.length + " cartes · source : " + (d.source || "?");
-    if (currentTab === "catalogue") refreshView("cat");
-    if (currentTab === "collection") { renderColStats(); refreshView("col"); }
-    if (currentTab === "gallery") renderGallery();
-  } catch (e) {
-    $("#cat-status").innerHTML = `<span style="color:#ff8c84">Impossible de charger le catalogue : ${esc(e.message)}</span> <button class="btn small" data-act="reload-cards">Réessayer</button>`;
-  }
-}
-
-/* ================================================================
-   Événements
-   ================================================================ */
-document.addEventListener("click", async e => {
-  const t = e.target.closest("[data-act]");
+/* ================= ÉVÉNEMENTS ================= */
+document.addEventListener("click", e => {
+  if (e.target.id === "modal") return closeModal();
+  const t = e.target.closest("[data-tab],[data-open],[data-star],[data-add],[data-more],[data-rune],[data-reset],[data-act],[data-close]");
   if (!t) return;
-  const act = t.dataset.act;
-  if (act === "close-modal") { if (e.target === t) closeModal(); return; }
-  if (t.closest("#modal-box") && e.target !== t && !t.closest("#modal-box").contains(t)) return;
-
-  switch (act) {
-    case "tab": showTab(t.dataset.tab); break;
-    case "logout": await sb.auth.signOut(); endSession(); break;
-    case "auth-mode": setAuthMode(t.dataset.mode); break;
-    case "reload-cards": loadCards(); break;
-    case "open-card": {
-      const c = findCard(t.dataset.id, t.dataset.view);
-      if (c) openCard(t.dataset.view === "fcol" ? c : Object.assign({}, c), t.dataset.view);
-      break;
-    }
-    case "plus": if (MODAL) await setQty(MODAL.c, qtyOf(MODAL.c.id) + 1); break;
-    case "minus": if (MODAL) await setQty(MODAL.c, qtyOf(MODAL.c.id) - 1); break;
-    case "star": if (MODAL) await toggleStar(MODAL.c.id); break;
-    case "quick-add": {
-      e.stopPropagation();
-      const c = findCard(t.dataset.id, "cat");
-      if (!c) break;
-      await setQty(c, qtyOf(c.id) + 1);
-      toast(c.name + " ajoutée à ta collection (×" + qtyOf(c.id) + ") ✔");
-      t.textContent = "+ Ajouter (j’en ai " + qtyOf(c.id) + ")";
-      break;
-    }
-    case "more": FS[t.dataset.view].limit += PAGE; renderGrid(t.dataset.view); break;
-    case "rune": {
-      const f = FS[t.dataset.view], r = t.dataset.rune;
-      f.runes = f.runes.includes(r) ? f.runes.filter(x => x !== r) : f.runes.concat(r);
-      f.limit = PAGE;
-      t.classList.toggle("on", f.runes.includes(r));
-      renderGrid(t.dataset.view);
-      break;
-    }
-    case "reset-filters": FS[t.dataset.view] = newFilter(); refreshView(t.dataset.view); break;
-    case "save-profile": saveProfile(); break;
-    case "remove-avatar": pendingAvatar = ""; renderGallery(); toast("Clique sur « Enregistrer » pour confirmer."); break;
-    case "friend-search": searchFriends(); break;
-    case "friend-add": sendRequest(t.dataset.uid); break;
-    case "friend-accept": acceptRequest(Number(t.dataset.fid)); break;
-    case "friend-remove": removeFriendship(Number(t.dataset.fid)); break;
-    case "friend-view": viewFriend(t.dataset.uid); break;
-    case "friend-back": FRIEND = null; show("#friend-view", false); show("#friends-main", true); break;
+  const d = t.dataset;
+  if (d.close) return closeModal();
+  if (d.star !== undefined) { e.stopPropagation(); return toggleStar(d.star); }
+  if (d.add !== undefined) { e.stopPropagation(); setQty(d.add, qtyOf(d.add) + 1); return toast("Ajoutée à ta collection ✓"); }
+  if (d.tab) { closeModal(); if (d.tab === "amis") S.friendView = null; return showTab(d.tab); }
+  if (d.open) { const fq = S.friendView?.col?.[d.open]?.qty; return openCard(d.open, !!d.ro, d.ro ? (fq || 0) : undefined); }
+  if (d.more) { S.limit[d.more] += PAGE; return renderGrid(d.more); }
+  if (d.rune) { const f = S.f[d.view]; f.runes.has(d.rune) ? f.runes.delete(d.rune) : f.runes.add(d.rune); S.limit[d.view] = PAGE; renderFilters(d.view); return renderGrid(d.view); }
+  if (d.reset) { S.f[d.view] = mkF(d.view === "collection" ? "qty" : "number"); S.limit[d.view] = PAGE; renderFilters(d.view); return renderGrid(d.view); }
+  switch (d.act) {
+    case "login": return openAuth("login");
+    case "signup": return openAuth("signup");
+    case "auth-mode": return openAuth(d.m);
+    case "auth-go": return doAuth(d.m);
+    case "logout": return S.sb?.auth.signOut();
+    case "retry-cat": return loadCatalog();
+    case "qty": return setQty(d.id, qtyOf(d.id) + parseInt(d.d));
+    case "save-bio": S.prof.bio = $("#bio").value.trim(); saveLocal(); pushProfile({ bio: S.prof.bio }); return toast("Bio enregistrée ✓");
+    case "fr-search": return searchFriends();
+    case "fr-add": case "fr-accept": case "fr-remove": return frAction(d.act, d);
+    case "fr-view": return viewFriend(d.uid);
+    case "fr-back": S.friendView = null; return renderAmis();
   }
 });
-
 document.addEventListener("input", e => {
-  const el = e.target;
-  if (el.dataset && el.dataset.filter) {
-    const v = el.dataset.view;
-    FS[v][el.dataset.filter] = el.value;
-    FS[v].limit = PAGE;
-    renderGrid(v);
-  }
-  if (el.id === "scan-search") {
-    const q = el.value.trim();
-    if (q.length < 2) { $("#scan-search-results").innerHTML = ""; return; }
-    const p = parseCode(q);
-    let r = p ? matchCode(p) : [];
-    if (!r.length) { const n = norm(q); r = CARDS.filter(c => norm(c.name + " " + (c.subtitle || "") + " " + (c.code || "")).includes(n)); }
-    renderCandidates(r.slice(0, 12), "#scan-search-results");
-  }
+  const d = e.target.dataset;
+  if (d.f && d.view) { S.f[d.view][d.f] = e.target.value; S.limit[d.view] = PAGE; renderGrid(d.view); }
+  if (d.manual !== undefined) manualSearch(e.target.value);
 });
-
+document.addEventListener("change", e => {
+  const d = e.target.dataset;
+  if (d.scan !== undefined && e.target.files[0]) { processScan(e.target.files[0]); e.target.value = ""; }
+  if (d.avatar !== undefined && e.target.files[0]) { setAvatar(e.target.files[0]); e.target.value = ""; }
+});
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeModal();
-  if (e.key === "Enter" && e.target.id === "friend-q") searchFriends();
+  if (e.key === "Enter" && e.target.id === "fr-q") searchFriends();
+  if (e.key === "Enter" && (e.target.id === "a-pw" || e.target.id === "a-email")) document.querySelector('[data-act="auth-go"]')?.click();
 });
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
 
-$("#auth-form").addEventListener("submit", submitAuth);
-$("#scan-cam").addEventListener("change", e => { handleScanFile(e.target.files[0]); e.target.value = ""; });
-$("#scan-file").addEventListener("change", e => { handleScanFile(e.target.files[0]); e.target.value = ""; });
-$("#avatar-file").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try { pendingAvatar = await compress(f, 200, 0.8); renderGallery(); toast("Clique sur « Enregistrer » pour garder cette photo."); }
-  catch (err) { toast(err.message, "err"); }
-  e.target.value = "";
-});
-
-/* ================================================================
-   Démarrage
-   ================================================================ */
-(async function init() {
-  if (typeof supabase === "undefined" || !supabase.createClient) {
-    show("#auth", true);
-    authMsg("La bibliothèque Supabase n’a pas pu se charger. Désactive ton bloqueur de pub pour ce site, puis recharge la page.");
-    return;
-  }
-  sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  loadCards();
-  sb.auth.onAuthStateChange((event, session) => {
-    setTimeout(() => { if (session && session.user) startSession(session); else if (event === "SIGNED_OUT") endSession(); }, 0);
-  });
-  const { data } = await sb.auth.getSession();
-  if (data && data.session) startSession(data.session); else endSession();
-})();
+/* ================= DÉMARRAGE ================= */
+renderAccount();
+showTab(location.hash.slice(1) || "catalogue");
+loadCatalog();
+initSupabase();
 </script>
-<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="60afd77fa4c4fc9129b6ce6e-|49" defer></script></body>
+</body>
 </html>
