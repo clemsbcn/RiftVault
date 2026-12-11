@@ -1,879 +1,1413 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RiftVault — Ta collection Riftbound</title>
-<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131315">
+<title>RiftVault</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131315'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23e8742a'/%3E%3C/svg%3E">
+
+
+<style type="text/css">@font-face {font-family:'Barlow Condensed';font-style:normal;font-weight:500;src:url(/cf-fonts/s/barlow-condensed/5.2.8/vietnamese/500/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Barlow Condensed';font-style:normal;font-weight:500;src:url(/cf-fonts/s/barlow-condensed/5.2.8/latin-ext/500/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Barlow Condensed';font-style:normal;font-weight:500;src:url(/cf-fonts/s/barlow-condensed/5.2.8/latin/500/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Barlow Condensed';font-style:normal;font-weight:600;src:url(/cf-fonts/s/barlow-condensed/5.2.8/latin/600/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Barlow Condensed';font-style:normal;font-weight:600;src:url(/cf-fonts/s/barlow-condensed/5.2.8/latin-ext/600/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Barlow Condensed';font-style:normal;font-weight:600;src:url(/cf-fonts/s/barlow-condensed/5.2.8/vietnamese/600/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Barlow Condensed';font-style:normal;font-weight:700;src:url(/cf-fonts/s/barlow-condensed/5.2.8/latin/700/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Barlow Condensed';font-style:normal;font-weight:700;src:url(/cf-fonts/s/barlow-condensed/5.2.8/latin-ext/700/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Barlow Condensed';font-style:normal;font-weight:700;src:url(/cf-fonts/s/barlow-condensed/5.2.8/vietnamese/700/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}</style>
 <style>
 :root{
-  --bg:#070f1f;--bg2:#0b1830;--panel:#10213d;--panel2:#14294a;--line:#22406a;
-  --gold:#c8aa6e;--gold2:#f0e6d2;--teal:#0ac8b9;--text:#e9e3d3;--muted:#8fa2bf;--red:#e0453a;--ok:#3ccf7a;
+  --bg:#131315; --s1:#1a1a1d; --s2:#222226; --s3:#2b2b30; --line:#2f2f35; --line2:#3a3a41;
+  --tx:#f1f1f2; --tx2:#b4b4bb; --mut:#7d7d86;
+  --or:#e8742a; --or2:#ff8b3f; --orbg:rgba(232,116,42,.12);
+  --ok:#4caf7a; --err:#e05a4f;
+  --r:10px; --r2:14px;
+  --head:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tabh:64px;
 }
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);min-height:100vh;
-  background:radial-gradient(ellipse at top,#16305c 0%,var(--bg) 55%) fixed,var(--bg)}
-a{color:var(--teal)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 var(--body);min-height:100vh;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  padding:10px 18px;background:rgba(7,15,31,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.logo{font-weight:800;font-size:21px;letter-spacing:2px;cursor:pointer;
-  background:linear-gradient(90deg,var(--gold),var(--gold2) 50%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--muted);cursor:pointer;white-space:nowrap;font-weight:600}
-nav button:hover{color:var(--gold2)}
-nav button.on{color:var(--gold);border-bottom-color:var(--gold)}
-#acct{display:flex;align-items:center;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;cursor:pointer;border-radius:6px;padding:8px 14px;font-weight:700;
-  border:1px solid var(--gold);background:linear-gradient(180deg,#d8bc7e,#a8884c);color:#1a1207}
-.btn:hover{filter:brightness(1.1)}
-.btn.ghost{background:transparent;color:var(--gold)}
-.btn.teal{border-color:var(--teal);background:linear-gradient(180deg,#19e0cf,#079689);color:#03201d}
-.btn.small{padding:5px 10px;font-size:13px}
-.btn.danger{border-color:var(--red);background:transparent;color:#ff8a80}
+button{cursor:pointer;background:none;border:0}
+a{color:var(--or);text-decoration:none}
+a:hover{color:var(--or2)}
+.hidden{display:none!important}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:16px;height:16px}
+.ic.fill{fill:currentColor}
+
+/* ---------- En-tête ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(19,19,21,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1400px;margin:0 auto;height:60px;padding:0 20px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--tx);cursor:pointer}
+.logo i{width:14px;height:14px;background:var(--or);transform:rotate(45deg);display:block}
+.logo b{color:var(--or);font-weight:700}
+.nav{display:flex;gap:4px;flex:1}
+.nav button{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;color:var(--tx2);font:600 15px/1 var(--head);letter-spacing:.05em;text-transform:uppercase}
+.nav button:hover{color:var(--tx);background:var(--s2)}
+.nav button.on{color:var(--tx);background:var(--s2);box-shadow:inset 0 -2px 0 var(--or)}
+.acct{display:flex;align-items:center;gap:10px;height:38px;padding:0 6px 0 14px;border:1px solid var(--line2);border-radius:999px;color:var(--tx2);font-weight:500;font-size:13px}
+.acct:hover{border-color:var(--or);color:var(--tx)}
+.acct .av{width:28px;height:28px}
+.acct.guest{padding:0 16px}
+
+/* ---------- Mise en page ---------- */
+main{max-width:1400px;margin:0 auto;padding:24px 20px 60px}
+.view-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
+h1{font-size:30px}
+h2{font-size:20px}
+h3{font-size:16px;color:var(--tx2)}
+.lead{color:var(--mut);font-size:13px;margin-top:4px}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);padding:20px}
+.eyebrow{font:600 12px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+
+/* ---------- Boutons et champs ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:8px;background:var(--or);color:#16120f;font-weight:600;font-size:14px;white-space:nowrap;transition:background .15s}
+.btn:hover{background:var(--or2)}
 .btn:disabled{opacity:.5;cursor:default}
-.link{background:none;border:0;color:var(--teal);cursor:pointer;text-decoration:underline;padding:4px}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--muted)}
-.dot.ok{background:var(--ok)}.dot.err{background:var(--red)}.dot.loading{background:var(--gold);animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.3}}
-.mini-av{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--gold);background:var(--panel2);display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold)}
-main{max-width:1280px;margin:0 auto;padding:18px}
-.view{display:none}.view.on{display:block}
-h1,h2,h3{color:var(--gold2);margin:0 0 10px}
-h2{font-size:22px}
-.muted{color:var(--muted)}
-.panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
-.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;
-  border:1px solid rgba(10,200,185,.4);background:rgba(10,200,185,.08);border-radius:10px;padding:12px 16px;margin-bottom:16px}
-.banner.warn{border-color:rgba(224,69,58,.5);background:rgba(224,69,58,.08)}
-.filters{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
-.filters input[type=search],.input{width:100%;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);outline:none}
-.filters input:focus,.input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-select{padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);min-width:140px;flex:1}
-.runes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.rune{cursor:pointer;border-radius:20px;padding:5px 12px;border:1px solid var(--rc);background:transparent;color:var(--rc);font-weight:700;font-size:13px}
-.rune.on{background:var(--rc);color:#0b0b0b}
-.count{margin-left:auto;color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.tile{cursor:pointer;border-radius:10px;background:var(--panel);border:1px solid var(--line);padding:6px;transition:transform .12s,border-color .12s}
-.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
-.tile.own{border-color:rgba(10,200,185,.6)}
-.tile .img{position:relative;aspect-ratio:744/1039;border-radius:7px;overflow:hidden;background:#050b17}
-.tile img{width:100%;height:100%;object-fit:contain;display:block}
-.qty{position:absolute;left:6px;top:6px;background:var(--teal);color:#03201d;font-weight:800;border-radius:12px;padding:1px 8px;font-size:13px}
-.star{position:absolute;right:6px;top:6px;border:0;border-radius:50%;width:28px;height:28px;cursor:pointer;background:rgba(0,0,0,.6);color:#777;font-size:16px}
-.star.on{color:var(--gold);background:rgba(0,0,0,.8)}
-.plus{position:absolute;right:6px;bottom:6px;border:1px solid var(--teal);border-radius:50%;width:30px;height:30px;cursor:pointer;background:rgba(3,32,29,.85);color:var(--teal);font-size:18px;font-weight:800}
-.tile .nm{font-weight:700;font-size:14px;margin:6px 2px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;margin:0 2px}
-.rd{width:10px;height:10px;border-radius:50%;display:inline-block}
-.more{text-align:center;margin:18px 0}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 10px}
-.spinner{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 10px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
-.stat{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
-.stat b{display:block;font-size:24px;color:var(--gold)}
-.prog{margin:6px 0}
-.prog .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
-.bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
-/* Modal */
-#modal{position:fixed;inset:0;z-index:50;background:rgba(2,6,14,.8);display:none;align-items:center;justify-content:center;padding:16px}
-#modal.on{display:flex}
-.mbox{background:linear-gradient(180deg,var(--panel2),var(--bg2));border:1px solid var(--gold);border-radius:12px;max-width:820px;width:100%;max-height:92vh;overflow:auto;padding:20px;position:relative}
-.mbox.sm{max-width:420px}
-.x{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer}
-.detail{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:20px}
-.detail img{width:100%;border-radius:10px}
-@media(max-width:640px){.detail{grid-template-columns:1fr}.detail img{max-width:280px;margin:0 auto;display:block}}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.tag{border:1px solid var(--line);border-radius:12px;padding:2px 10px;font-size:12px;background:var(--bg)}
-.ctext{background:var(--bg);border-left:3px solid var(--gold);padding:10px 12px;border-radius:4px;line-height:1.5;margin:10px 0}
-.qctl{display:flex;align-items:center;gap:10px;margin-top:12px}
-.qctl b{font-size:22px;min-width:30px;text-align:center}
-.form{display:flex;flex-direction:column;gap:10px}
-.tabs2{display:flex;gap:6px;margin-bottom:14px}
-.tabs2 button{flex:1;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;font-weight:700}
-.tabs2 button.on{border-color:var(--gold);color:var(--gold)}
-.msg{font-size:14px;padding:8px 10px;border-radius:6px;display:none}
-.msg.err{display:block;background:rgba(224,69,58,.12);color:#ff9d94;border:1px solid rgba(224,69,58,.4)}
-.msg.ok{display:block;background:rgba(60,207,122,.1);color:#8ff0b8;border:1px solid rgba(60,207,122,.4)}
-/* Galerie */
-.prof{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.avatar{width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:36px;color:var(--gold);font-weight:800;flex-shrink:0}
-.avatar.edit{cursor:pointer}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:10px 0}
-.pod{text-align:center;width:180px}
-.pod .img{aspect-ratio:744/1039;border-radius:10px;overflow:hidden;border:2px solid var(--line);background:#050b17;cursor:pointer}
-.pod img{width:100%;height:100%;object-fit:contain}
-.pod.p1{width:220px}.pod.p1 .img{border-color:var(--gold);box-shadow:0 0 25px rgba(200,170,110,.45)}
-.pod.p2 .img{border-color:#c0c8d4}.pod.p3 .img{border-color:#b8794c}
-.pod .rank{font-weight:800;color:var(--gold);margin-top:6px}
-.pod .ph{aspect-ratio:744/1039;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:10px;font-size:13px}
-textarea{width:100%;min-height:70px;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);resize:vertical}
-/* Scanner */
-.scanbtns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
-.preview{max-width:260px;border-radius:10px;border:1px solid var(--line)}
-.status{display:flex;align-items:center;gap:10px;margin:10px 0;color:var(--gold2)}
-.status .spinner{width:20px;height:20px;margin:0;border-width:2px}
-/* Amis */
-.flist{display:flex;flex-direction:column;gap:8px}
-.fitem{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.fitem .n{flex:1;font-weight:700}
-.lock{text-align:center;padding:30px 16px}
-.lock .ic{font-size:44px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
-.t{background:var(--panel2);border:1px solid var(--teal);padding:10px 16px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:90vw}
-.t.err{border-color:var(--red)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 10px 40px}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--tx2);background:var(--s2)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.btn.block{width:100%}
+.btn.danger{background:transparent;color:var(--err);border:1px solid rgba(224,90,79,.4)}
+.inp,.sel{height:40px;width:100%;background:var(--s2);border:1px solid var(--line2);border-radius:8px;padding:0 12px;outline:none;transition:border-color .15s}
+.inp:focus,.sel:focus,textarea.inp:focus{border-color:var(--or)}
+.sel{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4b4bb' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+.sel option{background:var(--s2)}
+textarea.inp{height:auto;min-height:80px;padding:10px 12px;resize:vertical;line-height:1.5}
+.search{position:relative;flex:1;min-width:200px}
+.search .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.search .inp{padding-left:40px}
+label.lbl{display:block;font-size:12px;color:var(--mut);margin-bottom:6px;font-weight:500}
+
+/* ---------- Catalogue / Collection ---------- */
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.toolbar .sel{width:auto;min-width:150px}
+.fbtn{display:none}
+.browse{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start}
+.filters{position:sticky;top:84px;display:flex;flex-direction:column;gap:18px;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
+.filters-h{display:none}
+.fgroup .lbl{text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid var(--line2);border-radius:999px;font-size:12.5px;color:var(--tx2);background:var(--s1)}
+.chip:hover{border-color:var(--tx2);color:var(--tx)}
+.chip.on{border-color:var(--or);color:var(--tx);background:var(--orbg)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.filters-f{display:flex;gap:8px}
+.count{color:var(--mut);font-size:13px;margin-bottom:12px}
+.count b{color:var(--tx)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:16px}
+.tile{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s;display:flex;flex-direction:column}
+.tile:hover{border-color:var(--line2);transform:translateY(-2px)}
+.tile.owned{border-color:rgba(232,116,42,.45)}
+.art{position:relative;aspect-ratio:744/1039;background:#0e0e10;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover}
+.art.land img{object-fit:contain}
+.qty{position:absolute;top:8px;left:8px;background:var(--or);color:#16120f;font:700 13px/1 var(--head);padding:5px 7px;border-radius:5px;letter-spacing:.04em}
+.topmark{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(19,19,21,.85);display:grid;place-items:center;color:var(--or)}
+.topmark .ic{width:14px;height:14px;fill:currentColor}
+.meta{padding:10px 11px 8px;display:flex;flex-direction:column;gap:4px;flex:1}
+.nm{font-weight:600;font-size:13.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.runes{display:flex;gap:3px}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:22px;margin-top:2px}
+.price{font:600 15px/1 var(--head);letter-spacing:.03em;color:var(--tx);margin-left:auto;font-variant-numeric:tabular-nums}
+.price.none{color:var(--mut);font-weight:500}
+.tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;background:var(--s3);color:var(--tx2);font:600 11px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.tag.sig{background:var(--orbg);color:var(--or);border:1px solid rgba(232,116,42,.35)}
+.quick{display:flex;border-top:1px solid var(--line)}
+.qb{flex:1;height:36px;display:grid;place-items:center;color:var(--tx2)}
+.qb:hover{background:var(--s2);color:var(--tx)}
+.qb+.qb{border-left:1px solid var(--line)}
+.qb.add{color:var(--or)}
+.qb:disabled{opacity:.3;cursor:default;background:none}
+.more{display:flex;justify-content:center;padding:24px 0}
+.empty{text-align:center;color:var(--mut);padding:60px 20px;border:1px dashed var(--line2);border-radius:var(--r2)}
+.empty h2{color:var(--tx);margin-bottom:8px}
+.empty .btn{margin-top:16px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.stat .v{font:700 26px/1.2 var(--head);letter-spacing:.02em;margin-top:2px}
+.stat .v.or{color:var(--or)}
+.progress{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 20px;margin-bottom:22px}
+.pg{font-size:12px;color:var(--tx2)}
+.pg-h{display:flex;justify-content:space-between;margin-bottom:5px}
+.pg-h span:last-child{color:var(--mut);font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--s3);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or)}
+
+/* ---------- Scanner ---------- */
+.scan{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:24px;align-items:start}
+.drop{border:1px dashed var(--line2);border-radius:var(--r2);background:var(--s1);aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow:hidden;position:relative}
+.drop.has{border-style:solid;padding:0}
+.drop img{width:100%;height:100%;object-fit:contain;background:#0e0e10}
+.drop .ic{width:40px;height:40px;color:var(--mut);stroke-width:1.3}
+.drop p{color:var(--mut);font-size:13px;max-width:260px}
+.scan-acts{display:flex;gap:10px;margin-top:12px}
+.scan-acts .btn{flex:1}
+.status{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--tx2);min-height:22px;margin-bottom:12px}
+.status.err{color:var(--err)}
+.status.ok{color:var(--ok)}
+.spin{width:16px;height:16px;border:2px solid var(--line2);border-top-color:var(--or);border-radius:50%;animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.res{display:flex;flex-direction:column;gap:8px}
+.ri{display:flex;align-items:center;gap:12px;padding:8px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r)}
+.ri img{width:52px;aspect-ratio:744/1039;object-fit:cover;border-radius:4px;background:#0e0e10;cursor:pointer}
+.ri .txt{flex:1;min-width:0}
+.ri .txt .nm{font-size:14px}
+.ri .txt .s{font-size:12px;color:var(--mut)}
+.ri .own{font-size:12px;color:var(--or);margin-right:4px}
+.tips{margin-top:16px;font-size:12.5px;color:var(--mut);line-height:1.7}
+.tips b{color:var(--tx2);font-weight:500}
+
+/* ---------- Galerie ---------- */
+.prof{display:flex;gap:20px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.av{width:84px;height:84px;border-radius:50%;background:var(--s3);display:grid;place-items:center;font:700 32px/1 var(--head);color:var(--or);overflow:hidden;flex:none;border:2px solid var(--line2)}
+.av img{width:100%;height:100%;object-fit:cover}
+.av-wrap{position:relative}
+.av-edit{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:var(--or);color:#16120f;display:grid;place-items:center;cursor:pointer;border:3px solid var(--bg)}
+.av-edit .ic{width:14px;height:14px}
+.prof-t{flex:1;min-width:220px}
+.prof-t h1{font-size:34px}
+.share{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);margin-top:6px}
+.share .ic{width:15px;height:15px}
+.share.on{color:var(--ok)}
+.bio{margin-top:10px;max-width:560px}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:18px;align-items:end;max-width:820px;margin:8px auto 30px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pod .slot{width:100%;aspect-ratio:744/1039;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);background:var(--s1);display:grid;place-items:center;cursor:pointer;position:relative}
+.pod .slot img{width:100%;height:100%;object-fit:cover}
+.pod .slot.empty{border-style:dashed;color:var(--mut);font-size:12px;text-align:center;padding:12px}
+.pod.p1 .slot{border-color:var(--or);box-shadow:0 0 0 1px var(--or),0 18px 40px -18px rgba(232,116,42,.55)}
+.rank{font:700 14px/1 var(--head);letter-spacing:.14em;color:var(--mut)}
+.pod.p1 .rank{color:var(--or)}
+.pod .pn{font-size:13px;font-weight:600;text-align:center;line-height:1.3}
+.pod .pp{font:600 14px/1 var(--head);color:var(--tx2)}
+.hint{font-size:12.5px;color:var(--mut);text-align:center;margin-bottom:24px}
+
+/* ---------- Amis ---------- */
+.fr-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.fr-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.fr{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--s2);border:1px solid var(--line);border-radius:var(--r)}
+.fr .av{width:40px;height:40px;font-size:17px;border-width:1px}
+.fr .n{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr .acts{display:flex;gap:6px}
+.muted{color:var(--mut);font-size:13px}
+.locked{max-width:520px;margin:40px auto;text-align:center;padding:40px 28px}
+.locked .ic{width:38px;height:38px;color:var(--or);margin:0 auto 14px;stroke-width:1.4}
+.locked p{color:var(--tx2);margin:10px 0 20px}
+.locked ul{list-style:none;text-align:left;display:inline-flex;flex-direction:column;gap:8px;margin-bottom:24px;color:var(--tx2);font-size:13.5px}
+.locked li{display:flex;gap:10px;align-items:center}
+.locked li .ic{width:16px;height:16px;margin:0;color:var(--or)}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--tx2);margin-bottom:18px;font-weight:500}
+.back:hover{color:var(--tx)}
+.sect{margin:30px 0 14px;display:flex;justify-content:space-between;align-items:baseline}
+
+/* ---------- Modale ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(8,8,10,.72);display:flex;align-items:center;justify-content:center;padding:20px;animation:fd .15s}
+@keyframes fd{from{opacity:0}}
+.mbox{background:var(--s1);border:1px solid var(--line2);border-radius:16px;width:100%;max-width:440px;max-height:calc(100vh - 40px);overflow:auto;position:relative}
+.mbox.wide{max-width:900px}
+.mclose{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--tx2);background:var(--s2);z-index:2}
+.mclose:hover{color:var(--tx)}
+.mpad{padding:28px}
+.tabs2{display:flex;border-bottom:1px solid var(--line);margin:-4px 0 20px}
+.tabs2 button{flex:1;height:44px;font:600 15px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid transparent}
+.tabs2 button.on{color:var(--tx);border-color:var(--or)}
+.form{display:flex;flex-direction:column;gap:14px}
+.msg{font-size:13px;padding:10px 12px;border-radius:8px;background:rgba(224,90,79,.1);color:#f08a80;border:1px solid rgba(224,90,79,.25)}
+.msg.ok{background:rgba(76,175,122,.1);color:#7fd1a3;border-color:rgba(76,175,122,.25)}
+.perks{font-size:12.5px;color:var(--mut);line-height:1.7;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+
+.detail{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:28px;padding:28px}
+.detail .big{border-radius:12px;overflow:hidden;background:#0e0e10;align-self:start}
+.detail .big.land{aspect-ratio:auto}
+.d-h h2{font-size:28px;padding-right:40px}
+.d-h .st{color:var(--tx2);font-size:14px;margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kv div{background:var(--s2);border-radius:8px;padding:8px 10px}
+.kv span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.kv b{font:700 20px/1.2 var(--head)}
+.ctext{font-size:13.5px;color:var(--tx2);line-height:1.65;background:var(--s2);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.dl{font-size:13px;color:var(--mut);display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-bottom:16px}
+.dl dd{color:var(--tx2)}
+.pbox{border:1px solid var(--line2);border-radius:10px;padding:14px;margin-bottom:16px}
+.pbox .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.pbox .pv{font:700 30px/1 var(--head);color:var(--or)}
+.pbox .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;color:var(--mut)}
+.pbox .pr b{display:block;color:var(--tx);font-weight:600;font-size:14px}
+.pbox .note{font-size:11.5px;color:var(--mut);margin-top:10px}
+.own-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stepper{display:flex;align-items:center;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.stepper button{width:40px;height:40px;display:grid;place-items:center;color:var(--tx2)}
+.stepper button:hover{background:var(--s2);color:var(--tx)}
+.stepper span{min-width:40px;text-align:center;font:700 18px/1 var(--head)}
+.btn.star.on{background:var(--orbg);color:var(--or);border-color:var(--or)}
+.btn.star.on .ic{fill:currentColor}
+
+/* ---------- Notification ---------- */
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--s3);color:var(--tx);border:1px solid var(--line2);border-left:3px solid var(--or);padding:11px 16px;border-radius:8px;font-size:13.5px;opacity:0;pointer-events:none;transition:.2s;z-index:200;max-width:calc(100vw - 32px);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.on{opacity:1;transform:translateX(-50%)}
+
+footer{max-width:1400px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:11.5px;line-height:1.7}
+
+/* ---------- Barre d'onglets mobile ---------- */
+.tabbar{display:none}
+.backdrop{display:none}
+
+@media (max-width:980px){
+  .browse{grid-template-columns:1fr}
+  .fbtn{display:inline-flex}
+  .filters{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:90;max-height:82vh;background:var(--s1);border-top:1px solid var(--line2);border-radius:18px 18px 0 0;padding:0 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;overflow:auto;gap:16px}
+  .filters.open{transform:none}
+  .filters-h{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--s1);padding:16px 0 10px;z-index:1}
+  .filters-h::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--line2)}
+  .backdrop.on{display:block;position:fixed;inset:0;background:rgba(8,8,10,.6);z-index:80}
+  .filters-f{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--s1);padding:12px 0 4px}
+  .filters-f .btn{flex:1;height:46px}
+  .chip{height:38px;padding:0 14px;font-size:13.5px}
+  .scan{grid-template-columns:1fr}
+  .fr-grid{grid-template-columns:1fr}
+  .detail{grid-template-columns:1fr;padding:20px}
+  .detail .big{max-width:320px;margin:0 auto;width:100%}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .top-in{height:54px;padding:0 16px;justify-content:space-between}
+  main{padding:16px 14px calc(var(--tabh) + 30px + env(safe-area-inset-bottom))}
+  footer{padding-bottom:calc(var(--tabh) + 30px + env(safe-area-inset-bottom))}
+  h1{font-size:26px}
+  .view-h{margin-bottom:12px}
+  .toolbar{gap:8px}
+  .toolbar .search{flex-basis:100%}
+  .toolbar .sel{flex:1;min-width:0;height:44px}
+  .fbtn{height:44px}
+  .inp,.sel{height:44px;font-size:16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .meta{padding:8px 9px 6px}
+  .nm{font-size:13px}
+  .qb{height:42px}
+  .tag{max-width:86px;font-size:10px;padding:0 5px}
+  .stats{gap:8px}
+  .stat{padding:10px 12px}
+  .stat .v{font-size:21px}
+  .podium{gap:8px}
+  .pod .pn{font-size:11.5px}
+  .prof{gap:14px}
+  .prof-t h1{font-size:26px}
+  .av{width:68px;height:68px;font-size:26px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--tabh) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(22,22,25,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut);font-size:10.5px;font-weight:500}
+  .tabbar button.on{color:var(--tx)}
+  .tabbar button.on .ic{color:var(--or)}
+  .tabbar .ic{width:22px;height:22px}
+  .tabbar .mid span.cam{width:52px;height:52px;border-radius:50%;background:var(--or);color:#16120f;display:grid;place-items:center;margin-top:-22px;box-shadow:0 6px 20px rgba(232,116,42,.35);border:4px solid var(--bg)}
+  .tabbar .mid .ic{color:#16120f!important;width:24px;height:24px}
+  .modal{align-items:flex-end;padding:0}
+  .mbox,.mbox.wide{max-width:none;border-radius:18px 18px 0 0;max-height:92vh;padding-bottom:env(safe-area-inset-bottom)}
+  .mpad{padding:24px 20px}
+  .detail{padding:20px 16px}
+  .d-h h2{font-size:24px}
+  #toast{bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom))}
+  .acct.guest{padding:0 14px;height:36px}
+}
+@media (max-width:380px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stats .stat:last-child{grid-column:span 2}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo" data-tab="catalogue">RIFTVAULT</div>
-  <nav>
-    <button data-tab="catalogue">📚 Catalogue</button>
-    <button data-tab="collection">🗂️Ma collection</button>
-    <button data-tab="scanner">📷 Scanner</button>
-    <button data-tab="galerie">🏆 Galerie</button>
-    <button data-tab="amis">👥 Amis</button>
-  </nav>
-  <div id="acct"></div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo" data-go="catalog"><i></i>Rift<b>Vault</b></div>
+    <nav class="nav" id="nav"></nav>
+    <button class="acct guest" id="acct">Se connecter</button>
+  </div>
 </header>
 
 <main>
-  <section id="v-catalogue" class="view">
-    <div class="intro"></div>
-    <div class="fbar"></div>
-    <div class="grid"></div>
-    <div class="more"></div>
-  </section>
-
-  <section id="v-collection" class="view">
-    <div class="summary"></div>
-    <div class="fbar"></div>
-    <div class="grid"></div>
-    <div class="more"></div>
-  </section>
-
-  <section id="v-scanner" class="view">
-    <div class="panel">
-      <h2>📷 Scanner une carte</h2>
-      <p class="muted">Prends une photo nette, bien éclairée, avec la carte qui remplit l'image. Le site lit d'abord le code imprimé en bas de la carte (gratuit), puis demande à l'IA si besoin.</p>
-      <div class="scanbtns">
-        <label class="btn teal">📷 Prendre une photo<input type="file" accept="image/*" capture="environment" hidden data-scan></label>
-        <label class="btn ghost">🖼️ Importer une image<input type="file" accept="image/*" hidden data-scan></label>
+  <!-- Catalogue et Collection -->
+  <section id="v-browse" class="view">
+    <div class="view-h">
+      <div>
+        <div class="eyebrow" id="b-eyebrow">Riftbound</div>
+        <h1 id="b-title">Catalogue</h1>
+        <div class="lead" id="b-lead"></div>
       </div>
-      <label class="muted"><input type="checkbox" id="use-ocr" checked> Essayer d'abord la lecture gratuite du code (plus lent la 1ʳᵉ fois)</label>
-      <div id="scan-out"></div>
     </div>
-    <div class="panel">
-      <h3>🔎Ou cherche la carte à la main</h3>
-      <input class="input" type="search" placeholder="Nom ou code (ex. Jinx, OGN-030)…" data-manual>
-      <div id="manual-res" class="grid" style="margin-top:12px"></div>
+    <div id="b-stats"></div>
+    <div class="toolbar">
+      <div class="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="inp" id="f-q" type="search" placeholder="Nom, code, champion…" autocomplete="off"></div>
+      <button class="btn ghost fbtn" id="open-filters"><svg class="ic sm" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span id="fcount">Filtres</span></button>
+      <select class="sel" id="f-sort" aria-label="Trier">
+        <option value="set">Tri : édition et numéro</option>
+        <option value="name">Tri : nom</option>
+        <option value="energy">Tri : énergie</option>
+        <option value="rarity">Tri : rareté</option>
+        <option value="qty">Tri : quantité possédée</option>
+      </select>
+      <select class="sel" id="f-price" aria-label="Prix">
+        <option value="">Prix : aucun</option>
+        <option value="asc">Prix : croissant</option>
+        <option value="desc">Prix : décroissant</option>
+      </select>
+    </div>
+    <div class="browse">
+      <aside class="filters" id="filters">
+        <div class="filters-h"><h2>Filtres</h2><button class="mclose" style="position:static" id="close-filters" aria-label="Fermer"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="fgroup"><label class="lbl" for="f-set">Édition</label><select class="sel" id="f-set"></select></div>
+        <div class="fgroup"><label class="lbl">Runes</label><div class="chips" id="f-runes"></div></div>
+        <div class="fgroup"><label class="lbl" for="f-region">Région (personnages)</label><select class="sel" id="f-region"></select></div>
+        <div class="fgroup"><label class="lbl" for="f-type">Type</label><select class="sel" id="f-type"></select></div>
+        <div class="fgroup"><label class="lbl" for="f-super">Catégorie</label><select class="sel" id="f-super"></select></div>
+        <div class="fgroup"><label class="lbl" for="f-rarity">Rareté</label><select class="sel" id="f-rarity"></select></div>
+        <div class="filters-f"><button class="btn ghost" id="reset-filters">Réinitialiser</button><button class="btn fbtn" id="apply-filters">Voir les cartes</button></div>
+      </aside>
+      <div>
+        <div class="count" id="b-count"></div>
+        <div class="grid" id="grid"></div>
+        <div class="more" id="more"></div>
+      </div>
     </div>
   </section>
 
-  <section id="v-galerie" class="view"></section>
-  <section id="v-amis" class="view"></section>
+  <!-- Scanner -->
+  <section id="v-scan" class="view hidden">
+    <div class="view-h"><div><div class="eyebrow">Ajout rapide</div><h1>Scanner une carte</h1><div class="lead">Prends ta carte en photo : elle est reconnue et ajoutée à ta collection.</div></div></div>
+    <div class="scan">
+      <div>
+        <div class="drop" id="drop">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+          <p>Cadre la carte en entier, à plat, sous une bonne lumière.</p>
+        </div>
+        <div class="scan-acts">
+          <label class="btn"><svg class="ic sm" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Prendre une photo<input type="file" accept="image/*" capture="environment" id="cam" hidden></label>
+          <label class="btn ghost"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Importer<input type="file" accept="image/*" id="imp" hidden></label>
+        </div>
+      </div>
+      <div>
+        <div class="status" id="scan-status"></div>
+        <div class="res" id="scan-res"></div>
+        <div class="panel" style="margin-top:20px">
+          <h3 style="margin-bottom:10px">Recherche manuelle</h3>
+          <div class="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="inp" id="man-q" type="search" placeholder="Nom ou code (ex. OGN-030)" autocomplete="off"></div>
+          <div class="res" id="man-res" style="margin-top:12px"></div>
+        </div>
+        <div class="tips"><b>Conseils :</b> le site lit d'abord le code imprimé en bas de la carte (par exemple OGN-030/298). S'il n'y arrive pas, la photo est analysée par l'IA. Évite les reflets sur les cartes brillantes.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  <section id="v-gallery" class="view hidden"></section>
+
+  <!-- Amis -->
+  <section id="v-friends" class="view hidden"></section>
 </main>
 
-<footer>RiftVault — site de fan non officiel. Cartes, images et données © Riot Games.</footer>
+<footer>Prix : guide des prix public de Cardmarket, en euros, moyenne du marché européen mise à jour chaque jour. Données et images : galerie officielle Riftbound. RiftVault est un site de fan non affilié à Riot Games.</footer>
 
-<div id="modal"><div class="mbox" id="mbox"></div></div>
+<nav class="tabbar" id="tabbar"></nav>
+<div class="backdrop" id="backdrop"></div>
+<div id="modal" class="modal hidden"></div>
 <div id="toast"></div>
+<input type="file" accept="image/*" id="avatar-in" hidden>
 
-<script type="module">
-/* ================= CONFIGURATION ================= */
+<script type="9ede2b6d3ee76ef5de87f20d-text/javascript">
+/* =========================================================
+   CONFIGURATION SUPABASE (clé publique uniquement)
+   ========================================================= */
 const SUPABASE_URL = "https://blbisghiymlnijwyuzxi.supabase.co";
-const SUPABASE_KEY = "sb_publishable_8cQam_nEKUa5wRcKV3SgPw_GowAdgie";
+const SUPABASE_ANON_KEY = "COLLE_ICI_TA_CLE_PUBLIQUE";
 
-/* ================= CONSTANTES ================= */
-const RUNES = {
-  fury:  { fr: "Fureur", c: "#e0453a" },
-  calm:  { fr: "Calme",  c: "#4caf50" },
-  mind:  { fr: "Esprit", c: "#3a8fe0" },
-  body:  { fr: "Corps",  c: "#f08a24" },
-  chaos: { fr: "Chaos",  c: "#a066d8" },
-  order: { fr: "Ordre",  c: "#e8c33a" }
-};
-const RAR = ["Common", "Uncommon", "Rare", "Epic", "Showcase"];
-const RAR_FR = { Common: "Commune", Uncommon: "Peu commune", Rare: "Rare", Epic: "Épique", Showcase: "Showcase" };
-const RAR_C = { Common: "#9aa5b1", Uncommon: "#41b4b8", Rare: "#b881a9", Epic: "#b8794c", Showcase: "#d4b24c" };
-const TYPE_FR = { Unit: "Unité", Spell: "Sort", Gear: "Équipement", Battlefield: "Champ de bataille", Legend: "Légende", Rune: "Rune" };
-const SUP_FR = { Champion: "Champion", Signature: "Signature", Token: "Jeton", Basic: "Basique" };
-const PAGE = 120;
-
-/* ================= OUTILS ================= */
-const $ = s => document.querySelector(s);
+/* =========================================================
+   OUTILS
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } }
-function toast(msg, type = "") {
-  const el = document.createElement("div");
-  el.className = "t " + type; el.textContent = msg;
-  $("#toast").appendChild(el);
-  setTimeout(() => el.remove(), type === "err" ? 6000 : 2800);
-}
-function frErr(m) {
-  m = String(m?.message || m || "");
-  const map = [
-    [/Invalid login credentials/i, "E-mail ou mot de passe incorrect."],
-    [/Email not confirmed/i, "Ton e-mail n'est pas encore confirmé : clique sur le lien reçu par e-mail (regarde aussi les spams)."],
-    [/already registered/i, "Un compte existe déjà avec cet e-mail. Connecte-toi."],
-    [/Password should be at least/i, "Le mot de passe doit faire au moins 6 caractères."],
-    [/rate limit|too many/i, "Trop de tentatives. Réessaie dans quelques minutes."],
-    [/Database error saving new user/i, "Impossible de créer le profil : ce pseudo est peut-être déjà pris."],
-    [/Failed to fetch|NetworkError|Load failed/i, "Impossible de joindre le serveur. Vérifie ta connexion ou désactive ton bloqueur de pub pour ce site."],
-    [/Unable to validate email|invalid.*email/i, "Adresse e-mail invalide."]
-  ];
-  for (const [r, t] of map) if (r.test(m)) return t;
-  return m || "Erreur inconnue.";
-}
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const now = () => new Date().getTime();
+const EUR = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+const fmt = v => EUR.format(v || 0);
 
-/* ================= ÉTAT ================= */
-const mkF = (sort = "name") => ({ q: "", set: "", region: "", type: "", sup: "", rarity: "", sort, runes: new Set() });
-const S = {
-  cards: [], byId: new Map(), catStatus: "loading", catError: "",
-  col: load("rv_col", {}),            // { cardId: { qty, card } }
-  top3: load("rv_top3", []),
-  prof: load("rv_prof", { bio: "", avatar: "" }),
-  sb: null, sbError: "", user: null, username: "", sync: "",
-  tab: "catalogue",
-  f: { catalogue: mkF("number"), collection: mkF("qty") },
-  limit: { catalogue: PAGE, collection: PAGE },
-  fr: { friends: [], incoming: [], outgoing: [], loaded: false },
-  friendView: null
+const ICONS = {
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  left: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>'
 };
-function saveLocal() {
-  try {
-    localStorage.setItem("rv_col", JSON.stringify(S.col));
-    localStorage.setItem("rv_top3", JSON.stringify(S.top3));
-    localStorage.setItem("rv_prof", JSON.stringify(S.prof));
-  } catch { toast("Stockage du navigateur plein : connecte-toi pour sauvegarder en ligne.", "err"); }
-}
-const qtyOf = id => S.col[id]?.qty || 0;
-const getCard = id => S.byId.get(id) || S.col[id]?.card || null;
-const regionsOf = c => (c.regions && c.regions.length) ? c.regions : (c.region ? [c.region] : []);
-const mini = c => c ? ({ id: c.id, name: c.name, subtitle: c.subtitle || "", code: c.code || "", set: c.set || "", setName: c.setName || "",
-  number: c.number || "", type: c.type || "", superType: c.superType || "", rarity: c.rarity || "", runes: c.runes || [],
-  region: c.region || "", regions: c.regions || [], image: c.image || "", orientation: c.orientation || "" }) : null;
-const runeDots = r => (r || []).map(k => RUNES[k] ? `<span class="rd" title="${RUNES[k].fr}" style="background:${RUNES[k].c}"></span>` : "").join("");
+const icon = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 
-/* ================= NAVIGATION ================= */
-function showTab(t) {
-  if (!document.getElementById("v-" + t)) t = "catalogue";
-  S.tab = t;
-  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t));
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
-  renderView(t);
-  window.scrollTo(0, 0);
-}
-function renderView(v) {
-  try {
-    if (v === "catalogue") { renderIntro(); renderFilters("catalogue"); renderGrid("catalogue"); }
-    else if (v === "collection") { renderSummary(); renderFilters("collection"); renderGrid("collection"); }
-    else if (v === "galerie") renderGalerie();
-    else if (v === "amis") renderAmis();
-  } catch (e) { console.error(e); toast("Erreur d'affichage : " + e.message, "err"); }
-}
-const refresh = () => { renderView(S.tab); renderAccount(); };
+const RUNES = [["fury", "Fureur", "#d4483d"], ["calm", "Calme", "#4d9e6a"], ["mind", "Esprit", "#3f8bd0"], ["body", "Corps", "#e0862f"], ["chaos", "Chaos", "#8d5ac8"], ["order", "Ordre", "#d6b13d"]];
+const RUNE = Object.fromEntries(RUNES.map(([k, l, c]) => [k, { l, c }]));
+const TYPE_FR = { Unit: "Unité", Spell: "Sort", Gear: "Équipement", Battlefield: "Champ de bataille", Legend: "Légende", Rune: "Rune" };
+const SUPER_FR = { Champion: "Champion", Signature: "Signature", Token: "Jeton", Basic: "Basique" };
+const SUPER_ORDER = ["Champion", "Signature", "Basic", "Token"];
+const RARITY_ORDER = ["Common", "Uncommon", "Rare", "Epic", "Showcase"];
+const RARITY_FR = { Common: "Commune", Uncommon: "Peu commune", Rare: "Rare", Epic: "Épique", Showcase: "Showcase" };
+const REGION_FR = { "Mount Targon": "Mont Targon", "Shadow Isles": "Îles Obscures", "The Void": "Le Néant", "Bandle City": "Bandle" };
+const SET_ORDER = ["OGN", "OGS", "SFD", "UNL", "VEN", "RAD"];
+const tr = (m, v) => m[v] || v || "";
+const setIdx = s => { const i = SET_ORDER.indexOf(s); return i < 0 ? 99 : i; };
 
-/* ================= COMPTE (en-tête) ================= */
-function renderAccount() {
-  const el = $("#acct");
-  if (S.user) {
-    const av = S.prof.avatar ? `<img class="mini-av" src="${esc(S.prof.avatar)}" alt="">` : `<span class="mini-av">${esc((S.username || "?")[0].toUpperCase())}</span>`;
-    el.innerHTML = `<span class="dot ${S.sync}" title="Synchronisation"></span>${av}<b>${esc(S.username)}</b>
-      <button class="btn ghost small" data-act="logout">Déconnexion</button>`;
-  } else {
-    el.innerHTML = `<button class="btn small" data-act="login">Se connecter</button>`;
-  }
-}
-function setSync(s) { S.sync = s; renderAccount(); }
+const VIEWS = [
+  ["catalog", "Catalogue", "grid"],
+  ["collection", "Collection", "layers"],
+  ["scan", "Scanner", "camera"],
+  ["gallery", "Galerie", "award"],
+  ["friends", "Amis", "users"]
+];
 
-/* ================= CATALOGUE ================= */
-async function loadCatalog() {
-  S.catStatus = "loading"; renderView(S.tab);
+/* =========================================================
+   ÉTAT
+   ========================================================= */
+const S = {
+  cards: [], byId: new Map(), sets: [], cardsError: "",
+  prices: new Map(), pricesReady: false, pricesError: "", pricesDate: "",
+  coll: new Map(),
+  profile: { username: "", bio: "", avatar: "", top3: [] },
+  user: null, sb: null, sbFailed: "",
+  view: "catalog", limit: 60,
+  f: { q: "", set: "", runes: new Set(), region: "", type: "", super: "", rarity: "", sort: "set", price: "" },
+  fr: null, friend: null
+};
+
+const LS = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { toast("Le stockage du navigateur est plein."); } }
+};
+function loadLocal() {
+  S.coll = new Map(Object.entries(LS.get("rv_coll", {})));
+  S.profile = { username: "", bio: "", avatar: "", top3: [], ...LS.get("rv_profile", {}) };
+}
+const saveLocalColl = () => LS.set("rv_coll", Object.fromEntries(S.coll));
+
+const KEEP = ["id", "name", "subtitle", "code", "set", "number", "setName", "type", "superType", "rarity", "runes", "region", "regions", "tags", "energy", "might", "power", "text", "image", "orientation", "artist"];
+const slim = c => Object.fromEntries(KEEP.map(k => [k, c[k] ?? null]));
+const cardOf = id => S.byId.get(id) || S.coll.get(id)?.card || null;
+const qtyOf = id => S.coll.get(id)?.qty || 0;
+const priceOf = id => { const p = S.prices.get(id); return p ? p.price : null; };
+const regionsOf = c => (Array.isArray(c.regions) && c.regions.length ? c.regions : (c.region ? [c.region] : []));
+
+let toastT;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600);
+}
+
+/* =========================================================
+   CHARGEMENT DES CARTES ET DES PRIX
+   ========================================================= */
+async function loadCards() {
   try {
     const r = await fetch("/api/cards");
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || !Array.isArray(j.cards)) throw new Error(j.error || "HTTP " + r.status);
-    S.cards = j.cards;
-    S.byId = new Map(j.cards.map(c => [c.id, c]));
-    S.catStatus = "ok";
+    const d = await r.json();
+    if (!r.ok || !Array.isArray(d.cards)) throw new Error(d.error || "HTTP " + r.status);
+    S.cards = d.cards;
+    S.byId = new Map(d.cards.map(c => [c.id, c]));
+    const sets = new Map();
+    d.cards.forEach(c => { if (c.set && !sets.has(c.set)) sets.set(c.set, c.setName || c.set); });
+    S.sets = [...sets.entries()].sort((a, b) => setIdx(a[0]) - setIdx(b[0]));
+    buildFilters();
   } catch (e) {
-    console.error("Catalogue :", e);
-    S.catStatus = "error"; S.catError = e.message;
+    S.cardsError = e.message;
   }
-  renderView(S.tab);
-}
-function catStatusHTML() {
-  if (S.catStatus === "loading") return `<div class="empty"><div class="spinner"></div>Chargement des cartes Riftbound…</div>`;
-  return `<div class="empty">⚠️ Impossible de charger le catalogue : ${esc(S.catError)}<br><br><button class="btn" data-act="retry-cat">Réessayer</button></div>`;
-}
-function renderIntro() {
-  const el = $("#v-catalogue .intro");
-  el.innerHTML = S.user ? "" : `<div class="banner"><span>👋 <b>Mode invité</b> : ta collection est enregistrée sur cet appareil. Connecte-toi pour la sauvegarder en ligne et la <b>partager avec tes amis</b>.</span>
-    <button class="btn small" data-act="login">Se connecter / Créer un compte</button></div>`;
+  render();
+  loadPrices();
 }
 
-/* ================= FILTRES ================= */
-function renderFilters(v) {
-  const box = $(`#v-${v} .fbar`), f = S.f[v];
-  const uniq = k => [...new Set(S.cards.map(c => c[k]).filter(Boolean))].sort();
-  const sets = [...new Map(S.cards.filter(c => c.set).map(c => [c.set, c.setName || c.set])).entries()];
-  const regions = [...new Set(S.cards.flatMap(regionsOf))].sort();
-  const sel = (k, label, opts) => `<select data-view="${v}" data-f="${k}"><option value="">${label}</option>${
-    opts.map(([val, txt]) => `<option value="${esc(val)}" ${f[k] === val ? "selected" : ""}>${esc(txt)}</option>`).join("")}</select>`;
-  const sorts = [["number", "Tri : édition / numéro"], ["name", "Tri : nom"], ["energy", "Tri : coût en énergie"], ["rarity", "Tri : rareté"]];
-  if (v === "collection") sorts.unshift(["qty", "Tri : quantité"]);
-  box.innerHTML = `<div class="filters">
-    <input type="search" placeholder="🔍 Rechercher un nom, un code, un texte…" data-view="${v}" data-f="q" value="${esc(f.q)}">
-    <div class="row">
-      ${sel("set", "Toutes les éditions", sets.map(([s, n]) => [s, `${n} (${s})`]))}
-      ${sel("region", "Toutes les régions", regions.map(r => [r, r]))}
-      ${sel("type", "Tous les types", uniq("type").map(t => [t, TYPE_FR[t] || t]))}
-      ${sel("sup", "Champion, Signature…", uniq("superType").map(t => [t, SUP_FR[t] || t]))}
-      ${sel("rarity", "Toutes les raretés", RAR.map(r => [r, RAR_FR[r]]))}
-      <select data-view="${v}" data-f="sort">${sorts.map(([k, t]) => `<option value="${k}" ${f.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select>
-    </div>
-    <div class="runes">
-      ${Object.entries(RUNES).map(([k, r]) => `<button class="rune ${f.runes.has(k) ? "on" : ""}" style="--rc:${r.c}" data-view="${v}" data-rune="${k}">${r.fr}</button>`).join("")}
-      <button class="link" data-view="${v}" data-reset="1">Réinitialiser</button>
-      <span class="count"></span>
-    </div></div>`;
-}
-function applyFilters(list, f) {
-  const q = norm(f.q);
-  const out = list.filter(c => {
-    if (q && !norm(`${c.name} ${c.subtitle || ""} ${c.code || ""} ${c.text || ""}`).includes(q)) return false;
-    if (f.set && c.set !== f.set) return false;
-    if (f.runes.size && !(c.runes || []).some(r => f.runes.has(r))) return false;
-    if (f.region && !regionsOf(c).includes(f.region)) return false;
-    if (f.type && c.type !== f.type) return false;
-    if (f.sup && c.superType !== f.sup) return false;
-    if (f.rarity && c.rarity !== f.rarity) return false;
-    return true;
-  });
-  const byName = (a, b) => a.name.localeCompare(b.name);
-  const byNum = (a, b) => (a.set || "").localeCompare(b.set || "") || (parseInt(a.number) || 0) - (parseInt(b.number) || 0) || (a.code || "").localeCompare(b.code || "");
-  const sorters = {
-    name: (a, b) => byName(a, b) || byNum(a, b),
-    number: byNum,
-    energy: (a, b) => (parseInt(a.energy) || 0) - (parseInt(b.energy) || 0) || byName(a, b),
-    rarity: (a, b) => RAR.indexOf(b.rarity) - RAR.indexOf(a.rarity) || byName(a, b),
-    qty: (a, b) => qtyOf(b.id) - qtyOf(a.id) || byName(a, b)
-  };
-  return out.sort(sorters[f.sort] || sorters.name);
-}
-
-/* ================= GRILLES ================= */
-function tile(c, o = {}) {
-  const q = o.qty ?? qtyOf(c.id), star = S.top3.includes(c.id);
-  return `<div class="tile ${q ? "own" : ""}" data-open="${esc(c.id)}" ${o.ro ? 'data-ro="1"' : ""}>
-    <div class="img"><img loading="lazy" src="${esc(c.image)}" alt="${esc(c.name)}" onerror="this.style.opacity=.2">
-      ${q ? `<span class="qty">×${q}</span>` : ""}
-      ${o.ro ? "" : `<button class="star ${star ? "on" : ""}" data-star="${esc(c.id)}" title="Top 3 de ma galerie">★</button>
-      <button class="plus" data-add="${esc(c.id)}" title="Ajouter à ma collection">+</button>`}
-    </div>
-    <div class="nm" title="${esc(c.name)}">${esc(c.name)}${c.subtitle ? ` <span class="muted">· ${esc(c.subtitle)}</span>` : ""}</div>
-    <div class="meta">${esc(c.code || "")} ${runeDots(c.runes)}</div></div>`;
-}
-function renderGrid(v) {
-  const sec = $("#v-" + v), grid = sec.querySelector(".grid"), more = sec.querySelector(".more");
-  if (v === "catalogue" && S.catStatus !== "ok") { grid.innerHTML = catStatusHTML(); more.innerHTML = ""; return; }
-  const base = v === "catalogue" ? S.cards : Object.keys(S.col).map(getCard).filter(Boolean);
-  const list = applyFilters(base, S.f[v]), lim = S.limit[v];
-  if (!list.length) {
-    grid.innerHTML = `<div class="empty">${v === "collection" && !Object.keys(S.col).length
-      ? `Ta collection est vide.<br><br><button class="btn" data-tab="catalogue">📚 Parcourir le catalogue</button> <button class="btn teal" data-tab="scanner">📷 Scanner une carte</button>`
-      : "Aucune carte ne correspond à ces filtres."}</div>`;
-  } else grid.innerHTML = list.slice(0, lim).map(c => tile(c)).join("");
-  more.innerHTML = list.length > lim ? `<button class="btn ghost" data-more="${v}">Afficher plus (${list.length - lim} restantes)</button>` : "";
-  const cnt = sec.querySelector(".count");
-  if (cnt) cnt.textContent = `${list.length} carte${list.length > 1 ? "s" : ""}`;
-}
-
-/* ================= COLLECTION : RÉSUMÉ ================= */
-function progressHTML(col) {
-  if (S.catStatus !== "ok") return "";
-  const sets = [...new Map(S.cards.filter(c => c.set).map(c => [c.set, c.setName || c.set])).entries()];
-  return sets.map(([s, n]) => {
-    const total = S.cards.filter(c => c.set === s).length;
-    const own = Object.keys(col).filter(id => (getCard(id) || {}).set === s).length;
-    const p = total ? Math.round(own / total * 100) : 0;
-    return `<div class="prog"><div class="lbl"><span>${esc(n)} (${esc(s)})</span><span>${own} / ${total} · ${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`;
-  }).join("");
-}
-function statsHTML(col) {
-  const ids = Object.keys(col), total = ids.reduce((a, id) => a + (col[id].qty || 0), 0);
-  const champs = ids.filter(id => (getCard(id) || col[id].card || {}).superType === "Champion").length;
-  const pct = S.cards.length ? Math.round(ids.length / S.cards.length * 100) :0;
-  return `<div class="stats"><div class="stat"><b>${ids.length}</b>cartes différentes</div><div class="stat"><b>${total}</b>exemplaires</div>
-    <div class="stat"><b>${champs}</b>champions</div><div class="stat"><b>${pct}%</b>du catalogue</div></div>`;
-}
-function renderSummary() {
-  $("#v-collection .summary").innerHTML = `<div class="panel"><h2>🗂️ Ma collection</h2>
-    ${S.user ? `<p class="muted">☁️ Sauvegardée en ligne et visible par tes amis.</p>` : `<p class="muted">💾 Enregistrée sur cet appareil. <button class="link" data-act="login">Connecte-toi</button> pour la sauvegarder en ligne et la partager.</p>`}
-    ${statsHTML(S.col)}${progressHTML(S.col)}</div>`;
-}
-
-/* ================= MODIFIER LA COLLECTION ================= */
-async function setQty(id, q) {
-  const c = getCard(id); if (!c) return;
-  q = Math.max(0, Math.min(99, q | 0));
-  if (q === 0) { delete S.col[id]; if (S.top3.includes(id)) { S.top3 = S.top3.filter(x => x !== id); pushProfile({ top3: S.top3 }); } }
-  else S.col[id] = { qty: q, card: mini(c) };
-  saveLocal(); refresh();
-  if ($("#modal").classList.contains("on") && $("#mbox").dataset.card === id) openCard(id);
-  if (S.user && S.sb) {
-    setSync("loading");
-    try {
-      const r = q === 0
-        ? await S.sb.from("collection").delete().eq("user_id", S.user.id).eq("card_id", id)
-        : await S.sb.from("collection").upsert({ user_id: S.user.id, card_id: id, qty: q, card: mini(c) });
-      if (r.error) throw r.error;
-      setSync("ok");
-    } catch (e) { setSync("err"); toast("Synchronisation impossible : " + frErr(e), "err"); }
-  }
-}
-function toggleStar(id) {
-  let t = [...S.top3];
-  if (t.includes(id)) t = t.filter(x => x !== id);
-  else {
-    if (t.length >= 3) { toast("Ton top 3 est complet : retire d'abord une carte (★)."); return; }
-    if (!qtyOf(id)) setQty(id, 1);
-    t.push(id); toast("Ajoutée à ton top 3 ★");
-  }
-  S.top3 = t; saveLocal(); refresh();
-  if ($("#modal").classList.contains("on") && $("#mbox").dataset.card === id) openCard(id);
-  pushProfile({ top3: t });
-}
-async function pushProfile(patch) {
-  if (!S.user || !S.sb) return;
-  const { error } = await S.sb.from("profiles").update(patch).eq("id", S.user.id);
-  if (error) toast("Profil non sauvegardé : " + frErr(error), "err");
-}
-
-/* ================= FICHE CARTE ================= */
-function openCard(id, ro = false, qtyOverride) {
-  const c = getCard(id); if (!c) return;
-  const q = qtyOverride ?? qtyOf(id), star = S.top3.includes(id);
-  const tag = (t, col) => t ? `<span class="tag" ${col ? `style="border-color:${col};color:${col}"` : ""}>${esc(t)}</span>` : "";
-  const st = [c.energy && `⚡ Énergie ${c.energy}`, c.might && `⚔ Puissance ${c.might}`, c.power && `◆ Coût rune ${c.power}`].filter(Boolean);
-  modal(`<div class="detail">
-    <div><img src="${esc(c.image)}" alt="${esc(c.name)}"></div>
-    <div>
-      <h2>${esc(c.name)}</h2>${c.subtitle ? `<div class="muted">${esc(c.subtitle)}</div>` : ""}
-      <div class="tags">${tag(c.code)}${tag(c.setName || c.set)}${tag(RAR_FR[c.rarity] || c.rarity, RAR_C[c.rarity])}${tag(TYPE_FR[c.type] || c.type)}${tag(SUP_FR[c.superType] || c.superType, "#c8aa6e")}
-        ${regionsOf(c).map(r => tag("📍 " + r, "#0ac8b9")).join("")}
-        ${(c.runes || []).map(k => RUNES[k] ? tag(RUNES[k].fr, RUNES[k].c) : "").join("")}</div>
-      ${st.length ? `<div class="muted">${st.join(" · ")}</div>` : ""}
-      ${c.text ? `<div class="ctext">${esc(c.text)}</div>` : ""}
-      ${c.artist ? `<div class="muted" style="font-size:13px">🎨 ${esc(c.artist)}</div>` : ""}
-      ${ro ? `<p><b>${q}</b> exemplaire${q > 1 ? "s" : ""} dans sa collection.</p>` : `
-      <div class="qctl"><span>Dans ma collection :</span>
-        <button class="btn ghost small" data-act="qty" data-id="${esc(id)}" data-d="-1">−</button><b>${q}</b>
-        <button class="btn small" data-act="qty" data-id="${esc(id)}" data-d="1">+</button></div>
-      <div style="margin-top:12px"><button class="btn ${star ? "" : "ghost"} small" data-star="${esc(id)}">${star ? "★ Dans mon top 3 (retirer)" : "☆ Ajouter à mon top 3"}</button></div>`}
-    </div></div>`);
-  $("#mbox").dataset.card = id;
-}
-function modal(html, small = false) {
-  const b = $("#mbox");
-  b.className = "mbox" + (small ? " sm" : ""); b.dataset.card = "";
-  b.innerHTML = `<button class="x" data-close="1">✕</button>` + html;
-  $("#modal").classList.add("on");
-}
-const closeModal = () => $("#modal").classList.remove("on");
-
-/* ================= CONNEXION ================= */
-function openAuth(mode = "login") {
-  if (!S.sb) {
-    modal(`<h2>Connexion indisponible</h2><p>${esc(S.sbError || "Le service de connexion est en cours de chargement, réessaie dans quelques secondes.")}</p>
-      <p class="muted">Tu peux continuer à utiliser le site sans compte.</p>`, true);
-    return;
-  }
-  const su = mode === "signup";
-  modal(`<div class="tabs2"><button class="${su ? "" : "on"}" data-act="auth-mode" data-m="login">Se connecter</button><button class="${su ? "on" : ""}" data-act="auth-mode" data-m="signup">Créer un compte</button></div>
-    <div class="form">
-      ${su ? `<input class="input" id="a-user" placeholder="Pseudo (3 à 20 caractères)" maxlength="20" autocomplete="username">` : ""}
-      <input class="input" id="a-email" type="email" placeholder="E-mail" autocomplete="email">
-      <input class="input" id="a-pw" type="password" placeholder="Mot de passe${su ? " (6 caractères min.)" : ""}" autocomplete="${su ? "new-password" : "current-password"}">
-      <div class="msg" id="a-msg"></div>
-      <button class="btn" data-act="auth-go" data-m="${mode}">${su ? "Créer mon compte" : "Se connecter"}</button>
-      <p class="muted" style="font-size:13px">Ta collection actuelle (sur cet appareil) sera ajoutée à ton compte.</p>
-    </div>`, true);
-  setTimeout(() => (su ? $("#a-user") : $("#a-email"))?.focus(), 50);
-}
-async function doAuth(mode) {
-  const msg = $("#a-msg"), btn = document.querySelector('[data-act="auth-go"]');
-  const show = (t, ok) => { msg.className = "msg " + (ok ? "ok" : "err"); msg.textContent = t; };
-  const email = $("#a-email").value.trim(), pw = $("#a-pw").value;
-  if (!email || !pw) return show("Remplis l'e-mail et le mot de passe.");
-  btn.disabled = true;
+async function loadPrices() {
   try {
-    if (mode === "signup") {
-      const user = $("#a-user").value.trim();
-      if (!/^[A-Za-z0-9_\-.]{3,20}$/.test(user)) throw new Error("Pseudo invalide : 3 à 20 caractères (lettres, chiffres, _ - .).");
-      const { data: taken } = await S.sb.from("profiles").select("id").ilike("username", user).limit(1);
-      if (taken && taken.length) throw new Error("Ce pseudo est déjà pris.");
-      const { data, error } = await S.sb.auth.signUp({ email, password: pw, options: { data: { username: user }, emailRedirectTo: location.origin } });
-      if (error) throw error;
-      if (!data.session) show("Compte créé ! Clique sur le lien reçu par e-mail pour le confirmer, puis connecte-toi.", true);
-      else closeModal();
-    } else {
-      const { error } = await S.sb.auth.signInWithPassword({ email, password: pw });
-      if (error) throw error;
-      closeModal();
-    }
-  } catch (e) { show(frErr(e)); }
-  btn.disabled = false;
+    const r = await fetch("/api/prices");
+    const txt = await r.text();
+    let d; try { d = JSON.parse(txt); } catch { throw new Error("réponse illisible (" + r.status + ")"); }
+    if (!r.ok || !Array.isArray(d.products)) throw new Error(d.error || "HTTP " + r.status);
+    matchPrices(d.products);
+    S.pricesDate = d.updated || "";
+  } catch (e) {
+    S.pricesError = e.message;
+    console.warn("Prix indisponibles :", e.message);
+  }
+  S.pricesReady = true;
+  render();
+}
+
+/* Associe chaque carte Riot à un produit Cardmarket (nom + édition) */
+function matchPrices(rows) {
+  const base = name => norm(String(name).split(/\s+[-–]\s+|,\s+|\s+\(/)[0]);
+  const prods = rows.map(r => {
+    const [id, name, exp, trend, low, avg30, trendFoil, lowFoil] = r;
+    return { id, name, exp: String(exp), trend, low, avg30, trendFoil, lowFoil, full: norm(name), base: base(name), price: trend || trendFoil || avg30 || low || 0 };
+  }).filter(p => p.price > 0);
+
+  const push = (m, k, v) => { if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
+  const byFull = new Map(), byBase = new Map();
+  prods.forEach(p => { push(byFull, p.full, p); push(byBase, p.base, p); });
+
+  // Quelle extension Cardmarket correspond à quelle édition Riot ?
+  const setsByName = new Map();
+  S.cards.forEach(c => push(setsByName, norm(c.name), c.set));
+  const votes = {};
+  prods.forEach(p => {
+    const sets = [...new Set(setsByName.get(p.base) || [])];
+    if (sets.length === 1) { votes[p.exp] = votes[p.exp] || {}; votes[p.exp][sets[0]] = (votes[p.exp][sets[0]] || 0) + 1; }
+  });
+  const expSet = {};
+  for (const [exp, v] of Object.entries(votes)) {
+    const best = Object.entries(v).sort((a, b) => b[1] - a[1])[0];
+    if (best && best[1] >= 2) expSet[exp] = best[0];
+  }
+
+  S.prices = new Map();
+  for (const c of S.cards) {
+    let cand = byFull.get(norm(c.name + " " + (c.subtitle || ""))) || [];
+    if (!cand.length) cand = byBase.get(norm(c.name)) || [];
+    if (!cand.length) continue;
+    const same = cand.filter(p => expSet[p.exp] === c.set);
+    let approx = false;
+    if (same.length) cand = same;
+    else { approx = true; const un = cand.filter(p => !expSet[p.exp]); if (un.length) cand = un; }
+    cand = [...cand].sort((a, b) => a.price - b.price);
+    const pick = isVariant(c) ? cand[cand.length - 1] : cand[0];
+    S.prices.set(c.id, { ...pick, approx: approx || cand.length > 1 });
+  }
+}
+function isVariant(c) {
+  const m = String(c.code || "").match(/-(\d+)([a-z*]+)?\/(\d+)/i);
+  if (m && m[2]) return true;
+  if (m && +m[1] > +m[3]) return true;
+  return c.rarity === "Showcase";
+}
+
+/* =========================================================
+   SUPABASE (comptes, amis, sauvegarde en ligne)
+   ========================================================= */
+function loadScript(src) {
+  return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
 }
 async function initSupabase() {
-  let mod = null;
-  for (const u of ["https://esm.sh/@supabase/supabase-js@2", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"]) {
-    try { mod = await import(u); break; } catch (e) { console.warn("Chargement Supabase impossible depuis", u, e); }
+  if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.startsWith("COLLE")) { S.sbFailed = "key"; return; }
+  const srcs = ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js", "https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"];
+  for (const src of srcs) {
+    try { await loadScript(src); if (window.supabase?.createClient) break; } catch { /* source suivante */ }
   }
-  if (!mod) { S.sbError = "Le service de connexion n'a pas pu être chargé (bloqueur de pub ou connexion). Le site reste utilisable sans compte."; renderAccount(); return; }
-  S.sb = mod.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
-  S.sb.auth.onAuthStateChange((ev, session) => {
-    setTimeout(() => {
-      if (ev === "SIGNED_OUT") onLogout();
-      else if (session?.user) onLogin(session.user);
-    }, 0);
-  });
-  renderAccount();
+  if (!window.supabase?.createClient) { S.sbFailed = "load"; return; }
+  try {
+    S.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { data } = await S.sb.auth.getSession();
+    if (data?.session?.user) await onLogin(data.session.user);
+    S.sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_OUT" && S.user) setTimeout(onLogout, 0); });
+  } catch (e) {
+    console.warn("Supabase :", e.message);
+    S.sbFailed = "load";
+  }
 }
-let loggingIn = null;
+
 async function onLogin(user) {
-  if (S.user?.id === user.id || loggingIn === user.id) return;
-  loggingIn = user.id; S.user = user; setSync("loading");
-  try {
-    const { data: p } = await S.sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
-    S.username = p?.username || user.user_metadata?.username || user.email;
-    const { data: rows, error } = await S.sb.from("collection").select("card_id,qty,card").eq("user_id", user.id);
-    if (error) throw error;
-    const merged = {}, ups = [];
-    for (const r of rows || []) merged[r.card_id] = { qty: r.qty, card: r.card };
-    for (const [id, v] of Object.entries(S.col)) {
-      if (!merged[id] || merged[id].qty < v.qty) { merged[id] = v; ups.push({ user_id: user.id, card_id: id, qty: v.qty, card: v.card }); }
-    }
-    if (ups.length) { const { error: e2 } = await S.sb.from("collection").upsert(ups); if (e2) throw e2; }
-    S.col = merged;
-    if (p) {
-      const patch = {};
-      if (p.top3?.length) S.top3 = p.top3.slice(0, 3); else if (S.top3.length) patch.top3 = S.top3;
-      if (p.bio) S.prof.bio = p.bio; else if (S.prof.bio) patch.bio = S.prof.bio;
-      if (p.avatar) S.prof.avatar = p.avatar; else if (S.prof.avatar) patch.avatar = S.prof.avatar;
-      if (Object.keys(patch).length) await S.sb.from("profiles").update(patch).eq("id", user.id);
-    } else toast("Ton profil n'existe pas encore dans la base (vérifie le script SQL).", "err");
-    saveLocal(); setSync("ok");
-    toast(`Connecté : ${S.username} ✓`);
-    loadFriends();
-  } catch (e) { console.error(e); setSync("err"); toast("Synchronisation impossible : " + frErr(e), "err"); }
-  loggingIn = null; refresh();
+  S.user = user;
+  const { data: p } = await S.sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  S.profile = { username: p?.username || user.user_metadata?.username || "Joueur", bio: p?.bio || "", avatar: p?.avatar || "", top3: p?.top3 || [] };
+
+  const { data: rows, error } = await S.sb.from("collection").select("card_id,qty,card").eq("user_id", user.id);
+  if (error) toast("Collection en ligne indisponible : " + error.message);
+  const cloud = new Map((rows || []).map(r => [r.card_id, { qty: r.qty, card: r.card }]));
+
+  // Fusion dece qui a été ajouté sans compte
+  const local = LS.get("rv_coll", {});
+  const ups = [];
+  for (const [id, e] of Object.entries(local)) {
+    const q = (cloud.get(id)?.qty || 0) + (e.qty || 0);
+    if (q <= 0) continue;
+    cloud.set(id, { qty: q, card: e.card });
+    ups.push({ user_id: user.id, card_id: id, qty: q, card: e.card });
+  }
+  if (ups.length) {
+    const { error: e2 } = await S.sb.from("collection").upsert(ups);
+    if (!e2) { localStorage.removeItem("rv_coll"); toast(ups.length + " carte(s) de cet appareil ajoutée(s) à ton compte"); }
+  }
+  const lp = LS.get("rv_profile", {});
+  const patch = {};
+  if (!S.profile.top3.length && lp.top3?.length) patch.top3 = lp.top3;
+  if (!S.profile.bio && lp.bio) patch.bio = lp.bio;
+  if (!S.profile.avatar && lp.avatar) patch.avatar = lp.avatar;
+  if (Object.keys(patch).length) await saveProfile(patch);
+
+  S.coll = cloud;
+  updateAccount();
+  render();
 }
+
 function onLogout() {
-  S.user = null; S.username = ""; S.sync = "";
-  S.fr = { friends: [], incoming: [], outgoing: [], loaded: false }; S.friendView = null;
-  refresh(); toast("Déconnecté. Ta collection reste disponible sur cet appareil.");
+  S.user = null; S.fr = null; S.friend = null;
+  loadLocal(); updateAccount(); render();
 }
 
-/* ================= GALERIE ================= */
-function galleryHTML({ name, avatar, bio, top3, col, editable }) {
-  const cards = top3.map(id => getCard(id) || col[id]?.card).filter(Boolean);
-  const pod = (c, p) => `<div class="pod p${p}">${c
-    ? `<div class="img" data-open="${esc(c.id)}" ${editable ? "" : 'data-ro="1"'}><img src="${esc(c.image)}" alt="${esc(c.name)}"></div><div class="rank">${["🥇", "🥈", "🥉"][p - 1]} ${esc(c.name)}</div>`
-    : `<div class="ph">${editable ? "Clique sur ★ sur une carte pour la mettre ici" : "Vide"}</div><div class="rank">${["🥇", "🥈", "🥉"][p - 1]}</div>`}</div>`;
-  return `<div class="panel"><div class="prof">
-      <label class="avatar ${editable ? "edit" : ""}" title="${editable ? "Changer ma photo" : ""}">${avatar ? `<img src="${esc(avatar)}" alt="">` : esc((name || "?")[0].toUpperCase())}
-        ${editable ? `<input type="file" accept="image/*" hidden data-avatar>` : ""}</label>
-      <div style="flex:1;min-width:220px"><h2 style="margin:0">${esc(name)}</h2>
-        ${editable ? `<textarea id="bio" maxlength="300" placeholder="Écris ta bio (deck préféré, champion favori…)">${esc(bio)}</textarea>
-          <button class="btn small" data-act="save-bio" style="margin-top:6px">Enregistrer la bio</button>`
-          : `<p>${bio ? esc(bio) : '<span class="muted">Pas de bio.</span>'}</p>`}
-      </div></div></div>
-    <div class="panel"><h2>🏆 Top 3</h2><div class="podium">${pod(cards[1], 2)}${pod(cards[0], 1)}${pod(cards[2], 3)}</div></div>
-    <div class="panel"><h2>📊 Statistiques</h2>${statsHTML(col)}${progressHTML(col)}</div>`;
-}
-function renderGalerie() {
-  const share = S.user
-    ? `<div class="banner"><span>✅ <b>Galerie partagée</b> : ton top 3 et ta collection sont visibles par tes ${S.fr.friends.length} ami${S.fr.friends.length > 1 ? "s" : ""}.</span><button class="btn small teal" data-tab="amis">👥 Gérer mes amis</button></div>`
-    : `<div class="banner warn"><span>🔒 <b>Partage verrouillé</b> : connecte-toi pour partager ta galerie et ta collection avec tes amis.</span><button class="btn small" data-act="login">Se connecter</button></div>`;
-  $("#v-galerie").innerHTML = share + galleryHTML({ name: S.user ? S.username : "Invité", avatar: S.prof.avatar, bio: S.prof.bio, top3: S.top3, col: S.col, editable: true });
-}
-async function setAvatar(file) {
-  try {
-    const url = await resizeImage(file, 160, 0.8, true);
-    S.prof.avatar = url; saveLocal(); refresh(); pushProfile({ avatar: url }); toast("Photo de profil mise à jour ✓");
-  } catch (e) { toast("Image illisible : " + e.message, "err"); }
+async function setQty(id, qty) {
+  const card = cardOf(id);
+  if (!card) return;
+  qty = Math.max(0, qty | 0);
+  if (qty > 0) S.coll.set(id, { qty, card: slim(card) });
+  else {
+    S.coll.delete(id);
+    if (S.profile.top3.includes(id)) saveProfile({ top3: S.profile.top3.filter(x => x !== id) });
+  }
+  render();
+  if (S.user) {
+    const r = qty > 0
+      ? await S.sb.from("collection").upsert({ user_id: S.user.id, card_id: id, qty, card: slim(card) })
+      : await S.sb.from("collection").delete().eq("user_id", S.user.id).eq("card_id", id);
+    if (r.error) toast("Sauvegarde impossible : " + r.error.message);
+  } else saveLocalColl();
 }
 
-/* ================= AMIS ================= */
-async function loadFriends() {
-  if (!S.user || !S.sb) return;
-  const { data, error } = await S.sb.from("friendships").select("*");
-  if (error) { toast("Amis : " + frErr(error), "err"); return; }
-  const me = S.user.id, ids = [...new Set((data || []).map(f => f.requester === me ? f.addressee : f.requester))];
-  let names = {};
-  if (ids.length) {
-    const { data: ps } = await S.sb.from("profiles").select("id,username,avatar").in("id", ids);
-    (ps || []).forEach(p => names[p.id] = p);
+async function saveProfile(patch) {
+  Object.assign(S.profile, patch);
+  if (S.user) {
+    const { error } = await S.sb.from("profiles").update(patch).eq("id", S.user.id);
+    if (error) toast("Profil non enregistré : " + error.message);
+  } else {
+    LS.set("rv_profile", { bio: S.profile.bio, avatar: S.profile.avatar, top3: S.profile.top3 });
   }
-  const wrap = f => { const other = f.requester === me ? f.addressee : f.requester; return { fid: f.id, uid: other, ...(names[other] || { username: "?" }) }; };
-  S.fr = {
-    friends: (data || []).filter(f => f.status === "accepted").map(wrap),
-    incoming: (data || []).filter(f => f.status === "pending" && f.addressee === me).map(wrap),
-    outgoing: (data || []).filter(f => f.status === "pending" && f.requester === me).map(wrap),
-    loaded: true
-  };
-  if (S.tab === "amis" || S.tab === "galerie") renderView(S.tab);
 }
-const avHTML = p => p.avatar ? `<img class="mini-av" src="${esc(p.avatar)}" alt="">` : `<span class="mini-av">${esc((p.username || "?")[0].toUpperCase())}</span>`;
-function renderAmis() {
-  const el = $("#v-amis");
-  if (!S.user) {
-    el.innerHTML = `<div class="panel lock"><div class="ic">🔒</div><h2>Les amis sont réservés aux membres</h2>
-      <p class="muted">Crée un compte gratuit pour ajouter des amis, partager ta galerie et voir leurs collections.<br>Ta collection actuelle sera conservée.</p>
-      <button class="btn" data-act="signup">Créer un compte</button> <button class="btn ghost" data-act="login">J'ai déjà un compte</button></div>`;
+
+function toggleTop(id) {
+  const t = [...S.profile.top3];
+  if (t.includes(id)) { saveProfile({ top3: t.filter(x => x !== id) }); toast("Retirée du top 3"); }
+  else if (!qtyOf(id)) { toast("Ajoute d'abord cette carte à ta collection."); return; }
+  else if (t.length >= 3) { toast("Ton top 3 est complet : retires-en une d'abord."); return; }
+  else { saveProfile({ top3: [...t, id] }); toast("Ajoutée au top 3"); }
+  render();
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+function buildNav() {
+  $("#nav").innerHTML = VIEWS.map(([k, l, i]) => `<button data-go="${k}">${icon(i, "sm")}${l}</button>`).join("");
+  $("#tabbar").innerHTML = VIEWS.map(([k, l, i]) => k === "scan"
+    ? `<button data-go="${k}" class="mid" aria-label="${l}"><span class="cam">${icon(i)}</span></button>`
+    : `<button data-go="${k}">${icon(i)}<span>${l}</span></button>`).join("");
+}
+function go(v) {
+  if (S.view !== v) { S.limit = 60; window.scrollTo(0, 0); }
+  S.view = v;
+  if (v !== "friends") S.friend = null;
+  closeFilters();
+  render();
+}
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]");
+  if (g) go(g.dataset.go);
+});
+
+function updateAccount() {
+  const b = $("#acct");
+  if (S.user) {
+    b.classList.remove("guest");
+    b.innerHTML = `<span class="hide-sm">${esc(S.profile.username)}</span>${avatarHtml(S.profile, "")}`;
+  } else {
+    b.classList.add("guest");
+    b.textContent = "Se connecter";
+  }
+}
+function avatarHtml(p, extra = "") {
+  const init = esc((p.username || "?").slice(0, 1).toUpperCase());
+  return `<span class="av ${extra}">${p.avatar ? `<img src="${esc(p.avatar)}" alt="">` : init}</span>`;
+}
+
+/* =========================================================
+   RENDU GÉNÉRAL
+   ========================================================= */
+function render() {
+  const isBrowse = S.view === "catalog" || S.view === "collection";
+  $("#v-browse").classList.toggle("hidden", !isBrowse);
+  $("#v-scan").classList.toggle("hidden", S.view !== "scan");
+  $("#v-gallery").classList.toggle("hidden", S.view !== "gallery");
+  $("#v-friends").classList.toggle("hidden", S.view !== "friends");
+  $$("[data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === S.view && !b.classList.contains("logo")));
+  if (isBrowse) renderBrowse();
+  else if (S.view === "gallery") renderGallery();
+  else if (S.view === "friends") renderFriends();
+}
+
+/* ---------- Filtres ---------- */
+function buildFilters() {
+  const uniq = k => [...new Set(S.cards.map(c => c[k]).filter(Boolean))];
+  $("#f-set").innerHTML = `<option value="">Toutes les éditions</option>` + S.sets.map(([k, n]) => `<option value="${esc(k)}">${esc(n)} (${esc(k)})</option>`).join("");
+  const regions = [...new Set(S.cards.flatMap(regionsOf))].sort((a, b) => tr(REGION_FR, a).localeCompare(tr(REGION_FR, b), "fr"));
+  $("#f-region").innerHTML = `<option value="">Toutes les régions</option>` + regions.map(r => `<option value="${esc(r)}">${esc(tr(REGION_FR, r))}</option>`).join("");
+  $("#f-type").innerHTML = `<option value="">Tous les types</option>` + uniq("type").sort((a, b) => tr(TYPE_FR, a).localeCompare(tr(TYPE_FR, b), "fr")).map(t => `<option value="${esc(t)}">${esc(tr(TYPE_FR, t))}</option>`).join("");
+  const supers = uniq("superType").sort((a, b) => (SUPER_ORDER.indexOf(a) + 99) % 99 - (SUPER_ORDER.indexOf(b) + 99) % 99);
+  $("#f-super").innerHTML = `<option value="">Toutes les catégories</option>` + supers.map(t => `<option value="${esc(t)}">${esc(tr(SUPER_FR, t))} (${S.cards.filter(c => c.superType === t).length})</option>`).join("");
+  $("#f-rarity").innerHTML = `<option value="">Toutes les raretés</option>` + uniq("rarity").sort((a, b) => RARITY_ORDER.indexOf(a) - RARITY_ORDER.indexOf(b)).map(t => `<option value="${esc(t)}">${esc(tr(RARITY_FR, t))}</option>`).join("");
+  renderRuneChips();
+}
+function renderRuneChips() {
+  $("#f-runes").innerHTML = RUNES.map(([k, l, c]) => `<button class="chip${S.f.runes.has(k) ? " on" : ""}" data-rune="${k}"><span class="dot" style="background:${c}"></span>${l}</button>`).join("");
+}
+function activeFilters() {
+  const f = S.f;
+  return [f.set, f.region, f.type, f.super, f.rarity].filter(Boolean).length + f.runes.size;
+}
+function bindFilters() {
+  let qt;
+  $("#f-q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { S.f.q = e.target.value; S.limit = 60; renderBrowse(); }, 150); });
+  [["f-set", "set"], ["f-region", "region"], ["f-type", "type"], ["f-super", "super"], ["f-rarity", "rarity"], ["f-sort", "sort"], ["f-price", "price"]].forEach(([id, k]) => {
+    $("#" + id).addEventListener("change", e => { S.f[k] = e.target.value; S.limit = 60; renderBrowse(); });
+  });
+  $("#f-runes").addEventListener("click", e => {
+    const b = e.target.closest("[data-rune]"); if (!b) return;
+    const k = b.dataset.rune; S.f.runes.has(k) ? S.f.runes.delete(k) : S.f.runes.add(k);
+    S.limit = 60; renderRuneChips(); renderBrowse();
+  });
+  $("#reset-filters").addEventListener("click", () => {
+    Object.assign(S.f, { set: "", region: "", type: "", super: "", rarity: "" }); S.f.runes.clear();
+    ["f-set", "f-region", "f-type", "f-super", "f-rarity"].forEach(id => $("#" + id).value = "");
+    renderRuneChips(); renderBrowse();
+  });
+  $("#open-filters").addEventListener("click", () => { $("#filters").classList.add("open"); $("#backdrop").classList.add("on"); });
+  $("#close-filters").addEventListener("click", closeFilters);
+  $("#apply-filters").addEventListener("click", closeFilters);
+  $("#backdrop").addEventListener("click", closeFilters);
+}
+function closeFilters() { $("#filters").classList.remove("open"); $("#backdrop").classList.remove("on"); }
+
+function filtered() {
+  const f = S.f, q = norm(f.q);
+  let arr = S.view === "collection" ? [...S.coll.keys()].map(cardOf).filter(Boolean) : S.cards;
+  arr = arr.filter(c =>
+    (!f.set || c.set === f.set) &&
+    (!f.region || regionsOf(c).includes(f.region)) &&
+    (!f.type || c.type === f.type) &&
+    (!f.super || c.superType === f.super) &&
+    (!f.rarity || c.rarity === f.rarity) &&
+    (!f.runes.size || [...f.runes].every(r => (c.runes || []).includes(r))) &&
+    (!q || norm(`${c.name} ${c.subtitle || ""} ${c.code} ${(c.tags || []).join(" ")}`).includes(q))
+  );
+  const num = c => parseInt(c.number) || 0;
+  const cmp = {
+    set: (a, b) => setIdx(a.set) - setIdx(b.set) || num(a) - num(b) || String(a.code).localeCompare(String(b.code)),
+    name: (a, b) => a.name.localeCompare(b.name, "fr") || String(a.code).localeCompare(String(b.code)),
+    energy: (a, b) => (parseInt(a.energy) || 0) - (parseInt(b.energy) || 0) || a.name.localeCompare(b.name, "fr"),
+    rarity: (a, b) => RARITY_ORDER.indexOf(b.rarity) - RARITY_ORDER.indexOf(a.rarity) || a.name.localeCompare(b.name, "fr"),
+    qty: (a, b) => qtyOf(b.id) - qtyOf(a.id) || a.name.localeCompare(b.name, "fr")
+  }[f.sort] || (() => 0);
+  arr = [...arr].sort(cmp);
+  if (f.price) {
+    const d = f.price === "asc" ? 1 : -1;
+    arr.sort((a, b) => {
+      const pa = priceOf(a.id), pb = priceOf(b.id);
+      if (pa == null && pb == null) return 0;
+      if (pa == null) return 1;
+      if (pb == null) return -1;
+      return (pa - pb) * d;
+    });
+  }
+  return arr;
+}
+
+/* ---------- Tuile de carte ---------- */
+const runeDots = rs => `<span class="runes">${(rs || []).map(r => RUNE[r] ? `<span class="dot" title="${RUNE[r].l}" style="background:${RUNE[r].c}"></span>` : "").join("")}</span>`;
+function catTag(c) {
+  if (c.superType === "Signature") return `<span class="tag sig" title="Carte Signature">Signature${c.tags?.[0] ? " · " + esc(c.tags[0]) : ""}</span>`;
+  if (c.superType === "Champion") return `<span class="tag">Champion</span>`;
+  if (c.superType) return `<span class="tag">${esc(tr(SUPER_FR, c.superType))}</span>`;
+  return "";
+}
+function priceHtml(id) {
+  const p = priceOf(id);
+  if (p != null) return `<span class="price">${fmt(p)}</span>`;
+  return `<span class="price none">${S.pricesReady ? "—" : ""}</span>`;
+}
+function tile(c, readOnly = false) {
+  const q = readOnly ? 0 : qtyOf(c.id), top = !readOnly && S.profile.top3.includes(c.id);
+  return `<article class="tile${q ? " owned" : ""}" data-id="${esc(c.id)}">
+    <div class="art${c.orientation === "landscape" ? " land" : ""}"><img loading="lazy" src="${esc(c.image)}" alt="${esc(c.name)}">${q ? `<span class="qty">x${q}</span>` : ""}${top ? `<span class="topmark">${icon("star")}</span>` : ""}</div>
+    <div class="meta">
+      <div class="nm" title="${esc(c.name)}${c.subtitle ? ", " + esc(c.subtitle) : ""}">${esc(c.name)}</div>
+      <div class="sub"><span>${esc(c.code)}</span>${runeDots(c.runes)}</div>
+      <div class="row2">${catTag(c)}${priceHtml(c.id)}</div>
+    </div>
+    ${readOnly ? "" : `<div class="quick"><button class="qb" data-act="minus" aria-label="Retirer un exemplaire"${q ? "" : " disabled"}>${icon("minus")}</button><button class="qb add" data-act="plus" aria-label="Ajouter un exemplaire">${icon("plus")}</button></div>`}
+  </article>`;
+}
+
+/* ---------- Catalogue / Collection ---------- */
+let moreObs;
+function renderBrowse() {
+  const coll = S.view === "collection";
+  $("#b-eyebrow").textContent = coll ? (S.user ? "Sauvegardée en ligne" : "Enregistrée sur cet appareil") : "Riftbound";
+  $("#b-title").textContent = coll ? "Ma collection" : "Catalogue";
+  $("#b-lead").textContent = coll ? "" : (S.cards.length ? `${S.cards.length} cartes, toutes éditions confondues.` : "");
+  const n = activeFilters();
+  $("#fcount").textContent = n ? `Filtres (${n})` : "Filtres";
+
+  $("#b-stats").innerHTML = coll ? collStats() : "";
+
+  const grid = $("#grid"), more = $("#more");
+  if (S.cardsError && !coll) {
+    grid.innerHTML = ""; more.innerHTML = "";
+    $("#b-count").innerHTML = `<div class="empty"><h2>Catalogue indisponible</h2>${esc(S.cardsError)}<br><button class="btn" onclick="location.reload()">Réessayer</button></div>`;
     return;
   }
-  if (S.friendView) {
-    const fv = S.friendView;
-    const list = Object.keys(fv.col).map(id => getCard(id) || fv.col[id].card).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
-    el.innerHTML = `<button class="btn ghost small" data-act="fr-back" style="margin-bottom:12px">← Retour à mes amis</button>
-      ${galleryHTML({ name: fv.profile.username, avatar: fv.profile.avatar, bio: fv.profile.bio, top3: fv.profile.top3 || [], col: fv.col, editable: false })}
-      <div class="panel"><h2>🗂️ Sa collection (${list.length})</h2><div class="grid">${list.length ? list.map(c => tile(c, { ro: true, qty: fv.col[c.id]?.qty || 0 })).join("") : '<div class="empty">Collection vide.</div>'}</div></div>`;
+  if (!S.cards.length && !coll && !S.cardsError) {
+    $("#b-count").innerHTML = `<div class="status"><span class="spin"></span>Chargement des cartes…</div>`;
+    grid.innerHTML = ""; more.innerHTML = ""; return;
+  }
+  const arr = filtered();
+  if (coll && !S.coll.size) {
+    $("#b-count").innerHTML = "";
+    grid.innerHTML = ""; more.innerHTML = "";
+    $("#b-count").innerHTML = `<div class="empty"><h2>Ta collection est vide</h2>Scanne une carte ou ajoute-la depuis le catalogue avec le bouton +.<br><button class="btn" data-go="scan">${icon("camera", "sm")}Scanner une carte</button></div>`;
     return;
   }
-  const item = (p, btns) => `<div class="fitem">${avHTML(p)}<span class="n">${esc(p.username)}</span>${btns}</div>`;
-  const { friends, incoming, outgoing } = S.fr;
-  el.innerHTML = `
-    <div class="panel"><h2>➕ Ajouter un ami</h2>
-      <div class="row"><input class="input" id="fr-q" placeholder="Pseudo de ton ami…" style="flex:1"><button class="btn" data-act="fr-search">Rechercher</button></div>
-      <div id="fr-res" class="flist" style="margin-top:10px"></div></div>
-    ${incoming.length ? `<div class="panel"><h2>📩 Demandes reçues (${incoming.length})</h2><div class="flist">${incoming.map(p => item(p,
-      `<button class="btn small teal" data-act="fr-accept" data-fid="${p.fid}">Accepter</button><button class="btn small danger" data-act="fr-remove" data-fid="${p.fid}">Refuser</button>`)).join("")}</div></div>` : ""}
-    <div class="panel"><h2>👥 Mes amis (${friends.length})</h2><div class="flist">${friends.length ? friends.map(p => item(p,
-      `<button class="btn small" data-act="fr-view" data-uid="${p.uid}">Voir sa galerie</button><button class="btn small danger" data-act="fr-remove" data-fid="${p.fid}" data-confirm="1">Retirer</button>`)).join("")
-      : '<p class="muted">Tu n\'as pas encore d\'amis. Cherche leur pseudo ci-dessus !</p>'}</div></div>
-    ${outgoing.length ? `<div class="panel"><h2>⏳ Demandes envoyées</h2><div class="flist">${outgoing.map(p => item(p,
-      `<span class="muted">En attente</span><button class="btn small ghost" data-act="fr-remove" data-fid="${p.fid}">Annuler</button>`)).join("")}</div></div>` : ""}`;
-}
-async function searchFriends() {
-  const q = $("#fr-q").value.trim(), box = $("#fr-res");
-  if (q.length < 2) { box.innerHTML = '<p class="muted">Tape au moins 2 caractères.</p>'; return; }
-  box.innerHTML = '<p class="muted">Recherche…</p>';
-  const { data, error } = await S.sb.from("profiles").select("id,username,avatar").ilike("username", `%${q.replace(/[%_]/g, "")}%`).neq("id", S.user.id).limit(10);
-  if (error) { box.innerHTML = `<p class="muted">${esc(frErr(error))}</p>`; return; }
-  const known = new Map([...S.fr.friends, ...S.fr.incoming, ...S.fr.outgoing].map(p => [p.uid, p]));
-  box.innerHTML = (data || []).length ? data.map(p => {
-    const k = known.get(p.id);
-    const st = S.fr.friends.some(f => f.uid === p.id) ? '<span class="muted">Déjà ami ✓</span>'
-      : S.fr.incoming.some(f => f.uid === p.id) ? `<button class="btn small teal" data-act="fr-accept" data-fid="${k.fid}">Accepter sa demande</button>`
-      : S.fr.outgoing.some(f => f.uid === p.id) ? '<span class="muted">Demande envoyée</span>'
-      : `<button class="btn small" data-act="fr-add" data-uid="${p.id}">Envoyer une demande</button>`;
-    return `<div class="fitem">${avHTML(p)}<span class="n">${esc(p.username)}</span>${st}</div>`;
-  }).join("") : '<p class="muted">Aucun joueur trouvé.</p>';
-}
-async function frAction(act, d) {
-  try {
-    let r;
-    if (act === "fr-add") r = await S.sb.from("friendships").insert({ requester: S.user.id, addressee: d.uid });
-    if (act === "fr-accept") r = await S.sb.from("friendships").update({ status: "accepted" }).eq("id", d.fid);
-    if (act === "fr-remove") {
-      if (d.confirm && !confirm("Retirer cet ami ?")) return;
-      r = await S.sb.from("friendships").delete().eq("id", d.fid);
+  const total = coll ? [...S.coll.values()].reduce((s, e) => s + e.qty, 0) : 0;
+  $("#b-count").innerHTML = arr.length
+    ? `<b>${arr.length}</b> carte${arr.length > 1 ? "s" : ""}${coll ? ` différentes · ${total} au total` : ""}${S.pricesError ? ` ·<span title="${esc(S.pricesError)}">prix indisponibles</span>` : ""}`
+    : `<div class="empty"><h2>Aucune carte</h2>Aucune carte ne correspond à ces filtres.</div>`;
+  grid.innerHTML = arr.slice(0, S.limit).map(c => tile(c)).join("");
+  if (arr.length > S.limit) {
+    more.innerHTML = `<button class="btn ghost" id="more-btn">Afficher plus (${arr.length - S.limit} restantes)</button>`;
+    if (moreObs) moreObs.disconnect();
+    if ("IntersectionObserver" in window) {
+      moreObs = new IntersectionObserver(es => { if (es[0].isIntersecting) { S.limit += 60; renderBrowse(); } }, { rootMargin: "600px" });
+      moreObs.observe(more);
     }
-    if (r?.error) throw r.error;
-    toast({ "fr-add": "Demande envoyée ✓", "fr-accept": "Vous êtes maintenant amis 🎉", "fr-remove": "C'est fait." }[act]);
-    await loadFriends();
-  } catch (e) { toast(e.code === "23505" ? "Une demande existe déjà." : frErr(e), "err"); }
+  } else { more.innerHTML = ""; if (moreObs) moreObs.disconnect(); }
 }
-async function viewFriend(uid) {
-  try {
-    const { data: p, error } = await S.sb.from("profiles").select("*").eq("id", uid).maybeSingle();
-    if (error || !p) throw error || new Error("Profil introuvable.");
-    const { data: rows, error: e2 } = await S.sb.from("collection").select("card_id,qty,card").eq("user_id", uid);
-    if (e2) throw e2;
-    const col = {}; (rows || []).forEach(r => col[r.card_id] = { qty: r.qty, card: r.card });
-    S.friendView = { profile: p, col }; renderAmis(); window.scrollTo(0, 0);
-  } catch (e) { toast(frErr(e), "err"); }
+function collStats() {
+  let copies = 0, value = 0, priced = 0;
+  for (const [id, e] of S.coll) { copies += e.qty; const p = priceOf(id); if (p != null) { value += p * e.qty; priced++; } }
+  const prog = S.sets.map(([k, n]) => {
+    const tot = S.cards.filter(c => c.set === k).length;
+    const own = [...S.coll.keys()].filter(id => cardOf(id)?.set === k).length;
+    const pct = tot ? Math.round(own / tot * 100) : 0;
+    return `<div class="pg"><div class="pg-h"><span>${esc(n)}</span><span>${own} / ${tot}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+  return `<div class="stats">
+      <div class="stat"><div class="k">Cartes</div><div class="v">${copies}</div></div>
+      <div class="stat"><div class="k">Différentes</div><div class="v">${S.coll.size}</div></div>
+      <div class="stat"><div class="k">Valeur estimée</div><div class="v or">${S.pricesReady && !S.pricesError ? fmt(value) : "—"}</div></div>
+    </div>
+    ${S.coll.size ? `<div class="progress">${prog}</div>` : ""}`;
 }
 
-/* ================= SCANNER ================= */
-function resizeImage(file, max, quality, square = false) {
-  return new Promise((res, rej) => {
-    const img = new Image(), url = URL.createObjectURL(file);
-    img.onload = () => {
-      let w = img.width, h = img.height, sx = 0, sy = 0, sw = w, sh = h;
-      if (square) { const m = Math.min(w, h); sx = (w - m) / 2; sy = (h - m) / 2; sw = sh = m; w = h = Math.min(max, m); }
-      else { const r = Math.min(1, max / Math.max(w, h)); w = Math.round(w * r); h = Math.round(h * r); }
-      const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
-      cv.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
-      URL.revokeObjectURL(url); res(cv.toDataURL("image/jpeg", quality));
+$("#grid").addEventListener("click", e => {
+  const t = e.target.closest(".tile"); if (!t) return;
+  const id = t.dataset.id;
+  const a = e.target.closest("[data-act]");
+  if (a) {
+    e.stopPropagation();
+    if (a.dataset.act === "plus") { setQty(id, qtyOf(id) + 1); toast("Ajoutée : " + (cardOf(id)?.name || "")); }
+    else setQty(id, qtyOf(id) - 1);
+    return;
+  }
+  openCard(id);
+});
+document.addEventListener("click", e => { if (e.target.id === "more-btn") { S.limit += 60; renderBrowse(); } });
+
+/* =========================================================
+   FICHE DÉTAILLÉE D'UNE CARTE
+   ========================================================= */
+function openModal(html, wide = false) {
+  const m = $("#modal");
+  m.innerHTML = `<div class="mbox${wide ? " wide" : ""}"><button class="mclose" data-close aria-label="Fermer">${icon("x")}</button>${html}</div>`;
+  m.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+function closeModal() { $("#modal").classList.add("hidden"); $("#modal").innerHTML = ""; document.body.style.overflow = ""; }
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.target.closest("[data-close]")) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal(); closeFilters(); } });
+
+function openCard(id, readOnly = false) {
+  const c = cardOf(id); if (!c) return;
+  const p = S.prices.get(id), q = qtyOf(id), top = S.profile.top3.includes(id);
+  const cm = "https://www.cardmarket.com/fr/Riftbound/Products/Search?searchString=" + encodeURIComponent(c.name);
+  const stats = [["Énergie", c.energy], ["Puissance", c.might], ["Coût rune", c.power]].filter(x => x[1] !== "" && x[1] != null);
+  const regs = regionsOf(c);
+  openModal(`<div class="detail">
+    <div class="big${c.orientation === "landscape" ? " land" : ""}"><img src="${esc(c.image)}" alt="${esc(c.name)}"></div>
+    <div>
+      <div class="d-h"><div class="eyebrow">${esc(c.setName || c.set)} · ${esc(c.code)}</div><h2>${esc(c.name)}</h2>${c.subtitle ? `<div class="st">${esc(c.subtitle)}</div>` : ""}</div>
+      <div class="badges">
+        ${c.type ? `<span class="tag">${esc(tr(TYPE_FR, c.type))}</span>` : ""}
+        ${catTag(c)}
+        ${c.rarity ? `<span class="tag">${esc(tr(RARITY_FR, c.rarity))}</span>` : ""}
+        ${(c.runes || []).map(r => RUNE[r] ? `<span class="tag" style="color:${RUNE[r].c}">${RUNE[r].l}</span>` : "").join("")}
+        ${regs.map(r => `<span class="tag">${esc(tr(REGION_FR, r))}</span>`).join("")}
+      </div>
+      ${stats.length ? `<div class="kv">${stats.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
+      ${c.text ? `<div class="ctext">${esc(c.text)}</div>` : ""}
+      <dl class="dl">
+        ${c.superType === "Signature" && c.tags?.length ? `<dt>Signature de</dt><dd>${esc(c.tags.join(", "))}</dd>` : ""}
+        ${c.artist ? `<dt>Illustration</dt><dd>${esc(c.artist)}</dd>` : ""}
+      </dl>
+      <div class="pbox">
+        <div class="ph"><span class="lbl" style="margin:0">Prix Cardmarket</span><span class="pv">${p ? fmt(p.price) : "—"}</span></div>
+        ${p ? `<div class="pr"><div>Tendance<b>${p.trend ? fmt(p.trend) : (p.trendFoil ? fmt(p.trendFoil) + " (foil)" : "—")}</b></div><div>Prix bas<b>${p.low ? fmt(p.low) : (p.lowFoil ? fmt(p.lowFoil) : "—")}</b></div><div>Moy. 30 j<b>${p.avg30 ? fmt(p.avg30) : "—"}</b></div></div>
+        ${p.approx ? `<div class="note">Plusieurs versions de cette carte existent sur Cardmarket : ce prix est une estimation. Vérifie la version exacte sur Cardmarket.</div>` : ""}`
+        : `<div class="note">${S.pricesError ? "Prix indisponibles pour le moment." : "Aucun prix trouvé pour cette carte."}</div>`}
+        <div style="margin-top:12px"><a href="${cm}" target="_blank" rel="noopener" class="btn ghost sm">Voir sur Cardmarket${icon("ext", "sm")}</a></div>
+      </div>
+      ${readOnly ? "" : `<div class="own-row">
+        <div class="stepper"><button data-d="-1" aria-label="Retirer">${icon("minus")}</button><span id="d-q">${q}</span><button data-d="1" aria-label="Ajouter">${icon("plus")}</button></div>
+        <button class="btn ghost star${top ? " on" : ""}" id="d-top">${icon("star", "sm")}${top ? "Dans mon top 3" : "Mettre dans mon top 3"}</button>
+      </div>`}
+    </div>
+  </div>`, true);
+  if (readOnly) return;
+  $$("#modal [data-d]").forEach(b => b.addEventListener("click", () => { setQty(id, qtyOf(id) + +b.dataset.d); openCard(id); }));
+  $("#d-top").addEventListener("click", () => { toggleTop(id); openCard(id); });
+}
+
+/* =========================================================
+   SCANNER
+   ========================================================= */
+function setStatus(msg, kind = "") {
+  const s = $("#scan-status");
+  s.className = "status " + kind;
+  s.innerHTML = (kind === "load" ? `<span class="spin"></span>` : "") + esc(msg);
+}
+function resizeImage(file, max = 1400) {
+  return new Promise((ok, ko) => {
+    const fr = new FileReader();
+    fr.onerror = () => ko(new Error("Image illisible"));
+    fr.onload = () => {
+      const img = new Image();
+      img.onerror = () => ko(new Error("Image illisible"));
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        ok(cv.toDataURL("image/jpeg", 0.88));
+      };
+      img.src = fr.result;
     };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("format non supporté")); };
-    img.src = url;
+    fr.readAsDataURL(file);
   });
 }
-let tessP = null;
-function loadTesseract() {
-  if (window.Tesseract) return Promise.resolve(window.Tesseract);
-  tessP ||= new Promise((res, rej) => {
-    const s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-    s.onload = () => res(window.Tesseract); s.onerror = () => rej(new Error("Tesseract non chargé"));
-    document.head.appendChild(s);
-  });
-  return tessP;
+const dedupe = arr => { const s = new Set(); return arr.filter(c => c && !s.has(c.id) && s.add(c.id)); };
+const codeSuffix = c => (String(c.code || "").match(/-\d+([a-z*]*)\//i)?.[1] || "").toLowerCase();
+
+function findByName(name, sub) {
+  const n = norm(name); if (!n) return [];
+  let r = S.cards.filter(c => norm(c.name) === n || norm(c.name + " " + (c.subtitle || "")) === n);
+  if (sub) { const s = norm(sub); const r2 = r.filter(c => norm(c.subtitle) === s); if (r2.length) r = r2; }
+  if (!r.length) r = S.cards.filter(c => norm(c.name).includes(n) || n.includes(norm(c.name)) && norm(c.name).length >= 4);
+  return r;
 }
-const setsKnown = () => new Set(S.cards.map(c => c.set));
-function byCode(set, num, variant) {
-  const n = parseInt(num);
-  return S.cards.filter(c => c.set === set && parseInt(c.number) === n)
-    .sort((a, b) => (variant && a.code.toLowerCase().includes(num + variant) ? -1 : 0) - (variant && b.code.toLowerCase().includes(num + variant) ? -1 : 0));
-}
-function parseCode(str) {
-  const m = String(str || "").match(/([A-Z0-9]{3})\s*[-–—]?\s*(\d{1,3})([a-z])?(?:\s*\/\s*\d{2,3})?/i);
-  if (!m) return null;
-  const set = m[1].toUpperCase().replace(/0/g, "O").replace(/1/g, "I").replace(/5/g, "S").replace(/8/g, "B");
-  return { set, num: m[2], variant: (m[3] || "").toLowerCase() };
-}
-function byName(name) {
-  const n = norm(name); if (n.length < 2) return [];
-  let r = S.cards.filter(c => norm(c.name) === n);
-  if (!r.length) r = S.cards.filter(c => norm(c.name).includes(n) || (n.length > 4 && n.includes(norm(c.name))));
-  return r.slice(0, 12);
-}
-function matchFromText(text) {
-  const known = setsKnown(), out = [];
-  const re = /\b([A-Z0-9]{3})\s*[-–—]\s*(\d{1,3})([a-z])?\s*\/\s*(\d{2,3})/gi;
+function matchText(text) {
+  const T = String(text).toUpperCase().replace(/[|]/g, "1");
+  const sets = new Set(S.cards.map(c => c.set));
+  const out = [];
+  const re = /([A-Z0-9]{3})\s*[-–•·.:]?\s*([0-9OIL]{1,3})([A-Z*]?)\s*\/\s*([0-9OIL]{2,3})/g;
   let m;
-  while ((m = re.exec(text))) {
-    const p = parseCode(m[0]);
-    if (p && known.has(p.set)) out.push(...byCode(p.set, p.num, p.variant));
+  while ((m = re.exec(T))) {
+    const set = m[1].replace(/0/g, "O");
+    if (!sets.has(set)) continue;
+    const n = parseInt(m[2].replace(/O/g, "0").replace(/[IL]/g, "1"));
+    const suf = m[3].toLowerCase();
+    const hits = S.cards.filter(c => c.set === set && parseInt(c.number) === n);
+    hits.sort((a, b) => (codeSuffix(b) === suf) - (codeSuffix(a) === suf));
+    out.push(...hits);
   }
   if (!out.length) {
-    const t = norm(text);
-    const names = [...new Set(S.cards.map(c => c.name))].filter(n => n.length >= 5 && t.includes(norm(n)));
-    names.sort((a, b) => b.length - a.length).slice(0, 2).forEach(n => out.push(...byName(n)));
+    const N = " " + norm(text) + " ";
+    const byName = S.cards.filter(c => norm(c.name).length >= 4 && N.includes(" " + norm(c.name) + " "));
+    out.push(...byName.sort((a, b) => b.name.length - a.name.length));
   }
-  return [...new Map(out.map(c => [c.id, c])).values()];
+  return dedupe(out).slice(0, 8);
 }
-function matchFromAI(j) {
-  const out = [], pool = [j, j?.card, j?.result, j?.data, ...(j?.cards || []), ...(j?.matches || []), ...(j?.candidates || [])].filter(Boolean);
-  for (const o of pool) {
-    if (typeof o === "string") { if (S.byId.has(o)) out.push(S.byId.get(o)); else out.push(...byName(o)); continue; }
-    if (o.id && S.byId.has(o.id)) { out.push(S.byId.get(o.id)); continue; }
-    const p = parseCode(o.code || o.publicCode || (o.set && o.number ? `${o.set}-${o.number}` : ""));
-    if (p && setsKnown().has(p.set)) { const r = byCode(p.set, p.num, p.variant); if (r.length) { out.push(...r); continue; } }
-    if (o.name) out.push(...byName(o.name));
+
+let tessP;
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve();
+  return tessP ||= loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+}
+async function ocr(dataUrl) {
+  await loadTesseract();
+  const { data } = await Tesseract.recognize(dataUrl, "eng", {
+    logger: m => { if (m.status === "recognizing text") setStatus(`Lecture du code imprimé… ${Math.round(m.progress * 100)} %`, "load"); }
+  });
+  return data.text || "";
+}
+async function aiScan(dataUrl) {
+  const r = await fetch("/api/scan", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ image: dataUrl, imageBase64: dataUrl.split(",")[1], mimeType: "image/jpeg" })
+  });
+  const txt = await r.text();
+  let d; try { d = JSON.parse(txt); } catch { throw new Error("réponse illisible du serveur (" + r.status + ")"); }
+  if (!r.ok) {
+    if (r.status === 429) throw new Error("limite gratuite de l'IA atteinte, réessaie plus tard");
+    throw new Error(d.error || "HTTP " + r.status);
   }
-  return [...new Map(out.map(c => [c.id, c])).values()].slice(0, 12);
+  const items = [].concat(d.cards || d.results || d.matches || d.result || d.card || d);
+  const out = [];
+  for (const it of items) {
+    if (!it) continue;
+    if (typeof it === "string") { out.push(...matchText(it), ...findByName(it)); continue; }
+    if (it.id && S.byId.has(it.id)) { out.push(S.byId.get(it.id)); continue; }
+    const code = it.code || it.publicCode || it.cardCode;
+    if (code) out.push(...matchText(String(code)));
+    const name = it.name || it.cardName;
+    if (name) out.push(...findByName(name, it.subtitle));
+  }
+  return dedupe(out).slice(0, 8);
 }
-async function processScan(file) {
-  const out = $("#scan-out");
-  if (S.catStatus !== "ok") { out.innerHTML = `<p class="muted">⏳ Le catalogue n'est pas encore chargé. Réessaie dans quelques secondes.</p>`; return; }
+
+function resultRow(c) {
+  const q = qtyOf(c.id), p = priceOf(c.id);
+  return `<div class="ri" data-id="${esc(c.id)}">
+    <img src="${esc(c.image)}" alt="" data-open>
+    <div class="txt"><div class="nm">${esc(c.name)}${c.subtitle ? `, <span style="color:var(--tx2);font-weight:500">${esc(c.subtitle)}</span>` : ""}</div>
+      <div class="s">${esc(c.code)} · ${esc(c.setName || c.set)} · ${esc(tr(RARITY_FR, c.rarity))}${p != null ? " · " + fmt(p) : ""}</div></div>
+    ${q ? `<span class="own">x${q}</span>` : ""}
+    <button class="btn sm" data-add>${icon("plus", "sm")}Ajouter</button>
+  </div>`;
+}
+function bindResults(box) {
+  box.addEventListener("click", e => {
+    const row = e.target.closest(".ri"); if (!row) return;
+    const id = row.dataset.id;
+    if (e.target.closest("[data-add]")) {
+      setQty(id, qtyOf(id) + 1);
+      toast("Ajoutée à ta collection : " + cardOf(id).name);
+      row.outerHTML = resultRow(cardOf(id));
+    } else if (e.target.closest("[data-open]")) openCard(id);
+  });
+}
+
+async function handleFile(file) {
+  if (!file) return;
+  if (!S.cards.length) { setStatus("Le catalogue n'est pas encore chargé, patiente quelques secondes.", "err"); return; }
+  const res = $("#scan-res"); res.innerHTML = "";
   let dataUrl;
-  try { dataUrl = await resizeImage(file, 1280, 0.85); } catch (e) { toast("Image illisible : " + e.message, "err"); return; }
-  const status = t => { const s = $("#scan-status"); if (s) s.innerHTML = t ? `<div class="spinner"></div>${t}` : ""; };
-  out.innerHTML = `<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px"><img class="preview" src="${dataUrl}" alt="photo"><div style="flex:1;min-width:220px"><div class="status" id="scan-status"></div><div id="scan-info"></div></div></div><div id="scan-res" class="grid" style="margin-top:14px"></div>`;
-  let cands = [], how = "";
-  if ($("#use-ocr").checked) {
-    status("Lecture gratuite du code imprimé…");
-    try {
-      const T = await loadTesseract();
-      const { data } = await T.recognize(dataUrl, "eng");
-      cands = matchFromText(data.text || "");
-      if (cands.length) how = "Code lu gratuitement sur la carte ✓";
-    } catch (e) { console.warn("OCR :", e); }
+  try { dataUrl = await resizeImage(file); } catch (e) { setStatus(e.message, "err"); return; }
+  const drop = $("#drop"); drop.classList.add("has"); drop.innerHTML = `<img src="${dataUrl}" alt="Photo de la carte">`;
+
+  let found = [];
+  setStatus("Lecture du code imprimé…", "load");
+  try { found = matchText(await ocr(dataUrl)); } catch (e) { console.warn("OCR :", e); }
+
+  if (!found.length) {
+    setStatus("Analyse de la photo par l'IA…", "load");
+    try { found = await aiScan(dataUrl); }
+    catch (e) { setStatus("Analyse impossible : " + e.message + ". Utilise la recherche manuelle.", "err"); return; }
   }
-  if (!cands.length) {
-    status("Analyse par l'IA (Gemini)…");
-    try {
-      const r = await fetch("/api/scan", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ image: dataUrl, imageBase64: dataUrl.split(",")[1], mimeType: "image/jpeg" }) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error || (r.status === 429 ? "limite gratuite de l'IA atteinte, réessaie demain" : "HTTP " + r.status));
-      cands = matchFromAI(j);
-      how = cands.length ? "Reconnue par l'IA ✓" : "";
-    } catch (e) { how = "⚠️ L'IA n'a pas pu analyser la photo : " + esc(e.message); }
-  }
-  status("");
-  $("#scan-info").innerHTML = cands.length
-    ? `<p><b>${how}</b><br><span class="muted">Clique sur <b>+</b> pour ajouter la bonne version (normale, showcase…).</span></p>`
-    : `<p>${how || "Carte non reconnue."}</p><p class="muted">Essaie une photo plus nette, ou cherche la carte à la main ci-dessous.</p>`;
-  $("#scan-res").innerHTML = cands.map(c => tile(c)).join("");
+  if (!found.length) { setStatus("Aucune carte reconnue. Reprends une photo plus nette, ou cherche-la à la main.", "err"); return; }
+  setStatus(found.length === 1 ? "Carte reconnue." : `${found.length} cartes possibles : choisis la bonne.`, "ok");
+  res.innerHTML = found.map(resultRow).join("");
 }
-function manualSearch(q) {
-  const box = $("#manual-res"), n = norm(q);
-  if (n.length < 2) { box.innerHTML = ""; return; }
-  const p = parseCode(q);
-  let r = p && setsKnown().has(p.set) ? byCode(p.set, p.num, p.variant) : [];
-  if (!r.length) r = S.cards.filter(c => norm(`${c.name} ${c.subtitle || ""} ${c.code}`).includes(n));
-  box.innerHTML = r.length ? r.slice(0, 24).map(c => tile(c)).join("") : '<div class="empty">Aucune carte trouvée.</div>';
+$("#cam").addEventListener("change", e => { handleFile(e.target.files[0]); e.target.value = ""; });
+$("#imp").addEventListener("change", e => { handleFile(e.target.files[0]); e.target.value = ""; });
+bindResults($("#scan-res"));
+bindResults($("#man-res"));
+let manT;
+$("#man-q").addEventListener("input", e => {
+  clearTimeout(manT);
+  manT = setTimeout(() => {
+    const v = e.target.value.trim();
+    if (v.length < 2) { $("#man-res").innerHTML = ""; return; }
+    const byCode = /\d/.test(v) ? S.cards.filter(c => norm(c.code).includes(norm(v))) : [];
+    const n = norm(v);
+    const byName = S.cards.filter(c => norm(c.name + " " + (c.subtitle || "")).includes(n));
+    const r = dedupe([...byCode, ...byName]).slice(0, 12);
+    $("#man-res").innerHTML = r.length ? r.map(resultRow).join("") : `<div class="muted">Aucune carte trouvée.</div>`;
+  }, 180);
+});
+
+/* =========================================================
+   GALERIE
+   ========================================================= */
+function podium(top3, readOnly) {
+  const slot = (id, rank) => {
+    const c = id ? cardOf(id) : null;
+    const cls = rank === 1 ? "p1" : "";
+    if (!c) return `<div class="pod ${cls}"><span class="rank">N°${rank}</span><div class="slot empty">${readOnly ? "Vide" : "Choisis une carte avec l'étoile dans sa fiche"}</div><span class="pn">&nbsp;</span></div>`;
+    const p = priceOf(c.id);
+    return `<div class="pod ${cls}"><span class="rank">N°${rank}</span><div class="slot" data-card="${esc(c.id)}"><img src="${esc(c.image)}" alt="${esc(c.name)}"></div><span class="pn">${esc(c.name)}</span>${p != null ? `<span class="pp">${fmt(p)}</span>` : ""}</div>`;
+  };
+  const t = top3 || [];
+  return `<div class="podium">${slot(t[1], 2)}${slot(t[0], 1)}${slot(t[2], 3)}</div>`;
+}
+function renderGallery() {
+  const p = S.profile, el = $("#v-gallery");
+  let copies = 0, value = 0;
+  for (const [id, e] of S.coll) { copies += e.qty; const pr = priceOf(id); if (pr != null) value += pr * e.qty; }
+  const name = S.user ? p.username : "Ma galerie";
+  el.innerHTML = `
+    <div class="prof">
+      <div class="av-wrap">${avatarHtml({ ...p, username: S.user ? p.username : "R" })}<label class="av-edit" for="avatar-in" title="Changer la photo">${icon("edit")}</label></div>
+      <div class="prof-t">
+        <div class="eyebrow">${S.user ? "Profil" : "Mode invité"}</div>
+        <h1>${esc(name)}</h1>
+        ${S.user
+          ? `<span class="share on">${icon("check")}Ta galerie et ta collection sont visibles par tes amis.</span>`
+          : `<span class="share">${icon("lock")}Connecte-toi pour partager ta galerie avec tes amis.</span>`}
+        <textarea class="inp bio" id="bio" maxlength="280" placeholder="Une phrase sur toi, ton deck préféré…">${esc(p.bio)}</textarea>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">Cartes</div><div class="v">${copies}</div></div>
+      <div class="stat"><div class="k">Différentes</div><div class="v">${S.coll.size}</div></div>
+      <div class="stat"><div class="k">Valeur estimée</div><div class="v or">${S.pricesReady && !S.pricesError ? fmt(value) : "—"}</div></div>
+    </div>
+    <div class="sect"><h2>Mes 3 meilleures cartes</h2></div>
+    ${podium(p.top3, false)}
+    <div class="hint">Pour choisir une carte, ouvre sa fiche depuis ta collection et appuie sur « Mettre dans mon top 3 ».</div>
+    ${S.user ? "" : `<div style="text-align:center"><button class="btn" id="g-login">Se connecter pour partager</button></div>`}`;
+  $("#bio").addEventListener("change", e => { saveProfile({ bio: e.target.value.slice(0, 280) }); toast("Bio enregistrée"); });
+  $$("#v-gallery [data-card]").forEach(s => s.addEventListener("click", () => openCard(s.dataset.card)));
+  const gl = $("#g-login"); if (gl) gl.addEventListener("click", () => openAuth("login"));
+}
+$("#avatar-in").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try {
+    const big = await resizeImage(f, 200);
+    await saveProfile({ avatar: big });
+    updateAccount(); render(); toast("Photo de profil mise à jour");
+  } catch (err) { toast(err.message); }
+});
+
+/* =========================================================
+   AMIS
+   ========================================================= */
+async function loadFriends() {
+  const uid = S.user.id;
+  const { data, error } = await S.sb.from("friendships").select("*").or(`requester.eq.${uid},addressee.eq.${uid}`);
+  if (error) { S.fr = { error: error.message }; return; }
+  const ids = [...new Set(data.flatMap(f => [f.requester, f.addressee]))].filter(i => i !== uid);
+  let profs = [];
+  if (ids.length) { const r = await S.sb.from("profiles").select("id,username,avatar,bio,top3").in("id", ids); profs = r.data || []; }
+  const P = new Map(profs.map(p => [p.id, p]));
+  const other = f => P.get(f.requester === uid ? f.addressee : f.requester) || { username: "Joueur", id: f.requester === uid ? f.addressee : f.requester };
+  S.fr = {
+    incoming: data.filter(f => f.status === "pending" && f.addressee === uid).map(f => ({ ...f, p: other(f) })),
+    outgoing: data.filter(f => f.status === "pending" && f.requester === uid).map(f => ({ ...f, p: other(f) })),
+    friends: data.filter(f => f.status === "accepted").map(f => ({ ...f, p: other(f) }))
+  };
+}
+function frRow(p, acts) {
+  return `<div class="fr">${avatarHtml(p)}<span class="n">${esc(p.username)}</span><div class="acts">${acts}</div></div>`;
+}
+async function renderFriends() {
+  const el = $("#v-friends");
+  if (!S.user) {
+    el.innerHTML = `<div class="panel locked">${icon("lock")}<h1>Amis</h1><p>Crée un compte gratuit pour retrouver tes amis et partager ta collection.</p>
+      <ul><li>${icon("check")}Ta collection sauvegardée en ligne</li><li>${icon("check")}Ta galerie et ton top 3 visibles par tes amis</li><li>${icon("check")}Accès aux collections de tes amis</li></ul><br>
+      <button class="btn" id="fr-login">Se connecter</button> <button class="btn ghost" id="fr-signup">Créer un compte</button></div>`;
+    $("#fr-login").addEventListener("click", () => openAuth("login"));
+    $("#fr-signup").addEventListener("click", () => openAuth("signup"));
+    return;
+  }
+  if (S.friend) return renderFriendPage();
+  if (!S.fr) { el.innerHTML = `<div class="status"><span class="spin"></span>Chargement de tes amis…</div>`; await loadFriends(); if (S.view !== "friends" || S.friend) return; }
+  if (S.fr.error) { el.innerHTML = `<div class="empty"><h2>Amis indisponibles</h2>${esc(S.fr.error)}</div>`; return; }
+  const { incoming, outgoing, friends } = S.fr;
+  el.innerHTML = `
+    <div class="view-h"><div><div class="eyebrow">Communauté</div><h1>Amis</h1><div class="lead">Ton pseudo : ${esc(S.profile.username)}</div></div></div>
+    <div class="fr-grid">
+      <div class="panel">
+        <h2>Ajouter un ami</h2>
+        <div class="search" style="margin-top:12px"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="inp" id="fr-q" placeholder="Rechercher un pseudo" autocomplete="off"></div>
+        <div class="fr-list" id="fr-res"></div>
+        ${incoming.length ? `<h3 style="margin-top:22px">Demandes reçues</h3><div class="fr-list">${incoming.map(f => frRow(f.p, `<button class="btn sm" data-acc="${f.id}">Accepter</button><button class="btn ghost sm" data-del="${f.id}">Refuser</button>`)).join("")}</div>` : ""}
+        ${outgoing.length ? `<h3 style="margin-top:22px">Demandes envoyées</h3><div class="fr-list">${outgoing.map(f => frRow(f.p, `<span class="muted">En attente</span><button class="btn ghost sm" data-del="${f.id}">Annuler</button>`)).join("")}</div>` : ""}
+      </div>
+      <div class="panel">
+        <h2>Mes amis (${friends.length})</h2>
+        <div class="fr-list">${friends.length ? friends.map(f => frRow(f.p, `<button class="btn sm" data-view="${esc(f.p.id)}">Voir</button><button class="btn ghost sm" data-del="${f.id}" data-confirm="1">Retirer</button>`)).join("") : `<p class="muted">Pas encore d'amis. Cherche leur pseudo à gauche.</p>`}</div>
+      </div>
+    </div>`;
+  let t;
+  $("#fr-q").addEventListener("input", e => {
+    clearTimeout(t);
+    t = setTimeout(async () => {
+      const q = e.target.value.trim();
+      const box = $("#fr-res");
+      if (q.length < 2) { box.innerHTML = ""; return; }
+      const { data, error } = await S.sb.from("profiles").select("id,username,avatar").ilike("username", `%${q}%`).neq("id", S.user.id).limit(8);
+      if (error) { box.innerHTML = `<p class="muted">${esc(error.message)}</p>`; return; }
+      const known = new Set([...incoming, ...outgoing, ...friends].map(f => f.p.id));
+      box.innerHTML = data.length ? data.map(p => frRow(p, known.has(p.id) ? `<span class="muted">Déjà lié</span>` : `<button class="btn sm" data-req="${esc(p.id)}">Ajouter</button>`)).join("") : `<p class="muted">Aucun joueur trouvé.</p>`;
+    }, 250);
+  });
+  el.onclick = async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.req) {
+      b.disabled = true;
+      const { error } = await S.sb.from("friendships").insert({ requester: S.user.id, addressee: b.dataset.req });
+      toast(error ? "Demande impossible : " + error.message : "Demande envoyée");
+      S.fr = null; renderFriends();
+    } else if (b.dataset.acc) {
+      b.disabled = true;
+      const { error } = await S.sb.from("friendships").update({ status: "accepted" }).eq("id", b.dataset.acc);
+      toast(error ? "Erreur : " + error.message : "Ami ajouté");
+      S.fr = null; renderFriends();
+    } else if (b.dataset.del) {
+      if (b.dataset.confirm && !confirm("Retirer cet ami ?")) return;
+      b.disabled = true;
+      const { error } = await S.sb.from("friendships").delete().eq("id", b.dataset.del);
+      if (error) toast("Erreur : " + error.message);
+      S.fr = null; renderFriends();
+    } else if (b.dataset.view) {
+      S.friend = { id: b.dataset.view }; window.scrollTo(0, 0); renderFriends();
+    }
+  };
+}
+async function renderFriendPage() {
+  const el = $("#v-friends");
+  el.onclick = null;
+  el.innerHTML = `<div class="status"><span class="spin"></span>Chargement…</div>`;
+  const fid = S.friend.id;
+  const [{ data: p }, { data: rows, error }] = await Promise.all([
+    S.sb.from("profiles").select("id,username,avatar,bio,top3").eq("id", fid).maybeSingle(),
+    S.sb.from("collection").select("card_id,qty,card").eq("user_id", fid)
+  ]);
+  if (!S.friend || S.friend.id !== fid) return;
+  const coll = new Map((rows || []).map(r => [r.card_id, { qty: r.qty, card: r.card }]));
+  const fcard = id => S.byId.get(id) || coll.get(id)?.card;
+  let copies = 0, value = 0;
+  for (const [id, e] of coll) { copies += e.qty; const pr = priceOf(id); if (pr != null) value += pr * e.qty; }
+  const prof = p || { username: "Joueur", top3: [] };
+  const cards = [...coll.keys()].map(fcard).filter(Boolean).sort((a, b) => (priceOf(b.id) || 0) - (priceOf(a.id) || 0));
+  const slot = (id, rank) => {
+    const c = id ? fcard(id) : null; const cls = rank === 1 ? "p1" : "";
+    if (!c) return `<div class="pod ${cls}"><span class="rank">N°${rank}</span><div class="slot empty">Vide</div><span class="pn">&nbsp;</span></div>`;
+    return `<div class="pod ${cls}"><span class="rank">N°${rank}</span><div class="slot" data-fc="${esc(c.id)}"><img src="${esc(c.image)}" alt="${esc(c.name)}"></div><span class="pn">${esc(c.name)}</span></div>`;
+  };
+  const t = prof.top3 || [];
+  el.innerHTML = `
+    <button class="back" id="fr-back">${icon("left")}Retour aux amis</button>
+    <div class="prof">${avatarHtml(prof)}<div class="prof-t"><div class="eyebrow">Galerie d'ami</div><h1>${esc(prof.username)}</h1>${prof.bio ? `<p class="lead" style="font-size:14px;color:var(--tx2)">${esc(prof.bio)}</p>` : ""}</div></div>
+    <div class="stats">
+      <div class="stat"><div class="k">Cartes</div><div class="v">${copies}</div></div>
+      <div class="stat"><div class="k">Différentes</div><div class="v">${coll.size}</div></div>
+      <div class="stat"><div class="k">Valeur estimée</div><div class="v or">${S.pricesError ? "—" : fmt(value)}</div></div>
+    </div>
+    <div class="sect"><h2>Top 3</h2></div>
+    <div class="podium">${slot(t[1], 2)}${slot(t[0], 1)}${slot(t[2], 3)}</div>
+    <div class="sect"><h2>Collection</h2><span class="muted">Triée par prix</span></div>
+    ${error ? `<div class="empty">${esc(error.message)}</div>` : cards.length ? `<div class="grid" id="fr-grid">${cards.map(c => tile(c, true).replace('class="tile"', 'class="tile"').replace("</div>\n    <div class=\"meta\">", (coll.get(c.id)?.qty ? `<span class="qty">x${coll.get(c.id).qty}</span>` : "") + "</div>\n    <div class=\"meta\">")).join("")}</div>` : `<div class="empty">Sa collection est vide.</div>`}`;
+  $("#fr-back").addEventListener("click", () => { S.friend = null; renderFriends(); });
+  $$("#v-friends [data-fc]").forEach(s => s.addEventListener("click", () => openCard(s.dataset.fc, true)));
+  const g = $("#fr-grid");
+  if (g) g.addEventListener("click", e => { const tl = e.target.closest(".tile"); if (tl && S.byId.has(tl.dataset.id)) openCard(tl.dataset.id, true); });
 }
 
-/* ================= ÉVÉNEMENTS ================= */
-document.addEventListener("click", e => {
-  if (e.target.id === "modal") return closeModal();
-  const t = e.target.closest("[data-tab],[data-open],[data-star],[data-add],[data-more],[data-rune],[data-reset],[data-act],[data-close]");
-  if (!t) return;
-  const d = t.dataset;
-  if (d.close) return closeModal();
-  if (d.star !== undefined) { e.stopPropagation(); return toggleStar(d.star); }
-  if (d.add !== undefined) { e.stopPropagation(); setQty(d.add, qtyOf(d.add) + 1); return toast("Ajoutée à ta collection ✓"); }
-  if (d.tab) { closeModal(); if (d.tab === "amis") S.friendView = null; return showTab(d.tab); }
-  if (d.open) { const fq = S.friendView?.col?.[d.open]?.qty; return openCard(d.open, !!d.ro, d.ro ? (fq || 0) : undefined); }
-  if (d.more) { S.limit[d.more] += PAGE; return renderGrid(d.more); }
-  if (d.rune) { const f = S.f[d.view]; f.runes.has(d.rune) ? f.runes.delete(d.rune) : f.runes.add(d.rune); S.limit[d.view] = PAGE; renderFilters(d.view); return renderGrid(d.view); }
-  if (d.reset) { S.f[d.view] = mkF(d.view === "collection" ? "qty" : "number"); S.limit[d.view] = PAGE; renderFilters(d.view); return renderGrid(d.view); }
-  switch (d.act) {
-    case "login": return openAuth("login");
-    case "signup": return openAuth("signup");
-    case "auth-mode": return openAuth(d.m);
-    case "auth-go": return doAuth(d.m);
-    case "logout": return S.sb?.auth.signOut();
-    case "retry-cat": return loadCatalog();
-    case "qty": return setQty(d.id, qtyOf(d.id) + parseInt(d.d));
-    case "save-bio": S.prof.bio = $("#bio").value.trim(); saveLocal(); pushProfile({ bio: S.prof.bio }); return toast("Bio enregistrée ✓");
-    case "fr-search": return searchFriends();
-    case "fr-add": case "fr-accept": case "fr-remove": return frAction(d.act, d);
-    case "fr-view": return viewFriend(d.uid);
-    case "fr-back": S.friendView = null; return renderAmis();
+/* =========================================================
+   CONNEXION / INSCRIPTION
+   ========================================================= */
+function frErr(e) {
+  const m = String(e?.message || e || "");
+  if (/invalid login credentials/i.test(m)) return "E-mail ou mot de passe incorrect.";
+  if (/email not confirmed/i.test(m)) return "Ton e-mail n'est pas encore confirmé. Clique sur le lien reçu par e-mail.";
+  if (/already registered|already been registered/i.test(m)) return "Un compte existe déjà avec cet e-mail.";
+  if (/password should be at least/i.test(m)) return "Le mot de passe doit contenir au moins 6 caractères.";
+  if (/unable to validate email|invalid email/i.test(m)) return "Adresse e-mail invalide.";
+  if (/api key/i.test(m)) return "La clé Supabase de index.html n'est pas reconnue. Vérifie la clé publique.";
+  if (/database error saving new user/i.test(m)) return "Ce pseudo est peut-être déjà pris. Essaie un autre pseudo.";
+  if (/rate limit|too many/i.test(m)) return "Trop de tentatives. Réessaie dans quelques minutes.";
+  if (/failed to fetch|network/i.test(m)) return "Connexion au serveur impossible. Vérifie ta connexion Internet.";
+  return m || "Erreur inconnue.";
+}
+function openAuth(tab = "login") {
+  const su = tab === "signup";
+  openModal(`<div class="mpad">
+    <div class="eyebrow" style="margin-bottom:6px">RiftVault</div>
+    <h2 style="font-size:26px;margin-bottom:18px">${su ? "Créer un compte" : "Connexion"}</h2>
+    <div class="tabs2"><button data-tab="login" class="${su ? "" : "on"}">Connexion</button><button data-tab="signup" class="${su ? "on" : ""}">Inscription</button></div>
+    <form class="form" id="auth-f" novalidate>
+      ${su ? `<div><label class="lbl" for="a-user">Pseudo</label><input class="inp" id="a-user" autocomplete="nickname" maxlength="20" placeholder="3 à 20 caractères"></div>` : ""}
+      <div><label class="lbl" for="a-mail">E-mail</label><input class="inp" id="a-mail" type="email" autocomplete="email" inputmode="email"></div>
+      <div><label class="lbl" for="a-pw">Mot de passe</label><input class="inp" id="a-pw" type="password" autocomplete="${su ? "new-password" : "current-password"}" placeholder="${su ? "6 caractères minimum" : ""}"></div>
+      <div id="a-msg"></div>
+      <button class="btn block" id="a-go" type="submit" style="height:46px">${su ? "Créer mon compte" : "Se connecter"}</button>
+    </form>
+    <div class="perks">Le site fonctionne sans compte. Avec un compte, ta collection est sauvegardée en ligne et tu peux la partager avec tes amis. Les cartes ajoutées sur cet appareil sont reprises dans ton compte.</div>
+  </div>`);
+  $$("#modal [data-tab]").forEach(b => b.addEventListener("click", () => openAuth(b.dataset.tab)));
+  $("#auth-f").addEventListener("submit", e => { e.preventDefault(); submitAuth(su); });
+  setTimeout(() => (su ? $("#a-user") : $("#a-mail"))?.focus(), 50);
+}
+function authMsg(m, ok = false) { $("#a-msg").innerHTML = m ? `<div class="msg${ok ? " ok" : ""}">${esc(m)}</div>` : ""; }
+async function submitAuth(su) {
+  authMsg("");
+  if (!S.sb) {
+    return authMsg(S.sbFailed === "key"
+      ? "La clé publique Supabase n'est pas renseignée dans index.html."
+      : "Le service de connexion n'a pas pu se charger. Désactive ton bloqueur de publicité pour ce site, puis recharge la page.");
   }
-});
-document.addEventListener("input", e => {
-  const d = e.target.dataset;
-  if (d.f && d.view) { S.f[d.view][d.f] = e.target.value; S.limit[d.view] = PAGE; renderGrid(d.view); }
-  if (d.manual !== undefined) manualSearch(e.target.value);
-});
-document.addEventListener("change", e => {
-  const d = e.target.dataset;
-  if (d.scan !== undefined && e.target.files[0]) { processScan(e.target.files[0]); e.target.value = ""; }
-  if (d.avatar !== undefined && e.target.files[0]) { setAvatar(e.target.files[0]); e.target.value = ""; }
-});
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeModal();
-  if (e.key === "Enter" && e.target.id === "fr-q") searchFriends();
-  if (e.key === "Enter" && (e.target.id === "a-pw" || e.target.id === "a-email")) document.querySelector('[data-act="auth-go"]')?.click();
-});
-window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+  const email = $("#a-mail").value.trim(), pw = $("#a-pw").value;
+  if (!email || !pw) return authMsg("Renseigne ton e-mail et ton mot de passe.");
+  const btn = $("#a-go"); btn.disabled = true; const label = btn.textContent; btn.textContent = "Patiente…";
+  try {
+    if (su) {
+      const username = $("#a-user").value.trim();
+      if (!/^[A-Za-z0-9_.-]{3,20}$/.test(username)) return authMsg("Le pseudo doit faire 3 à 20 caractères : lettres, chiffres, _ . ou -.");
+      if (pw.length < 6) return authMsg("Le mot de passe doit contenir au moins 6 caractères.");
+      const { data: taken } = await S.sb.from("profiles").select("id").eq("username", username).maybeSingle();
+      if (taken) return authMsg("Ce pseudo est déjà pris.");
+      const { data, error } = await S.sb.auth.signUp({ email, password: pw, options: { data: { username } } });
+      if (error) return authMsg(frErr(error));
+      if (!data.session) return authMsg("Compte créé. Ouvre l'e-mail de confirmation, puis connecte-toi.", true);
+      await onLogin(data.session.user);
+      closeModal(); toast("Bienvenue " + username);
+    } else {
+      const { data, error } = await S.sb.auth.signInWithPassword({ email, password: pw });
+      if (error) return authMsg(frErr(error));
+      await onLogin(data.user);
+      closeModal(); toast("Connecté");
+    }
+  } catch (e) {
+    authMsg(frErr(e));
+  } finally {
+    if (document.body.contains(btn)) { btn.disabled = false; btn.textContent = label; }
+  }
+}
+function openAccount() {
+  openModal(`<div class="mpad">
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px">${avatarHtml(S.profile)}<div><div class="eyebrow">Connecté</div><h2 style="font-size:24px">${esc(S.profile.username)}</h2><div class="muted">${esc(S.user.email || "")}</div></div></div>
+    <div class="form">
+      <button class="btn ghost block" data-close data-go="gallery">${icon("award", "sm")}Ma galerie</button>
+      <button class="btn ghost block" data-close data-go="friends">${icon("users", "sm")}Mes amis</button>
+      <button class="btn danger block" id="logout">${icon("logout", "sm")}Se déconnecter</button>
+    </div>
+  </div>`);
+  $("#logout").addEventListener("click", async () => { await S.sb.auth.signOut(); closeModal(); onLogout(); toast("Déconnecté"); });
+}
+$("#acct").addEventListener("click", () => S.user ? openAccount() : openAuth("login"));
 
-/* ================= DÉMARRAGE ================= */
-renderAccount();
-showTab(location.hash.slice(1) || "catalogue");
-loadCatalog();
+/* =========================================================
+   DÉMARRAGE
+   ========================================================= */
+loadLocal();
+buildNav();
+bindFilters();
+updateAccount();
+render();
+loadCards();
 initSupabase();
 </script>
-</body>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="9ede2b6d3ee76ef5de87f20d-|49" defer></script></body>
 </html>
