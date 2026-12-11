@@ -16,7 +16,8 @@
     <section id="v-gallery" hidden>      <div id="galleryBox"></div>    </section>
     <section id="v-friends" hidden>      <h2 style="color:var(--gold2)">Amis</h2>      <div class="frsearch">        <input id="frQ" placeholder="Chercher un pseudo…">        <button class="btn gold" id="frGo">Chercher</button>      </div>      <div id="frResults" style="margin-top:.8rem"></div>      <div id="frLists"></div>    </section>  </main></div>
 <div id="modal" class="modal" hidden><div class="mbox" id="mbox"></div></div><div id="toast"></div>
-<script>/* ========= CONFIGURATION : mets ton Project URL Supabase ici ========= */const SUPABASE_URL = "https://VOTRE-PROJET.supabase.co";const SUPABASE_ANON_KEY = "sb_publishable_8Y9n0VWJUlZkLX2tBYwYgg_pCnhG8Yx";/* ===================================================================== */
+<script>/* ========= CONFIGURATION : mets ton Project URL Supabase ici ========= */const SUPABASE_URL = "https://blbisghiymlnijwyuzxi.supabase.co
+";const SUPABASE_ANON_KEY = "sb_publishable_8Y9n0VWJUlZkLX2tBYwYgg_pCnhG8Yx";/* ===================================================================== */
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const RUNES = {  fury:  { fr: "Fureur", c: "#e2483d" },  calm:  { fr: "Calme",  c: "#3fae6a" },  mind:  { fr: "Esprit", c: "#3d8fe2" },  body:  { fr: "Corps",  c: "#e8892f" },  chaos: { fr: "Chaos",  c: "#9b59d0" },  order: { fr: "Ordre",  c: "#e6c84a" }};const RARITY_ORDER = ["common", "uncommon", "rare", "epic", "showcase", "overnumbered", "legendary"];const PAGE = 120;
 let me = null, myProfile = null;let catalogue = [], catSource = "", byId = new Map();let myCol = new Map();            // card_id -> { card_id, qty, card }let extraCards = new Map();       // cartes des amis (pour le zoom)let friendships = [], friendProfiles = new Map();let scanCands = [], scanImg = null, scanFileObj = null;
